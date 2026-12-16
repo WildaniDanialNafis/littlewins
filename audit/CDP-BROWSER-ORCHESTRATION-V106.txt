@@ -1,0 +1,12 @@
+V106 TESTING ARCHITECTURE
+
+1. Static/preflight jobs remain parallel.
+2. Local D1 fixture is prepared once.
+3. D1-sensitive CLI work is serialized/locked.
+4. Production build runs once.
+5. One production server is reused.
+6. HTTP/backend journeys reuse the server.
+7. Accessibility is isolated because it performs deeper CDP DOM evaluation.
+8. Browser smoke, visual regression, and browser full-feature E2E remain parallel.
+9. Performance benchmarks remain isolated from browser workloads.
+10. CDP navigation/evaluation retries transient page-transition/context failures.

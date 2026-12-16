@@ -1,0 +1,5 @@
+{
+  "/admin/dashboard/page": "app/admin/dashboard/page.js",
+  "/api/auth/session/route": "app/api/auth/session/route.js",
+  "/api/bootstrap/route": "app/api/bootstrap/route.js"
+}

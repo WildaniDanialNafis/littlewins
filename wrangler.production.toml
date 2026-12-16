@@ -1,0 +1,17 @@
+name = "littlewins"
+main = ".open-next/worker.js"
+compatibility_date = "2026-08-25"
+compatibility_flags = ["nodejs_compat"]
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "littlewins-db"
+database_id = "02825d94-337c-41a0-8091-9a278f4ea3c2"
+migrations_dir = "migrations-production"
+

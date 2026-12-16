@@ -1,0 +1,2535 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #fbfaf5;
+  --color-foreground: #24362e;
+  --color-surface: #fffefa;
+  --color-surface-muted: #f5f2e8;
+  --color-surface-elevated: #f1eee4;
+  --color-border: #e8e1d3;
+  --color-border-strong: #d6cbb8;
+  --color-muted: #6f7d75;
+  --color-muted-foreground: #9aa59f;
+  --color-primary: #2e8b68;
+  --color-primary-hover: #236d51;
+  --color-primary-foreground: #ffffff;
+  --color-success: #2e8b68;
+  --color-success-background: #f0fdf4;
+  --color-warning: #d97706;
+  --color-warning-background: #fffbeb;
+  --color-danger: #e11d48;
+  --color-danger-background: #fff1f2;
+  --radius-sm: 0.7rem;
+  --radius-md: 1.05rem;
+  --radius-lg: 1.6rem;
+}
+
+:root {
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top right, color-mix(in srgb, var(--color-primary) 7%, transparent), transparent 34rem),
+    radial-gradient(circle at 20% 10%, color-mix(in srgb, #8b5cf6 4%, transparent), transparent 28rem),
+    var(--color-background);
+  color: var(--color-foreground);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+a { text-underline-offset: 3px; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+::selection { background: color-mix(in srgb, var(--color-primary) 15%, transparent); }
+
+.ui-input {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-foreground);
+  min-height: 2.875rem;
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease, transform .18s ease;
+}
+
+.ui-input::placeholder { color: var(--color-muted-foreground); }
+
+.ui-input:focus {
+  border-color: color-mix(in srgb, var(--color-primary) 68%, var(--color-border));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 10%, transparent);
+}
+
+.ui-scroll-shadow {
+  scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+.surface-interactive {
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background-color .18s ease;
+}
+
+.surface-interactive:hover {
+  transform: translateY(-1px);
+}
+
+.page-section {
+  border-radius: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-border) 88%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 96%, transparent);
+  box-shadow: 0 14px 35px -26px rgba(15,23,42,.28);
+}
+
+@media (max-width: 639px) {
+  body { font-size: .95rem; }
+}
+
+/* Shared application surfaces */
+.app-shell {
+  background:
+    radial-gradient(circle at 90% -10%, color-mix(in srgb, var(--color-primary) 5%, transparent), transparent 28rem),
+    linear-gradient(180deg, #fbfdff 0%, var(--color-background) 24rem);
+}
+
+.page-hero {
+  border: 1px solid color-mix(in srgb, var(--color-border) 90%, transparent);
+  border-radius: 1.6rem;
+  background: linear-gradient(135deg, rgba(255,255,255,.98), rgba(248,250,252,.92));
+  padding: 1.25rem;
+  box-shadow: 0 20px 52px -38px rgba(15,23,42,.36);
+}
+
+.mobile-bottom-nav {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 40;
+  border-top: 1px solid rgba(226,232,240,.82);
+  background: rgba(255,255,255,.9);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -18px 45px -28px rgba(15,23,42,.3);
+  backdrop-filter: blur(18px);
+}
+
+.surface-interactive { will-change: transform; }
+.surface-interactive:hover { transform: translateY(-2px); }
+
+@media (min-width: 640px) {
+  .page-hero { padding: 1.6rem 1.75rem; }
+}
+
+@media (max-width: 639px) {
+  .page-hero { border-radius: 1.3rem; }
+}
+
+.stack-page { display: grid; gap: 1.25rem; }
+.stack-section { display: grid; gap: .85rem; }
+.section-title { font-size: .875rem; font-weight: 700; letter-spacing: -.01em; }
+.section-subtitle { margin-top: .2rem; font-size: .75rem; line-height: 1.45rem; color: var(--color-muted); }
+
+@media (max-width: 639px) {
+  .stack-page { gap: 1rem; }
+  .stack-section { gap: .75rem; }
+}
+
+/* v51 interaction + layout refinement */
+:root {
+  --app-sidebar-width: 18rem;
+  --app-header-height: 4rem;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body {
+  min-height: 100svh;
+}
+
+
+
+.app-shell {
+  min-height: 100svh;
+}
+
+.app-content {
+  min-width: 0;
+}
+
+.app-sidebar {
+  border-right: 1px solid rgba(226, 232, 240, .82);
+  background: color-mix(in srgb, #ffffff 90%, transparent);
+  box-shadow: 16px 0 48px -42px rgba(15, 23, 42, .34);
+  backdrop-filter: blur(24px) saturate(120%);
+  -webkit-backdrop-filter: blur(24px) saturate(120%);
+}
+
+.app-sidebar-nav {
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+}
+
+.app-sidebar-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.app-sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-sidebar-nav::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(148, 163, 184, .35);
+}
+
+.app-sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, .5);
+}
+
+.app-header {
+  min-height: var(--app-header-height);
+  box-shadow: 0 10px 28px -28px rgba(15, 23, 42, .34);
+}
+
+.app-main {
+  min-height: calc(100svh - var(--app-header-height));
+  scroll-margin-top: var(--app-header-height);
+}
+
+@media (min-width: 1024px) {
+  .app-content {
+    min-height: 100svh;
+  }
+}
+
+/* Better keyboard navigation and touch feedback without changing behavior. */
+@media (hover: hover) and (pointer: fine) {
+  .app-sidebar a,
+  .app-header button,
+  .mobile-bottom-nav a,
+  .mobile-bottom-nav button {
+    transition-timing-function: cubic-bezier(.2,.8,.2,1);
+  }
+}
+
+@media (max-width: 1023px) {
+  .mobile-bottom-nav {
+    padding-bottom: var(--safe-bottom);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-interactive:hover,
+  .app-sidebar .group:hover .size-11,
+  .button-lift:hover {
+    transform: none !important;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  transform: translateY(-180%);
+  border: 1px solid var(--color-border-strong);
+  border-radius: .9rem;
+  background: var(--color-surface);
+  color: var(--color-foreground);
+  padding: .7rem 1rem;
+  font-size: .875rem;
+  font-weight: 700;
+  box-shadow: 0 16px 34px -22px rgba(15, 23, 42, .45);
+  transition: transform .16s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* v52 end-user UX polish */
+.form-action-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  margin-inline: -0.75rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid rgba(226,232,240,.9);
+  background: linear-gradient(180deg, rgba(248,250,252,.72), rgba(255,255,255,.96) 34%);
+  padding: .75rem .75rem calc(.75rem + var(--safe-bottom));
+  box-shadow: 0 -18px 42px -34px rgba(15,23,42,.35);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+}
+
+.ui-input:invalid,
+.ui-input[aria-invalid="true"] {
+  border-color: color-mix(in srgb, var(--color-danger) 52%, var(--color-border));
+}
+
+.touch-target { min-width: 2.75rem; min-height: 2.75rem; }
+
+@media (min-width: 640px) {
+  .form-action-bar { margin-inline: -1.5rem; padding-inline: 1.5rem; }
+}
+
+@media (min-width: 1024px) {
+  .form-action-bar { margin-inline: -2rem; padding-inline: 2rem; }
+}
+
+@media (max-width: 639px) {
+  .form-action-bar > * { width: 100%; }
+  .form-action-bar button { min-height: 2.875rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-action-bar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+
+/* v53 final UX polish */
+.safe-vh { min-height: 100svh; min-height: 100dvh; }
+.text-balance { text-wrap: balance; }
+.page-enter { animation: page-enter .24s cubic-bezier(.2,.8,.2,1); }
+@keyframes page-enter { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 639px) {
+  .form-action-bar {
+    bottom: calc(var(--safe-bottom) + 3.6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter { animation: none; }
+}
+
+input, select, textarea { scroll-margin-bottom: 9rem; }
+
+/* v54 targeted polish */
+.ui-input {
+  padding-inline: .9rem;
+}
+
+.ui-input[type="password"] {
+  padding-inline-end: 3rem;
+}
+
+@media (max-width: 639px) {
+  .ui-input { min-height: 3rem; }
+}
+
+
+/* v55 cross-device layout polish */
+.home-shell {
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding-top: max(.25rem, env(safe-area-inset-top));
+}
+
+.home-content {
+  width: min(100%, 1380px);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+.home-section {
+  scroll-margin-top: 1rem;
+}
+
+@media (max-width: 420px) {
+  .home-content { padding-inline: .9rem; }
+  .home-shell .page-section { border-radius: 1.2rem; }
+}
+
+@media (min-width: 1440px) {
+  .home-content { padding-inline: 2.25rem; }
+}
+
+@media (max-width: 639px) {
+  .home-shell { overflow-x: clip; }
+  .home-shell .mobile-stack-tight { gap: .7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-shell *, .home-shell *::before, .home-shell *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* v57 mobile polish: keep icon and text visually separated across all search fields. */
+.ui-search-input,
+.ui-search-safe-input {
+  padding-left: 3.25rem !important;
+}
+
+.ui-search-icon {
+  left: 1.125rem;
+}
+
+.ui-filter-icon {
+  left: .875rem;
+}
+
+@media (max-width: 639px) {
+  .home-shell {
+    min-height: 100svh;
+  }
+
+  .home-shell .page-section {
+    border-radius: 1.25rem;
+  }
+
+  .home-shell button,
+  .home-shell a,
+  .login-shell button,
+  .login-shell a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ui-search-input,
+  .ui-search-safe-input {
+    min-height: 3rem;
+    padding-left: 3.4rem !important;
+    padding-right: 3rem !important;
+  }
+}
+
+@media (max-width: 374px) {
+  .home-shell h1 {
+    letter-spacing: -0.055em;
+  }
+
+  .home-shell .workflow-preview-copy {
+    font-size: .95rem;
+  }
+}
+
+html, body {
+  overflow-x: clip;
+}
+
+
+/* v58 end-user responsive system */
+:root {
+  --app-sidebar-width: 18rem;
+  --app-header-height: 4rem;
+  --mobile-nav-height: 4.75rem;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+html {
+  width: 100%;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+
+body {
+  width: 100%;
+  min-height: 100svh;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+.app-shell {
+  min-height: 100svh;
+  min-height: 100dvh;
+}
+
+.app-header {
+  min-height: var(--app-header-height);
+}
+
+.app-header > div {
+  min-height: var(--app-header-height);
+}
+
+.app-main {
+  min-height: calc(100svh - var(--app-header-height));
+  min-height: calc(100dvh - var(--app-header-height));
+  overflow-wrap: anywhere;
+}
+
+.mobile-bottom-nav {
+  min-height: var(--mobile-nav-height);
+  padding-bottom: max(.5rem, var(--safe-bottom));
+}
+
+.mobile-bottom-nav > div {
+  min-height: calc(var(--mobile-nav-height) - var(--safe-bottom));
+  padding-top: .35rem;
+  padding-bottom: .35rem;
+}
+
+.touch-target,
+.mobile-bottom-nav a,
+.mobile-bottom-nav button,
+.app-header button {
+  touch-action: manipulation;
+}
+
+.page-hero {
+  min-width: 0;
+}
+
+.page-hero h1 {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.page-section,
+.card,
+[role="dialog"] {
+  min-width: 0;
+}
+
+.form-action-bar {
+  bottom: calc(var(--mobile-nav-height) + var(--safe-bottom));
+  margin-inline: -0.75rem;
+  padding-bottom: .75rem;
+}
+
+.form-action-bar > * {
+  min-width: 0;
+}
+
+.ui-input,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+@media (max-width: 639px) {
+  .app-header {
+    background: rgba(255,255,255,.9);
+    backdrop-filter: blur(18px) saturate(120%);
+  }
+
+  .app-main {
+    scroll-padding-bottom: calc(var(--mobile-nav-height) + var(--safe-bottom) + 1rem);
+  }
+
+  .page-hero {
+    border-radius: 1.25rem;
+    padding: 1rem;
+  }
+
+  .page-hero .relative {
+    gap: 1rem;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(1.55rem, 7vw, 2rem);
+    line-height: 1.08;
+  }
+
+  .page-hero .text-sm {
+    line-height: 1.45rem;
+  }
+
+  .page-hero [data-page-action],
+  .page-hero .w-full > a,
+  .page-hero .w-full > button {
+    width: 100%;
+  }
+
+  .form-action-bar {
+    margin-inline: -0.75rem;
+    padding-inline: .75rem;
+    border-radius: 0;
+  }
+
+  .form-action-bar > * {
+    width: 100%;
+  }
+
+  .form-action-bar > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+
+  .form-action-bar button {
+    min-width: 0;
+  }
+
+  .form-action-bar svg {
+    flex: 0 0 auto;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .login-shell input,
+  .login-shell select,
+  .login-shell textarea {
+    font-size: 16px;
+  }
+
+  .home-content {
+    padding-inline: clamp(.875rem, 4vw, 1rem);
+  }
+
+  .home-shell footer {
+    padding-bottom: calc(1.25rem + var(--safe-bottom));
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  :root {
+    --mobile-nav-height: 5rem;
+  }
+
+  .app-main {
+    padding-bottom: calc(var(--mobile-nav-height) + var(--safe-bottom) + 1.25rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --mobile-nav-height: 0px;
+  }
+
+  .app-main {
+    min-height: calc(100svh - var(--app-header-height));
+    min-height: calc(100dvh - var(--app-header-height));
+  }
+
+  .form-action-bar {
+    bottom: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .mobile-bottom-nav > div {
+    gap: .25rem;
+    padding-inline: .375rem;
+  }
+
+  .mobile-bottom-nav a,
+  .mobile-bottom-nav button {
+    font-size: 9px;
+  }
+
+  .mobile-bottom-nav a span:last-child,
+  .mobile-bottom-nav button span:last-child {
+    max-width: 4rem;
+  }
+
+  .page-hero {
+    padding: .9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+  .surface-interactive:hover {
+    transform: none;
+  }
+}
+
+/* v58 final end-user polish */
+select.ui-input {
+  background-color: var(--color-surface);
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-muted) 50%), linear-gradient(135deg, var(--color-muted) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 2.25rem;
+}
+
+@media (max-width: 639px) {
+  .login-shell section > div {
+    width: 100%;
+  }
+
+  .login-card {
+    border-radius: 1.25rem;
+  }
+
+  select.ui-input {
+    min-height: 3rem;
+    padding-left: .875rem;
+    padding-right: 2.5rem;
+  }
+}
+
+
+/* v58 login centering: keep the desktop split layout independent from mobile. */
+.login-shell #login-content > div {
+  width: 100%;
+  max-width: 34rem;
+}
+
+@media (max-width: 1023px) {
+  .login-shell {
+    min-height: 100svh;
+  }
+
+  .login-shell #login-content {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  .login-shell .login-card {
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .login-shell #login-content {
+    min-width: 0;
+  }
+}
+
+
+/* v58 cross-page responsive refinement */
+:root {
+  --content-max-width: 90rem;
+  --content-gutter: clamp(.75rem, 2vw, 2rem);
+}
+
+.app-main {
+  padding-inline: clamp(.75rem, 2.1vw, 2rem);
+}
+
+.app-main > div {
+  width: min(100%, var(--content-max-width));
+}
+
+.page-hero,
+.card,
+.page-section {
+  overflow-wrap: anywhere;
+}
+
+.page-hero {
+  padding: clamp(1rem, 1.8vw, 1.75rem);
+}
+
+/* Keep action clusters usable without letting one control squeeze another. */
+[data-page-action] > * {
+  min-width: 0;
+}
+
+/* Small screens: vertical rhythm is tighter, but paired controls stay paired when practical. */
+@media (max-width: 479px) {
+  .app-header > div {
+    padding-inline: .75rem;
+  }
+
+  .app-main {
+    padding-inline: .75rem;
+    padding-top: .75rem;
+  }
+
+  .page-hero {
+    border-radius: 1rem;
+    padding: .875rem;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(1.45rem, 8vw, 1.8rem);
+    line-height: 1.08;
+  }
+
+  .card,
+  .page-section {
+    border-radius: 1rem;
+  }
+
+  .mobile-bottom-nav > div {
+    padding-inline: .25rem;
+  }
+
+  .mobile-bottom-nav a,
+  .mobile-bottom-nav button {
+    min-height: 3.25rem;
+    border-radius: .95rem;
+  }
+
+  .setting-row-responsive {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .setting-row-responsive > :last-child {
+    width: 100%;
+  }
+}
+
+/* Phones in landscape and small tablets should not inherit desktop-density spacing. */
+@media (min-width: 480px) and (max-width: 1023px) {
+  .app-main {
+    padding-inline: clamp(1rem, 3vw, 1.5rem);
+  }
+
+  .page-hero {
+    padding: 1.125rem;
+  }
+}
+
+/* Let tablet layouts breathe before introducing two-column forms. */
+@media (max-width: 767px) {
+  .tablet-two-col {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .tablet-two-col > * {
+    min-width: 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .app-main {
+    padding-bottom: calc(var(--mobile-nav-height) + var(--safe-bottom) + 1.5rem);
+  }
+}
+
+/* Keep dialogs and dropdowns inside the viewport on narrow devices. */
+@media (max-width: 639px) {
+  [role="dialog"] {
+    max-width: calc(100vw - 1rem);
+  }
+
+  .mobile-menu-panel {
+    width: min(22rem, calc(100vw - 1rem));
+  }
+
+  .form-action-bar > div {
+    gap: .5rem;
+  }
+}
+
+/* Very wide screens: prevent content from stretching enough to feel sparse. */
+@media (min-width: 1600px) {
+  .app-main > div {
+    max-width: 92rem;
+  }
+}
+
+/* Avoid hover lift becoming noisy on touch-first devices. */
+@media (hover: none) {
+  .surface-interactive:hover {
+    transform: none;
+  }
+}
+
+
+/* LittleWins — warm Islamic chibi visual language */
+:root {
+  --lw-cream: #fbf8ef;
+  --lw-paper: #fffdf7;
+  --lw-sage: #e8f4ed;
+  --lw-sage-strong: #cfe7d9;
+  --lw-emerald: #2e8b68;
+  --lw-emerald-dark: #236d51;
+  --lw-gold: #c9a958;
+  --lw-lilac: #ebe7f5;
+  --lw-ink-soft: #4d6258;
+}
+
+body {
+  background:
+    radial-gradient(circle at 92% 4%, rgba(201,169,88,.12), transparent 20rem),
+    radial-gradient(circle at 7% 16%, rgba(46,139,104,.10), transparent 24rem),
+    radial-gradient(circle at 55% 88%, rgba(116,96,160,.06), transparent 26rem),
+    var(--color-background);
+}
+
+.app-shell,
+.home-shell,
+.login-shell {
+  position: relative;
+}
+
+.app-shell::before,
+.home-shell::before,
+.login-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .34;
+  background-image:
+    radial-gradient(circle at 12px 12px, rgba(201,169,88,.13) 1px, transparent 1.5px),
+    radial-gradient(circle at 36px 28px, rgba(46,139,104,.08) 1px, transparent 1.5px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 74%);
+}
+
+.app-header,
+.app-sidebar,
+.app-main,
+.mobile-bottom-nav,
+.mobile-menu-panel,
+.page-hero,
+.page-section,
+.login-card,
+.home-shell > * {
+  position: relative;
+}
+
+.app-sidebar {
+  background:
+    linear-gradient(180deg, rgba(255,253,247,.95), rgba(249,247,239,.92));
+  border-right-color: rgba(214,203,184,.72);
+}
+
+.app-header {
+  background: rgba(255,253,247,.82) !important;
+  border-bottom-color: rgba(231,224,210,.85) !important;
+}
+
+.page-hero {
+  background:
+    radial-gradient(circle at 92% 14%, rgba(201,169,88,.13), transparent 12rem),
+    radial-gradient(circle at 75% 96%, rgba(46,139,104,.08), transparent 16rem),
+    linear-gradient(135deg, rgba(255,254,249,.98), rgba(250,247,237,.95));
+  border-color: rgba(226,218,202,.92);
+  box-shadow: 0 24px 54px -40px rgba(77,98,88,.34);
+}
+
+.page-hero::after {
+  content: "☾  ✦";
+  position: absolute;
+  right: 1.1rem;
+  top: .85rem;
+  font-size: .85rem;
+  letter-spacing: .55rem;
+  color: rgba(201,169,88,.7);
+  pointer-events: none;
+}
+
+.page-section,
+.card-chibi-surface {
+  background: rgba(255,254,249,.96);
+  border-color: rgba(226,218,202,.88);
+  box-shadow: 0 18px 42px -34px rgba(77,98,88,.32);
+}
+
+.ui-input {
+  background: rgba(255,254,249,.98);
+  border-color: #e4ddcf;
+}
+
+.ui-input:focus {
+  border-color: rgba(46,139,104,.72);
+  box-shadow: 0 0 0 4px rgba(46,139,104,.10), 0 8px 24px -18px rgba(46,139,104,.24);
+}
+
+.button-chibi {
+  position: relative;
+  overflow: hidden;
+}
+
+.button-chibi::after {
+  content: "";
+  position: absolute;
+  width: 5rem;
+  height: 5rem;
+  right: -2rem;
+  top: -2.8rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,.12);
+  pointer-events: none;
+}
+
+.chibi-mascot {
+  filter: drop-shadow(0 10px 18px rgba(77,98,88,.15));
+}
+
+.mobile-bottom-nav {
+  background: rgba(255,253,247,.93) !important;
+  border-top-color: rgba(226,218,202,.9) !important;
+}
+
+@media (max-width: 639px) {
+  .page-hero::after { right: .85rem; top: .7rem; }
+}
+
+/* v65 layout-shell correction: keep fixed/sticky layout primitives from being
+ * overwritten by the shared visual z-index rule above. */
+.app-shell {
+  position: relative;
+}
+
+.app-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 40;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.mobile-bottom-nav {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 40;
+}
+
+.mobile-menu-panel {
+  position: relative;
+}
+
+/* v65.1 loading UX refinement: warm chibi-led loading state + stable skeletons */
+.loading-state {
+  --loading-shimmer: linear-gradient(
+    110deg,
+    rgba(226, 232, 240, .72) 28%,
+    rgba(255, 255, 255, .94) 42%,
+    rgba(226, 232, 240, .72) 56%
+  );
+}
+
+.loading-skeleton {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: rgba(226, 232, 240, .72);
+  contain: paint;
+}
+
+.loading-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -55%;
+  width: 55%;
+  background: var(--loading-shimmer);
+  transform: translate3d(0, 0, 0);
+  animation: loading-shimmer 1.45s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.loading-welcome {
+  isolation: isolate;
+}
+
+.loading-welcome::after {
+  content: "";
+  position: absolute;
+  inset: auto -3rem -4.5rem auto;
+  z-index: -1;
+  width: 12rem;
+  height: 12rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(201,169,88,.16), transparent 68%);
+  pointer-events: none;
+}
+
+.loading-mascot-wrap {
+  animation: loading-float 2.8s ease-in-out infinite;
+}
+
+.loading-spark {
+  position: absolute;
+  width: .42rem;
+  height: .42rem;
+  border-radius: 999px;
+  background: rgba(201,169,88,.72);
+  box-shadow: 0 0 0 .22rem rgba(201,169,88,.08);
+  pointer-events: none;
+}
+
+.loading-spark-one {
+  top: 1rem;
+  right: 5.1rem;
+}
+
+.loading-spark-two {
+  right: 2rem;
+  bottom: 1.15rem;
+  width: .32rem;
+  height: .32rem;
+  background: rgba(46,139,104,.56);
+  box-shadow: 0 0 0 .2rem rgba(46,139,104,.07);
+}
+
+.loading-dots i {
+  width: .24rem;
+  height: .24rem;
+  border-radius: 999px;
+  background: var(--lw-emerald);
+  opacity: .28;
+  animation: loading-dot 1.2s ease-in-out infinite;
+}
+
+.loading-dots i:nth-child(2) { animation-delay: .14s; }
+.loading-dots i:nth-child(3) { animation-delay: .28s; }
+
+.loading-card {
+  box-shadow: 0 18px 42px -34px rgba(77,98,88,.25);
+}
+
+@keyframes loading-shimmer {
+  0% { background-position: 180% 0; }
+  100% { background-position: -20% 0; }
+}
+
+@keyframes loading-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-3px) rotate(1deg); }
+}
+
+@keyframes loading-dot {
+  0%, 80%, 100% { transform: translateY(0); opacity: .28; }
+  40% { transform: translateY(-2px); opacity: .85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-skeleton,
+  .loading-mascot-wrap,
+  .loading-dots i {
+    animation: none;
+  }
+
+  .loading-skeleton {
+    background: rgba(226, 232, 240, .72);
+  }
+
+  .loading-skeleton::after {
+    display: none;
+  }
+}
+
+/* v65.2 shell refinement: preserve a single coordinate system after header/sidebar restyle. */
+@media (min-width: 1024px) {
+  .app-content { min-height: 100svh; }
+  .app-header { width: 100%; }
+  .app-main { scroll-margin-top: var(--app-header-height); }
+}
+
+.photo-gallery-tile { box-shadow: 0 14px 28px -24px rgba(77,98,88,.45); }
+.photo-gallery-tile:focus-visible { box-shadow: 0 0 0 2px rgba(46,139,104,.32), 0 16px 28px -24px rgba(77,98,88,.45); }
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-gallery-tile *, .loading-skeleton { animation: none !important; transition: none !important; }
+}
+
+
+/* v65.3 responsive shell hardening: sidebar owns its column; content never slides beneath it. */
+@media (min-width: 1024px) {
+  .app-content {
+    width: calc(100% - var(--app-sidebar-width));
+    margin-left: var(--app-sidebar-width);
+    min-width: 0;
+  }
+
+  .app-main > div {
+    min-width: 0;
+  }
+}
+
+/* Grid children must be allowed to shrink on narrow desktop/tablet widths. */
+.photo-gallery-tile,
+.loading-card,
+.card,
+.page-section,
+.page-hero,
+.form-action-bar,
+.app-main section,
+.app-main article {
+  min-width: 0;
+}
+
+.photo-gallery-grid,
+.photo-upload-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+  .photo-gallery-grid,
+  .photo-upload-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .photo-gallery-grid,
+  .photo-upload-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Dialogs stay inside the viewport and become bottom sheets on short/mobile screens. */
+.confirm-dialog-panel {
+  max-height: min(90dvh, 42rem);
+  overflow-y: auto;
+}
+
+@media (max-width: 639px), (max-height: 620px) and (max-width: 1023px) {
+  .confirm-dialog-shell {
+    align-items: center;
+    padding: max(.75rem, var(--safe-top)) max(.75rem, var(--safe-right)) max(.75rem, var(--safe-bottom)) max(.75rem, var(--safe-left));
+  }
+
+  .confirm-dialog-panel {
+    width: min(100%, 28rem);
+    max-width: 100%;
+    max-height: min(84dvh, 40rem);
+    border-radius: 1.4rem;
+  }
+
+  .confirm-dialog-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+  }
+}
+
+/* Gallery lightbox: account for safe areas, small landscape screens and mobile browser chrome. */
+.photo-lightbox {
+  padding-top: max(.75rem, var(--safe-top));
+  padding-right: max(.75rem, env(safe-area-inset-right, 0px));
+  padding-bottom: max(.75rem, var(--safe-bottom));
+  padding-left: max(.75rem, env(safe-area-inset-left, 0px));
+}
+
+.photo-lightbox-stage {
+  min-height: 0;
+}
+
+@media (max-width: 639px) {
+  .photo-lightbox-stage {
+    border-radius: 1rem;
+  }
+
+  .photo-lightbox-image {
+    padding: .5rem;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 1023px) {
+  .photo-lightbox-header {
+    padding-bottom: .5rem;
+  }
+
+  .photo-lightbox-stage {
+    min-height: 0;
+  }
+}
+
+/* Prevent long labels/file names from forcing cards or controls wider than the viewport. */
+button,
+a,
+label,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+span {
+  overflow-wrap: anywhere;
+}
+
+/* Dense controls keep their natural width on large screens but can wrap safely elsewhere. */
+.responsive-control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+.responsive-control-row > * {
+  min-width: 0;
+}
+
+@media (max-width: 479px) {
+  .responsive-control-row > .responsive-control-primary {
+    flex: 1 1 100%;
+  }
+
+  .responsive-control-row > .responsive-control-secondary {
+    flex: 1 1 calc(50% - .25rem);
+  }
+}
+
+/* v66 fixed-overlay containment hardening.
+ * Transforming/animated ancestors can create a containing block for `position: fixed`
+ * descendants. The app shell hosts lightboxes and dialogs, so the page entrance
+ * animation intentionally uses opacity only to keep those overlays viewport-anchored.
+ */
+.page-enter {
+  transform: none !important;
+}
+
+.photo-lightbox,
+.confirm-dialog-shell {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+}
+
+.photo-lightbox,
+.confirm-dialog-shell {
+  overflow: hidden;
+}
+
+@media (max-width: 639px) {
+  .confirm-dialog-shell {
+    align-items: center;
+  }
+
+  .confirm-dialog-panel {
+    width: min(100%, 28rem);
+  }
+
+  .confirm-dialog-actions {
+    padding-bottom: max(1rem, var(--safe-bottom));
+  }
+}
+
+
+/* v67 cross-device visual system refinement. Keep content surfaces independent
+ * from overlay stacking contexts; every fixed overlay is rendered at the portal root. */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.app-content,
+.app-main,
+.app-main > div,
+.page-hero,
+.page-section,
+.card-chibi-surface,
+.loading-card {
+  min-width: 0;
+}
+
+.app-main {
+  overflow-x: clip;
+}
+
+.app-main img,
+.app-main video,
+.app-main canvas {
+  max-width: 100%;
+}
+
+.page-hero > *,
+.card-chibi-surface > *,
+.page-section > * {
+  min-width: 0;
+}
+
+.form-action-bar {
+  padding-bottom: max(.75rem, var(--safe-bottom));
+}
+
+@media (max-width: 639px) {
+  .app-main {
+    padding-inline: .75rem !important;
+  }
+
+  .page-hero {
+    padding: 1rem !important;
+  }
+
+  .page-hero [data-page-action] > * {
+    width: 100%;
+  }
+
+  .entity-list-toolbar {
+    padding: .75rem !important;
+  }
+
+  .entity-list-pagination {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .entity-list-pagination::-webkit-scrollbar { display: none; }
+
+  .confirm-dialog-panel {
+    margin-inline: .25rem;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .app-main {
+    padding-inline: 1rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-main {
+    padding-inline: clamp(1rem, 2.1vw, 2rem) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-hero *,
+  .page-section *,
+  .card-chibi-surface * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* v67 shared component polish */
+.form-section-themed:hover,
+.entity-list-item:hover {
+  border-color: color-mix(in srgb, var(--lw-sage-strong) 88%, var(--color-border));
+}
+
+.loading-welcome,
+.loading-card,
+.entity-list-toolbar,
+.entity-list-pagination {
+  border-color: color-mix(in srgb, var(--lw-sage-strong) 78%, var(--color-border));
+}
+
+@media (max-width: 639px) {
+  .entity-list-item .pl-\[3\.25rem\] {
+    padding-left: 0;
+  }
+}
+
+
+/* v10 global page-system audit: common visual language without changing data contracts. */
+.page-hero,
+.card-chibi-surface,
+.page-section,
+.entity-list-card,
+.stats-card {
+  overflow: clip;
+}
+
+.page-hero {
+  isolation: auto;
+}
+
+.stats-card {
+  min-height: 10rem;
+}
+
+.entity-list-toolbar {
+  background:
+    radial-gradient(circle at 95% 20%, rgba(201,169,88,.10), transparent 9rem),
+    linear-gradient(135deg, rgba(232,244,237,.78), rgba(255,253,247,.72));
+}
+
+.entity-list-item + .entity-list-item {
+  border-top-color: rgba(226,218,202,.72);
+}
+
+.entity-list-item:focus-within {
+  background: rgba(232,244,237,.42);
+}
+
+.app-header {
+  overflow: visible;
+}
+
+.app-header [role="menu"],
+.app-header [role="dialog"] {
+  z-index: 60;
+}
+
+.mobile-bottom-nav {
+  padding-bottom: max(var(--safe-bottom), .35rem);
+}
+
+.mobile-nav-item {
+  min-width: 0;
+}
+
+/* Avoid creating accidental fixed-position containing blocks in page content. */
+.app-main,
+.app-main > div,
+.page-hero,
+.card-chibi-surface,
+.page-section,
+.entity-list-card,
+.stats-card {
+  contain: none;
+}
+
+@media (max-width: 639px) {
+  .page-hero {
+    padding: 1rem;
+  }
+
+  .page-hero::after {
+    opacity: .55;
+  }
+
+  .stats-card {
+    min-height: 8.75rem;
+  }
+
+  .entity-list-pagination > div:last-child {
+    width: 100%;
+  }
+
+  .entity-list-item {
+    padding-inline: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stats-card,
+  .entity-list-item,
+  .entity-list-card {
+    transition: none !important;
+  }
+}
+
+
+/* v11 feedback refinement: predictable, non-blocking toast lifecycle. */
+.toast-progress {
+  animation: toast-progress linear forwards;
+}
+
+@keyframes toast-progress {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-progress { animation: none; }
+}
+
+/* v12 performance pass: preserve the same skeleton silhouette while reducing
+ * paint/compositing work on constrained devices. The loading state stays
+ * representative of the destination layout, but below-tablet devices avoid
+ * continuous shimmer work and offscreen cards defer rendering. */
+.loading-card {
+  contain: content;
+  content-visibility: auto;
+  contain-intrinsic-size: 0 180px;
+}
+
+.loading-state > .grid,
+.loading-state > .space-y-3 {
+  contain: layout paint;
+}
+
+@media (max-width: 639px) {
+  .loading-skeleton {
+    background: rgba(226, 232, 240, .72);
+  }
+
+  .loading-skeleton::after {
+    display: none;
+  }
+
+  .loading-mascot-wrap {
+    animation: none;
+  }
+
+  .loading-dots i {
+    animation: none;
+    opacity: .5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-state * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .loading-skeleton::after {
+    display: none;
+  }
+}
+
+/* Avoid expensive global transition/paint work while the browser is under
+ * pressure; keep the visual polish of interactive surfaces intact. */
+@media (hover: none) and (pointer: coarse) {
+  .photo-gallery-tile,
+  .entity-list-item,
+  .surface-interactive {
+    transition-property: background-color, border-color, opacity, box-shadow;
+    transition-duration: 160ms;
+  }
+}
+
+/* v19 final responsive/content hardening. Data-rich text must wrap instead of
+ * disappearing, while controls retain usable tap targets and graceful stacking. */
+.text-content-wrap {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  text-wrap: pretty;
+}
+
+.app-main h1,
+.app-main h2,
+.app-main h3,
+.app-main h4,
+.app-main h5,
+.app-main h6,
+.app-main p,
+.app-main label,
+.app-main span {
+  overflow-wrap: anywhere;
+}
+
+.app-main input[type="text"],
+.app-main input[type="search"],
+.app-main input[type="date"],
+.app-main input[type="number"],
+.app-main input[type="email"],
+.app-main input[type="password"],
+.app-main select,
+.app-main textarea {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Never let a data-heavy right-side cluster create a horizontal squeeze on
+ * medium desktop widths after the fixed navigation column is accounted for. */
+.report-detail-header-grid {
+  min-width: 0;
+}
+
+.report-detail-header-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .report-detail-header-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .form-action-bar > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+}
+
+@media (max-width: 359px) {
+  .app-main {
+    padding-inline: .625rem !important;
+  }
+
+  .page-hero {
+    padding: .75rem !important;
+    border-radius: .9rem;
+  }
+
+  .page-hero h1 {
+    font-size: 1.4rem;
+  }
+
+  .card,
+  .page-section {
+    border-radius: .9rem;
+  }
+
+  .form-action-bar {
+    margin-inline: -.625rem;
+    padding-inline: .625rem;
+  }
+
+  .form-action-bar > div {
+    grid-template-columns: 1fr;
+  }
+
+  .form-action-bar button {
+    width: 100%;
+  }
+
+  .mobile-bottom-nav a,
+  .mobile-bottom-nav button {
+    min-height: 3rem;
+  }
+}
+
+/* v18 form action surface: persistent, calm, and consistent with the report form. */
+.form-action-bar {
+  border: 1px solid color-mix(in srgb, var(--color-border) 82%, transparent);
+  border-radius: 1.35rem;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--lw-paper) 96%, white), color-mix(in srgb, var(--lw-paper) 90%, var(--color-surface-muted)));
+  box-shadow: 0 -16px 42px -30px rgba(35, 58, 49, .28), 0 10px 28px -26px rgba(35, 58, 49, .22);
+  backdrop-filter: blur(14px) saturate(115%);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+}
+
+.form-action-bar > div > button,
+.form-action-bar > button {
+  min-height: 2.875rem;
+}
+
+@media (max-width: 639px) {
+  .form-action-bar {
+    margin-inline: -0.75rem;
+    border-radius: 1.1rem 1.1rem 0 0;
+    padding: .75rem;
+    box-shadow: 0 -18px 38px -30px rgba(35, 58, 49, .3);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .form-action-bar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+/* v15.9 — dedicated device layouts: phone (<768), tablet (768–1199), desktop (≥1200). */
+:root {
+  --app-sidebar-width: 18rem;
+  --mobile-nav-height: 4.75rem;
+}
+
+/* Device shell defaults to the phone layout and only promotes a layout at its breakpoint. */
+.app-sidebar--desktop,
+.tablet-nav,
+.mobile-bottom-nav--mobile,
+.app-header-desktop-workspace {
+  display: none;
+}
+
+.app-content {
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  margin-left: 0;
+}
+
+.app-header {
+  top: 0;
+  z-index: 30;
+}
+
+.app-header-compact-brand {
+  display: flex;
+}
+
+.app-header-desktop-workspace {
+  min-width: 0;
+  align-items: center;
+  gap: .75rem;
+}
+
+.app-main--device {
+  width: 100%;
+  min-width: 0;
+  padding: .875rem .875rem calc(var(--mobile-nav-height) + var(--safe-bottom) + 1.25rem);
+}
+
+.app-main--device > div {
+  width: min(100%, 84rem);
+  margin-inline: auto;
+}
+
+/* The mobile layout is intentionally compact and reserves room for the bottom navigation. */
+@media (max-width: 47.999rem) {
+  :root {
+    --app-header-height: 3.75rem;
+    --mobile-nav-height: 4.5rem;
+  }
+
+  .app-header > div {
+    min-height: var(--app-header-height);
+    padding-inline: .875rem;
+  }
+
+  .app-header-compact-brand {
+    gap: .625rem;
+  }
+
+  .app-header-compact-brand > div:first-child {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: .8rem;
+  }
+
+  .app-header-compact-brand > div:first-child svg {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .app-main--device {
+    padding: .875rem .875rem calc(var(--mobile-nav-height) + var(--safe-bottom) + 1rem);
+  }
+
+  .mobile-bottom-nav--mobile {
+    display: block;
+    min-height: calc(var(--mobile-nav-height) + var(--safe-bottom));
+  }
+
+  .mobile-bottom-nav--mobile > div {
+    min-height: var(--mobile-nav-height);
+    padding-inline: .4rem;
+    padding-block: .35rem;
+  }
+
+  .mobile-bottom-nav--mobile a,
+  .mobile-bottom-nav--mobile button {
+    min-height: 3.35rem;
+    gap: .2rem;
+    border-radius: .95rem;
+    padding-inline: .15rem;
+  }
+
+  .mobile-bottom-nav--mobile a span:last-child,
+  .mobile-bottom-nav--mobile button span:last-child {
+    max-width: 4.5rem;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .tablet-nav {
+    display: none;
+  }
+
+  .form-action-bar {
+    bottom: calc(var(--mobile-nav-height) + var(--safe-bottom));
+    margin-inline: -.875rem;
+    padding-inline: .875rem;
+  }
+
+  .empty-state-surface,
+  .error-state-surface {
+    min-height: 0;
+    padding: 1.75rem 1rem;
+    border-radius: 1.1rem;
+  }
+
+  .feedback-state-artwork {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 1rem;
+  }
+
+  .feedback-state-artwork > svg {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .feedback-state-copy {
+    max-width: 24rem;
+    font-size: .875rem;
+    line-height: 1.45rem;
+  }
+}
+
+/* Tablet gets its own horizontal navigation rail and denser two-column rhythm, not the phone bottom bar. */
+@media (min-width: 48rem) and (max-width: 74.999rem) {
+  :root {
+    --app-header-height: 4rem;
+    --mobile-nav-height: 0px;
+  }
+
+  .app-sidebar--desktop,
+  .mobile-bottom-nav--mobile {
+    display: none !important;
+  }
+
+  .app-content {
+    width: 100%;
+    margin-left: 0;
+    min-height: 100dvh;
+  }
+
+  .app-header > div {
+    min-height: var(--app-header-height);
+    padding-inline: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .app-header-compact-brand {
+    display: flex;
+  }
+
+  .app-header-desktop-workspace {
+    display: none;
+  }
+
+  .tablet-nav {
+    position: sticky;
+    top: var(--app-header-height);
+    z-index: 25;
+    display: block;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-border) 88%, transparent);
+    background: color-mix(in srgb, var(--lw-paper) 94%, transparent);
+    box-shadow: 0 10px 24px -26px rgba(35, 58, 49, .4);
+    backdrop-filter: blur(16px) saturate(115%);
+    -webkit-backdrop-filter: blur(16px) saturate(115%);
+  }
+
+  .tablet-nav-scroll {
+    display: flex;
+    width: min(100%, 84rem);
+    min-height: 3.65rem;
+    align-items: center;
+    gap: .35rem;
+    margin-inline: auto;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: .45rem clamp(1.25rem, 3vw, 2rem);
+    scrollbar-width: none;
+  }
+
+  .tablet-nav-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tablet-nav-item {
+    display: inline-flex;
+    min-height: 2.65rem;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    border: 1px solid transparent;
+    border-radius: .9rem;
+    padding: .5rem .8rem;
+    color: var(--color-muted);
+    font-size: .78rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .16s ease, background-color .16s ease, border-color .16s ease;
+  }
+
+  .tablet-nav-item:hover {
+    background: color-mix(in srgb, var(--lw-sage) 62%, white);
+    color: var(--lw-emerald-dark);
+  }
+
+  .tablet-nav-item:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .tablet-nav-item-active {
+    border-color: var(--lw-sage-strong);
+    background: var(--lw-sage);
+    color: var(--lw-emerald-dark);
+  }
+
+  .app-main--device {
+    padding: 1.25rem clamp(1.25rem, 3vw, 2rem) 2rem;
+  }
+
+  .app-main--device > div {
+    width: min(100%, 80rem);
+  }
+
+  .form-action-bar {
+    bottom: 0;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+  }
+
+  .empty-state-surface,
+  .error-state-surface {
+    min-height: 15rem;
+    padding: 2.25rem 1.5rem;
+  }
+}
+
+/* Desktop has a persistent left rail and a wider workspace header; no mobile/tablet nav is mounted visibly. */
+@media (min-width: 75rem) {
+  :root {
+    --app-header-height: 4rem;
+    --mobile-nav-height: 0px;
+  }
+
+  .app-sidebar--desktop {
+    display: block;
+    width: var(--app-sidebar-width);
+  }
+
+  .app-content {
+    width: calc(100% - var(--app-sidebar-width));
+    margin-left: var(--app-sidebar-width);
+  }
+
+  .app-header-compact-brand {
+    display: none;
+  }
+
+  .app-header-desktop-workspace {
+    display: flex;
+  }
+
+  .tablet-nav,
+  .mobile-bottom-nav--mobile {
+    display: none !important;
+  }
+
+  .app-main--device {
+    padding: 1.5rem clamp(1.5rem, 2.5vw, 2.5rem) 2.5rem;
+  }
+
+  .app-main--device > div {
+    width: min(100%, 88rem);
+  }
+
+  .form-action-bar {
+    bottom: 0;
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
+  }
+}
+
+/* Device-specific skeleton trees reserve the right silhouette before content arrives. */
+.loading-state {
+  width: 100%;
+  min-width: 0;
+  --loading-shimmer: linear-gradient(110deg, rgba(214, 224, 216, .52) 28%, rgba(255, 255, 255, .94) 44%, rgba(214, 224, 216, .52) 60%);
+}
+
+.loading-layout {
+  display: none;
+  width: 100%;
+  min-width: 0;
+  gap: 1rem;
+}
+
+.loading-layout--mobile {
+  display: grid;
+  gap: .85rem;
+}
+
+.loading-record,
+.loading-summary {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--lw-sage-strong) 78%, var(--color-border));
+  background: color-mix(in srgb, var(--lw-paper) 96%, white);
+  box-shadow: 0 14px 30px -27px rgba(35, 58, 49, .24);
+}
+
+.loading-summary {
+  border-radius: 1.1rem;
+  padding: 1rem 1.1rem;
+}
+
+.loading-record--desktop {
+  border-radius: 1.25rem;
+  padding: 1.1rem;
+}
+
+.loading-mobile-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  padding: .2rem .05rem .4rem;
+}
+
+.loading-mobile-summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-block: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
+  padding: .85rem .25rem;
+}
+
+.loading-mobile-summary-divider {
+  width: 1px;
+  height: 2.25rem;
+  flex: 0 0 1px;
+  background: var(--color-border);
+}
+
+.loading-mobile-toolbar,
+.loading-tablet-toolbar {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: .55rem;
+}
+
+.loading-record-grid--mobile {
+  display: grid;
+  gap: .7rem;
+}
+
+.loading-record--mobile {
+  border-radius: 1.1rem;
+  padding: .9rem;
+}
+
+.loading-record--mobile .loading-skeleton {
+  opacity: .9;
+}
+
+@media (min-width: 48rem) {
+  .loading-layout--mobile {
+    display: none;
+  }
+
+  .loading-layout--tablet {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .loading-tablet-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .25rem 0;
+  }
+
+  .loading-summary-grid--tablet {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .85rem;
+  }
+
+  .loading-tablet-toolbar {
+    padding-block: .15rem;
+  }
+
+  .loading-record-grid--tablet {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: .85rem;
+  }
+
+  .loading-record--tablet {
+    border-radius: 1.15rem;
+    padding: 1rem;
+  }
+}
+
+@media (min-width: 75rem) {
+  .loading-layout--tablet,
+  .loading-layout--mobile {
+    display: none;
+  }
+
+  .loading-layout--desktop {
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .loading-desktop-welcome {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid color-mix(in srgb, var(--lw-sage-strong) 85%, white);
+    border-radius: 1.5rem;
+    background: linear-gradient(120deg, color-mix(in srgb, var(--lw-sage) 76%, white), var(--lw-paper) 64%, color-mix(in srgb, var(--lw-lilac) 35%, white));
+    padding: 1.25rem 1.4rem;
+    box-shadow: 0 18px 40px -32px rgba(35, 58, 49, .34);
+  }
+
+  .loading-desktop-brand {
+    display: grid;
+    width: 3.6rem;
+    height: 3.6rem;
+    flex: 0 0 3.6rem;
+    place-items: center;
+    border: 1px solid var(--lw-sage-strong);
+    border-radius: 1.15rem;
+    background: rgba(255, 253, 247, .9);
+  }
+
+  .loading-summary-grid--desktop {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .9rem;
+  }
+
+  .loading-desktop-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(16rem, .75fr);
+    align-items: start;
+    gap: 1rem;
+  }
+
+  .loading-desktop-section,
+  .loading-desktop-rail {
+    min-width: 0;
+    border: 1px solid color-mix(in srgb, var(--lw-sage-strong) 72%, var(--color-border));
+    border-radius: 1.35rem;
+    background: color-mix(in srgb, var(--lw-paper) 94%, white);
+    padding: 1.15rem;
+    box-shadow: 0 16px 34px -30px rgba(35, 58, 49, .24);
+  }
+
+  .loading-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-border) 75%, transparent);
+  }
+
+  .loading-record-list {
+    display: grid;
+    gap: .75rem;
+    padding-top: .9rem;
+  }
+}
+
+/* Keep motion quiet on phones and when the user has requested reduced motion. */
+@media (max-width: 47.999rem), (prefers-reduced-motion: reduce) {
+  .loading-skeleton::after {
+    display: none;
+    animation: none;
+  }
+}
+
+/* Dialog geometry is explicit per device and always viewport-centered, including on phones. */
+.confirm-dialog-shell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(.75rem, var(--safe-top)) max(.75rem, var(--safe-right)) max(.75rem, var(--safe-bottom)) max(.75rem, var(--safe-left));
+}
+
+.confirm-dialog-panel {
+  width: min(100%, 29rem);
+  max-width: 100%;
+  max-height: min(88dvh, 42rem);
+  margin: 0;
+  border-radius: 1.4rem;
+  overscroll-behavior: contain;
+}
+
+.confirm-dialog-panel > div:first-child {
+  padding: 1.1rem 1.2rem 1.15rem;
+}
+
+.confirm-dialog-actions {
+  gap: .6rem;
+  padding: 1rem 1.2rem max(1rem, var(--safe-bottom));
+}
+
+@media (max-width: 47.999rem) {
+  .confirm-dialog-shell {
+    align-items: center;
+    overflow-y: auto;
+    padding: max(.75rem, var(--safe-top)) .75rem max(.75rem, var(--safe-bottom));
+  }
+
+  .confirm-dialog-panel {
+    width: min(100%, 27rem);
+    max-height: min(86dvh, 38rem);
+    border-radius: 1.25rem;
+  }
+
+  .confirm-dialog-panel > div:first-child {
+    padding: 1rem 1rem 1.1rem;
+  }
+
+  .confirm-dialog-panel .grid.size-14 {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: .9rem;
+  }
+
+  .confirm-dialog-actions {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: .85rem 1rem max(1rem, var(--safe-bottom));
+  }
+
+  .confirm-dialog-actions button {
+    width: 100%;
+    min-height: 2.875rem;
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 74.999rem) {
+  .confirm-dialog-panel {
+    width: min(100%, 34rem);
+    border-radius: 1.5rem;
+  }
+
+  .confirm-dialog-panel > div:first-child {
+    padding: 1.35rem 1.5rem 1.4rem;
+  }
+
+  .confirm-dialog-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+    padding: 1rem 1.5rem;
+  }
+
+  .confirm-dialog-actions button {
+    width: auto;
+    min-width: 7.5rem;
+  }
+}
+
+@media (min-width: 75rem) {
+  .confirm-dialog-panel {
+    width: min(100%, 30rem);
+    border-radius: 1.6rem;
+  }
+
+  .confirm-dialog-panel > div:first-child {
+    padding: 1.5rem 1.6rem 1.55rem;
+  }
+
+  .confirm-dialog-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+    padding: 1rem 1.6rem;
+  }
+
+  .confirm-dialog-actions button {
+    width: auto;
+    min-width: 7.5rem;
+  }
+}
+
+@media (max-height: 620px) and (max-width: 74.999rem) {
+  .confirm-dialog-panel {
+    max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 1rem);
+  }
+
+  .confirm-dialog-panel > div:first-child {
+    padding-top: .85rem;
+    padding-bottom: .85rem;
+  }
+}
+
+/* Report search/page skeleton has three true structures, matching the result cards at each breakpoint. */
+.report-results-loading {
+  width: 100%;
+  min-width: 0;
+}
+
+.report-results-skeleton-layout {
+  display: none;
+  min-width: 0;
+  gap: .75rem;
+}
+
+.report-results-skeleton-layout--mobile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.report-skeleton-card {
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--lw-sage-strong) 78%, var(--color-border));
+  background: color-mix(in srgb, var(--lw-paper) 97%, white);
+  box-shadow: 0 12px 28px -26px rgba(35, 58, 49, .25);
+}
+
+.report-skeleton-card--mobile {
+  border-radius: 1.05rem;
+  padding: .9rem;
+}
+
+@media (min-width: 48rem) and (max-width: 74.999rem) {
+  .report-results-skeleton-layout--mobile {
+    display: none;
+  }
+
+  .report-results-skeleton-layout--tablet {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .9rem;
+  }
+
+  .report-skeleton-card--tablet {
+    border-radius: 1.2rem;
+    padding: 1rem;
+  }
+}
+
+@media (min-width: 75rem) {
+  .report-results-skeleton-layout--mobile,
+  .report-results-skeleton-layout--tablet {
+    display: none;
+  }
+
+  .report-results-skeleton-layout--desktop {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .report-skeleton-card--desktop {
+    border-radius: 1.35rem;
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 47.999rem), (prefers-reduced-motion: reduce) {
+  .report-results-loading .loading-skeleton::after {
+    display: none;
+  }
+}
+
+/* Keep mobile-only overlays tied to the same breakpoint as the phone navigation. */
+.mobile-menu-overlay {
+  display: none;
+}
+
+@media (max-width: 47.999rem) {
+  .mobile-menu-overlay {
+    display: block;
+  }
+
+  .app-main--device {
+    padding-inline: .75rem !important;
+  }
+
+  .form-action-bar {
+    margin-inline: -.75rem;
+    padding-inline: .75rem;
+  }
+}
+
+/* The wide-tablet band keeps page-level headers in the tablet composition even at landscape widths. */
+@media (min-width: 64rem) and (max-width: 74.999rem) {
+  .page-hero > .relative.flex {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.15rem;
+  }
+
+  .page-hero [data-page-action] {
+    width: min(100%, 24rem);
+  }
+
+  .form-action-bar {
+    margin-inline: calc(-1 * clamp(1rem, 2.1vw, 2rem));
+    padding-inline: clamp(1rem, 2.1vw, 2rem);
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 63.999rem) {
+  .form-action-bar {
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+  }
+}
+
+/* Align component-level breakpoints with the same phone/tablet split as the application shell. */
+.toast-container {
+  left: .75rem;
+  right: .75rem;
+  width: auto;
+}
+
+@media (max-width: 47.999rem) {
+  .toast-container {
+    left: .75rem;
+    right: .75rem;
+    width: auto;
+  }
+}
+
+@media (min-width: 48rem) {
+  .toast-container {
+    left: auto;
+    right: 1rem;
+    width: min(calc(100% - 2rem), 24rem);
+  }
+}
+
+@media (max-width: 47.999rem) {
+  .app-header .text-right {
+    display: none !important;
+  }
+
+  .page-hero > .relative.flex {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .page-hero [data-page-action] {
+    width: 100%;
+  }
+
+  .entity-list-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .8rem;
+    padding: .95rem;
+  }
+
+  .entity-list-item > div:last-child {
+    min-width: 0;
+    padding-left: 0;
+    gap: .5rem;
+  }
+
+  .entity-list-item > div:last-child > * {
+    min-width: 0;
+  }
+
+  .entity-list-toolbar {
+    padding: .875rem !important;
+  }
+
+  .entity-list-pagination {
+    gap: .75rem;
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 74.999rem) {
+  .entity-list-item {
+    gap: 1rem;
+    padding-block: 1rem;
+  }
+
+  .entity-list-toolbar {
+    padding: 1.1rem 1.25rem;
+  }
+
+  .page-hero {
+    border-radius: 1.35rem;
+  }
+
+  .page-hero > .relative.flex {
+    gap: 1.25rem;
+  }
+
+  .confirm-dialog-shell {
+    padding-inline: max(1rem, var(--safe-left)) max(1rem, var(--safe-right));
+  }
+}

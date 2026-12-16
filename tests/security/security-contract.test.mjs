@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+test('security headers and auth hardening are present', () => {
+  const nextConfig = readFileSync('next.config.ts', 'utf8');
+  const login = readFileSync('app/api/auth/login/route.ts', 'utf8');
+  const password = readFileSync('lib/server/password.ts', 'utf8');
+  const search = readFileSync('app/api/reports/search/route.ts', 'utf8');
+  const clientAuth = readFileSync('components/auth/auth-provider.tsx', 'utf8');
+  const authClient = readFileSync('lib/auth.ts', 'utf8');
+  const smoke = readFileSync('scripts/smoke-backend.mjs', 'utf8');
+  assert.match(nextConfig, /X-Content-Type-Options/);
+  assert.match(nextConfig, /X-Frame-Options/);
+  assert.match(nextConfig, /Referrer-Policy/);
+  assert.match(nextConfig, /Content-Security-Policy-Report-Only/);
+  assert.match(nextConfig, /frame-ancestors 'none'/);
+  assert.match(nextConfig, /object-src 'none'/);
+  assert.match(nextConfig, /X-DNS-Prefetch-Control/);
+  assert.match(nextConfig, /X-Permitted-Cross-Domain-Policies/);
+  assert.match(login, /assertLoginAllowed/);
+  assert.match(login, /recordLoginFailure/);
+  assert.match(login, /clearLoginFailures/);
+  assert.match(password, /MIN_PASSWORD_LENGTH = 8/);
+  assert.match(password, /PASSWORD_PREFIX = "pbkdf2-sha256-v1"/);
+  assert.match(password, /PBKDF2_ITERATIONS = 100_000/);
+  assert.match(login, /remember\?: unknown/);
+  assert.match(login, /setServerSession\(user, remember\)/);
+  assert.match(search, /reports_search MATCH \?/);
+  assert.match(search, /MAX_QUERY_CHARS = 120/);
+  assert.match(clientAuth, /setUser\(null\)/);
+  assert.match(authClient, /return null;/);
+  assert.match(smoke, /iterations: 100_000/);
+  assert.doesNotMatch(smoke, /iterations: 120000/);
+  assert.match(readFileSync('app/api/auth/session/route.ts', 'utf8'), /Cache-Control.*no-store/);
+});

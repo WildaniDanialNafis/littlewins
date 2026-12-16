@@ -1,0 +1,1649 @@
+{
+  "timestamp": "2026-09-02T03:03:00.053Z",
+  "routeDefinitions": 36,
+  "checks": 106,
+  "results": [
+    {
+      "feature": "health",
+      "method": "GET",
+      "path": "/api/health",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "health",
+      "method": "GET",
+      "path": "/api/health",
+      "role": "teacher",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "health",
+      "method": "GET",
+      "path": "/api/health",
+      "role": "student",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "login",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "role": "public",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "session",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "session",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "role": "teacher",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "session",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "role": "student",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "bootstrap",
+      "method": "GET",
+      "path": "/api/bootstrap",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "bootstrap",
+      "method": "GET",
+      "path": "/api/bootstrap",
+      "role": "teacher",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "bootstrap",
+      "method": "GET",
+      "path": "/api/bootstrap",
+      "role": "student",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "students.list",
+      "method": "GET",
+      "path": "/api/students",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "students.list",
+      "method": "GET",
+      "path": "/api/students",
+      "role": "teacher",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "students.list",
+      "method": "GET",
+      "path": "/api/students",
+      "role": "student",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "students.create",
+      "method": "POST",
+      "path": "/api/students",
+      "role": "admin",
+      "status": 400,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        201,
+        400,
+        404,
+        409,
+        413,
+        415,
+        422
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "students.create",
+      "method": "POST",
+      "path": "/api/students",
+      "role": "teacher",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "students.create",
+      "method": "POST",
+      "path": "/api/students",
+      "role": "student",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "students.item",
+      "method": "GET",
+      "path": "/api/students/3",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": true,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "students.item",
+      "method": "GET",
+      "path": "/api/students/3",
+      "role": "teacher",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": true,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "students.item",
+      "method": "GET",
+      "path": "/api/students/3",
+      "role": "student",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        404
+      ],
+      "scoped": true,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "students.update",
+      "method": "PATCH",
+      "path": "/api/students/999999",
+      "role": "admin",
+      "status": 404,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404,
+        409,
+        422
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "students.update",
+      "method": "PATCH",
+      "path": "/api/students/999999",
+      "role": "teacher",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "students.update",
+      "method": "PATCH",
+      "path": "/api/students/999999",
+      "role": "student",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "students.delete",
+      "method": "DELETE",
+      "path": "/api/students/999999",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404,
+        409,
+        422
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "students.delete",
+      "method": "DELETE",
+      "path": "/api/students/999999",
+      "role": "teacher",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "students.delete",
+      "method": "DELETE",
+      "path": "/api/students/999999",
+      "role": "student",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "students.progress",
+      "method": "GET",
+      "path": "/api/students/3/progress",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": true,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "students.progress",
+      "method": "GET",
+      "path": "/api/students/3/progress",
+      "role": "teacher",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": true,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "students.progress",
+      "method": "GET",
+      "path": "/api/students/3/progress",
+      "role": "student",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        404
+      ],
+      "scoped": true,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "tutors.list",
+      "method": "GET",
+      "path": "/api/tutors",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "tutors.list",
+      "method": "GET",
+      "path": "/api/tutors",
+      "role": "teacher",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "tutors.list",
+      "method": "GET",
+      "path": "/api/tutors",
+      "role": "student",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "tutors.create",
+      "method": "POST",
+      "path": "/api/tutors",
+      "role": "admin",
+      "status": 400,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        201,
+        400,
+        404,
+        409,
+        413,
+        415,
+        422
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "tutors.create",
+      "method": "POST",
+      "path": "/api/tutors",
+      "role": "teacher",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "tutors.create",
+      "method": "POST",
+      "path": "/api/tutors",
+      "role": "student",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "tutors.item",
+      "method": "GET",
+      "path": "/api/tutors/2",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "tutors.item",
+      "method": "GET",
+      "path": "/api/tutors/2",
+      "role": "teacher",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "tutors.item",
+      "method": "GET",
+      "path": "/api/tutors/2",
+      "role": "student",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "tutors.update",
+      "method": "PATCH",
+      "path": "/api/tutors/999999",
+      "role": "admin",
+      "status": 404,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404,
+        409,
+        422
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "tutors.update",
+      "method": "PATCH",
+      "path": "/api/tutors/999999",
+      "role": "teacher",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "tutors.update",
+      "method": "PATCH",
+      "path": "/api/tutors/999999",
+      "role": "student",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "tutors.delete",
+      "method": "DELETE",
+      "path": "/api/tutors/999999",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404,
+        409,
+        422
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "tutors.delete",
+      "method": "DELETE",
+      "path": "/api/tutors/999999",
+      "role": "teacher",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "tutors.delete",
+      "method": "DELETE",
+      "path": "/api/tutors/999999",
+      "role": "student",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "classes.list",
+      "method": "GET",
+      "path": "/api/classes",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "classes.list",
+      "method": "GET",
+      "path": "/api/classes",
+      "role": "teacher",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "classes.list",
+      "method": "GET",
+      "path": "/api/classes",
+      "role": "student",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "classes.create",
+      "method": "POST",
+      "path": "/api/classes",
+      "role": "admin",
+      "status": 400,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        201,
+        400,
+        404,
+        409,
+        413,
+        415,
+        422
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "classes.create",
+      "method": "POST",
+      "path": "/api/classes",
+      "role": "teacher",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "classes.create",
+      "method": "POST",
+      "path": "/api/classes",
+      "role": "student",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "classes.item",
+      "method": "GET",
+      "path": "/api/classes/2",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "classes.item",
+      "method": "GET",
+      "path": "/api/classes/2",
+      "role": "teacher",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "classes.item",
+      "method": "GET",
+      "path": "/api/classes/2",
+      "role": "student",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "classes.update",
+      "method": "PATCH",
+      "path": "/api/classes/999999",
+      "role": "admin",
+      "status": 404,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404,
+        409,
+        422
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "classes.update",
+      "method": "PATCH",
+      "path": "/api/classes/999999",
+      "role": "teacher",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "classes.update",
+      "method": "PATCH",
+      "path": "/api/classes/999999",
+      "role": "student",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "classes.delete",
+      "method": "DELETE",
+      "path": "/api/classes/999999",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404,
+        409,
+        422
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "classes.delete",
+      "method": "DELETE",
+      "path": "/api/classes/999999",
+      "role": "teacher",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "classes.delete",
+      "method": "DELETE",
+      "path": "/api/classes/999999",
+      "role": "student",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "programs.list",
+      "method": "GET",
+      "path": "/api/programs",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "programs.list",
+      "method": "GET",
+      "path": "/api/programs",
+      "role": "teacher",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "programs.list",
+      "method": "GET",
+      "path": "/api/programs",
+      "role": "student",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "programs.create",
+      "method": "POST",
+      "path": "/api/programs",
+      "role": "admin",
+      "status": 400,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        201,
+        400,
+        404,
+        409,
+        413,
+        415,
+        422
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "programs.create",
+      "method": "POST",
+      "path": "/api/programs",
+      "role": "teacher",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "programs.create",
+      "method": "POST",
+      "path": "/api/programs",
+      "role": "student",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "programs.item",
+      "method": "GET",
+      "path": "/api/programs/9",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "programs.item",
+      "method": "GET",
+      "path": "/api/programs/9",
+      "role": "teacher",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "programs.item",
+      "method": "GET",
+      "path": "/api/programs/9",
+      "role": "student",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "programs.update",
+      "method": "PATCH",
+      "path": "/api/programs/999999",
+      "role": "admin",
+      "status": 404,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404,
+        409,
+        422
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "programs.update",
+      "method": "PATCH",
+      "path": "/api/programs/999999",
+      "role": "teacher",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "programs.update",
+      "method": "PATCH",
+      "path": "/api/programs/999999",
+      "role": "student",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "programs.delete",
+      "method": "DELETE",
+      "path": "/api/programs/999999",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404,
+        409,
+        422
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "programs.delete",
+      "method": "DELETE",
+      "path": "/api/programs/999999",
+      "role": "teacher",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "programs.delete",
+      "method": "DELETE",
+      "path": "/api/programs/999999",
+      "role": "student",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "reports.list",
+      "method": "GET",
+      "path": "/api/reports?limit=5",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "reports.list",
+      "method": "GET",
+      "path": "/api/reports?limit=5",
+      "role": "teacher",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "reports.list",
+      "method": "GET",
+      "path": "/api/reports?limit=5",
+      "role": "student",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "reports.create",
+      "method": "POST",
+      "path": "/api/reports",
+      "role": "admin",
+      "status": 400,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        201,
+        400,
+        404,
+        409,
+        413,
+        415,
+        422
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "reports.create",
+      "method": "POST",
+      "path": "/api/reports",
+      "role": "teacher",
+      "status": 400,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        201,
+        400,
+        404,
+        409,
+        413,
+        415,
+        422
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "reports.create",
+      "method": "POST",
+      "path": "/api/reports",
+      "role": "student",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "reports.item",
+      "method": "GET",
+      "path": "/api/reports/10",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": true,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "reports.item",
+      "method": "GET",
+      "path": "/api/reports/10",
+      "role": "teacher",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": true,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "reports.item",
+      "method": "GET",
+      "path": "/api/reports/9",
+      "role": "student",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        404
+      ],
+      "scoped": true,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "reports.update",
+      "method": "PATCH",
+      "path": "/api/reports/999999",
+      "role": "admin",
+      "status": 404,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404,
+        409,
+        422
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "reports.update",
+      "method": "PATCH",
+      "path": "/api/reports/999999",
+      "role": "teacher",
+      "status": 404,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404,
+        409,
+        422
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "reports.update",
+      "method": "PATCH",
+      "path": "/api/reports/999999",
+      "role": "student",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "reports.delete",
+      "method": "DELETE",
+      "path": "/api/reports/999999",
+      "role": "admin",
+      "status": 404,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404,
+        409,
+        422
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "reports.delete",
+      "method": "DELETE",
+      "path": "/api/reports/999999",
+      "role": "teacher",
+      "status": 404,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404,
+        409,
+        422
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "reports.delete",
+      "method": "DELETE",
+      "path": "/api/reports/999999",
+      "role": "student",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "reports.search",
+      "method": "GET",
+      "path": "/api/reports/search?q=a",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "reports.search",
+      "method": "GET",
+      "path": "/api/reports/search?q=a",
+      "role": "teacher",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "reports.search",
+      "method": "GET",
+      "path": "/api/reports/search?q=a",
+      "role": "student",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "reports.photos.list",
+      "method": "GET",
+      "path": "/api/reports/10/photos",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": true,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "reports.photos.list",
+      "method": "GET",
+      "path": "/api/reports/10/photos",
+      "role": "teacher",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": true,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "reports.photos.list",
+      "method": "GET",
+      "path": "/api/reports/9/photos",
+      "role": "student",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        404
+      ],
+      "scoped": true,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "reports.photos.create",
+      "method": "POST",
+      "path": "/api/reports/10/photos",
+      "role": "admin",
+      "status": 413,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        201,
+        400,
+        404,
+        409,
+        413,
+        415,
+        422
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "reports.photos.create",
+      "method": "POST",
+      "path": "/api/reports/10/photos",
+      "role": "teacher",
+      "status": 413,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        201,
+        400,
+        404,
+        409,
+        413,
+        415,
+        422
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "reports.photos.create",
+      "method": "POST",
+      "path": "/api/reports/10/photos",
+      "role": "student",
+      "status": 403,
+      "expectedAllowed": false,
+      "expectedStatuses": [
+        401,
+        403,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": true
+    },
+    {
+      "feature": "sessions.list",
+      "method": "GET",
+      "path": "/api/sessions?limit=5",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "sessions.list",
+      "method": "GET",
+      "path": "/api/sessions?limit=5",
+      "role": "teacher",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "sessions.list",
+      "method": "GET",
+      "path": "/api/sessions?limit=5",
+      "role": "student",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "dashboard",
+      "method": "GET",
+      "path": "/api/dashboard",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "dashboard",
+      "method": "GET",
+      "path": "/api/dashboard",
+      "role": "teacher",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "dashboard",
+      "method": "GET",
+      "path": "/api/dashboard",
+      "role": "student",
+      "status": 200,
+      "expectedAllowed": true,
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "scoped": false,
+      "hasErrorEnvelope": false
+    },
+    {
+      "feature": "logout",
+      "method": "POST",
+      "role": "admin",
+      "status": 200,
+      "expectedAllowed": true,
+      "revoked": true,
+      "sessionStatusAfterLogout": 200,
+      "sessionPayloadAfterLogout": null
+    },
+    {
+      "feature": "logout",
+      "method": "POST",
+      "role": "teacher",
+      "status": 200,
+      "expectedAllowed": true,
+      "revoked": true,
+      "sessionStatusAfterLogout": 200,
+      "sessionPayloadAfterLogout": null
+    },
+    {
+      "feature": "logout",
+      "method": "POST",
+      "role": "student",
+      "status": 200,
+      "expectedAllowed": true,
+      "revoked": true,
+      "sessionStatusAfterLogout": 200,
+      "sessionPayloadAfterLogout": null
+    }
+  ],
+  "dimensions": [
+    "availability",
+    "authorization",
+    "validation",
+    "error-shape",
+    "role-isolation",
+    "HTTP-contract",
+    "session-lifecycle"
+  ]
+}

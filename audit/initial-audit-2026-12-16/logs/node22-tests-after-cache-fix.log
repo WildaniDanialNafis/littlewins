@@ -1,0 +1,770 @@
+TAP version 13
+# Subtest: login form accessibility contract
+ok 1 - login form accessibility contract
+  ---
+  duration_ms: 0.774327
+  type: 'test'
+  ...
+# Subtest: feedback and loading expose status semantics
+ok 2 - feedback and loading expose status semantics
+  ---
+  duration_ms: 0.439732
+  type: 'test'
+  ...
+# (node:10624) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: malformed login inputs fail safely
+ok 3 - malformed login inputs fail safely
+  ---
+  duration_ms: 0.890272
+  type: 'test'
+  ...
+# Subtest: open redirect mutant is rejected
+ok 4 - open redirect mutant is rejected
+  ---
+  duration_ms: 0.21902
+  type: 'test'
+  ...
+# Subtest: bounded limits remain within contract for generated inputs
+ok 5 - bounded limits remain within contract for generated inputs
+  ---
+  duration_ms: 1.104064
+  type: 'test'
+  ...
+# (node:10646) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: loadAll deduplicates concurrent callers
+ok 6 - loadAll deduplicates concurrent callers
+  ---
+  duration_ms: 38.320609
+  type: 'test'
+  ...
+# Subtest: loadAll isolates in-flight bootstrap requests across cache invalidation
+ok 7 - loadAll isolates in-flight bootstrap requests across cache invalidation
+  ---
+  duration_ms: 1.081359
+  type: 'test'
+  ...
+# Subtest: new password hashes use Cloudflare-compatible PBKDF2-SHA256
+ok 8 - new password hashes use Cloudflare-compatible PBKDF2-SHA256
+  ---
+  duration_ms: 78.105323
+  type: 'test'
+  ...
+# Subtest: legacy hashes remain verifiable for seamless login-time upgrade
+ok 9 - legacy hashes remain verifiable for seamless login-time upgrade
+  ---
+  duration_ms: 3.6961
+  type: 'test'
+  ...
+# Subtest: Cloudflare-compatible password policy accepts 100000 iterations and rejects unsupported 600000 hashes
+ok 10 - Cloudflare-compatible password policy accepts 100000 iterations and rejects unsupported 600000 hashes
+  ---
+  duration_ms: 45.729984
+  type: 'test'
+  ...
+# Subtest: Cloudflare-compatible PBKDF2 verifies the 100000-iteration production-compatible hash
+ok 11 - Cloudflare-compatible PBKDF2 verifies the 100000-iteration production-compatible hash
+  ---
+  duration_ms: 22.907972
+  type: 'test'
+  ...
+# Subtest: security headers and auth hardening are present
+ok 12 - security headers and auth hardening are present
+  ---
+  duration_ms: 1.083944
+  type: 'test'
+  ...
+# (node:10690) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: role homes are stable
+ok 13 - role homes are stable
+  ---
+  duration_ms: 0.689349
+  type: 'test'
+  ...
+# Subtest: safe redirects never cross role boundaries
+ok 14 - safe redirects never cross role boundaries
+  ---
+  duration_ms: 0.137177
+  type: 'test'
+  ...
+# Subtest: login validation trims username and rejects empty credentials
+ok 15 - login validation trims username and rejects empty credentials
+  ---
+  duration_ms: 0.601176
+  type: 'test'
+  ...
+# Subtest: demo account contract stays coherent
+ok 16 - demo account contract stays coherent
+  ---
+  duration_ms: 0.12614
+  type: 'test'
+  ...
+# Subtest: client identity is never persisted in browser storage
+ok 17 - client identity is never persisted in browser storage
+  ---
+  duration_ms: 0.184348
+  type: 'test'
+  ...
+# Subtest: client session safely returns null during server-side evaluation
+ok 18 - client session safely returns null during server-side evaluation
+  ---
+  duration_ms: 0.140171
+  type: 'test'
+  ...
+# Subtest: braces guard contract accepts a nested npm lock entry
+ok 19 - braces guard contract accepts a nested npm lock entry
+  ---
+  duration_ms: 0.984674
+  type: 'test'
+  ...
+# Subtest: braces guard contract accepts multiple consumers only when each is pinned
+ok 20 - braces guard contract accepts multiple consumers only when each is pinned
+  ---
+  duration_ms: 0.198519
+  type: 'test'
+  ...
+# Subtest: braces guard contract rejects an unguarded nested braces package
+ok 21 - braces guard contract rejects an unguarded nested braces package
+  ---
+  duration_ms: 1.10816
+  type: 'test'
+  ...
+# Subtest: braces guard contract rejects missing integrity metadata
+ok 22 - braces guard contract rejects missing integrity metadata
+  ---
+  duration_ms: 0.196817
+  type: 'test'
+  ...
+# Subtest: braces guard contract rejects absent consumer entries rather than passing vacuously
+ok 23 - braces guard contract rejects absent consumer entries rather than passing vacuously
+  ---
+  duration_ms: 0.13314
+  type: 'test'
+  ...
+# (node:10712) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: mappers normalize API rows predictably
+ok 24 - mappers normalize API rows predictably
+  ---
+  duration_ms: 1.986604
+  type: 'test'
+  ...
+# Subtest: list/search/loadAll honor API envelopes
+ok 25 - list/search/loadAll honor API envelopes
+  ---
+  duration_ms: 21.52667
+  type: 'test'
+  ...
+# Subtest: all client mutation helpers preserve API contract and method mapping
+ok 26 - all client mutation helpers preserve API contract and method mapping
+  ---
+  duration_ms: 5.838078
+  type: 'test'
+  ...
+# Subtest: client request surfaces HTTP failures and tolerates non-JSON error bodies
+ok 27 - client request surfaces HTTP failures and tolerates non-JSON error bodies
+  ---
+  duration_ms: 1.166518
+  type: 'test'
+  ...
+# Subtest: client request tolerates successful responses without a data envelope
+ok 28 - client request tolerates successful responses without a data envelope
+  ---
+  duration_ms: 0.38466
+  type: 'test'
+  ...
+# Subtest: client request handles cache, expiry, caller abort signals, and mutation invalidation
+ok 29 - client request handles cache, expiry, caller abort signals, and mutation invalidation
+  ---
+  duration_ms: 2.475741
+  type: 'test'
+  ...
+# Subtest: cache invalidation detaches old in-flight reads and prevents stale cache writes
+ok 30 - cache invalidation detaches old in-flight reads and prevents stale cache writes
+  ---
+  duration_ms: 0.62989
+  type: 'test'
+  ...
+# Subtest: client mappings cover fallback and optional collections safely
+ok 31 - client mappings cover fallback and optional collections safely
+  ---
+  duration_ms: 0.338811
+  type: 'test'
+  ...
+# Subtest: report list query parameters and photo early-return contract are stable
+ok 32 - report list query parameters and photo early-return contract are stable
+  ---
+  duration_ms: 0.56371
+  type: 'test'
+  ...
+# Subtest: request composes caller signal and timeout signal for signal-aware fetch
+ok 33 - request composes caller signal and timeout signal for signal-aware fetch
+  ---
+  duration_ms: 0.48483
+  type: 'test'
+  ...
+# Subtest: request covers API error envelopes, cache replay, and no-envelope responses
+ok 34 - request covers API error envelopes, cache replay, and no-envelope responses
+  ---
+  duration_ms: 1.018154
+  type: 'test'
+  ...
+# Subtest: client read cache selects bounded TTL by endpoint family and default
+ok 35 - client read cache selects bounded TTL by endpoint family and default
+  ---
+  duration_ms: 2.26945
+  type: 'test'
+  ...
+# Subtest: loadAll cache and malformed bootstrap payload fallbacks remain stable
+ok 36 - loadAll cache and malformed bootstrap payload fallbacks remain stable
+  ---
+  duration_ms: 0.584882
+  type: 'test'
+  ...
+# Subtest: loadAll tolerates a null API payload without throwing
+ok 37 - loadAll tolerates a null API payload without throwing
+  ---
+  duration_ms: 0.713926
+  type: 'test'
+  ...
+# Subtest: report helpers cover nested collections, all attendance values, and upload guards
+ok 38 - report helpers cover nested collections, all attendance values, and upload guards
+  ---
+  duration_ms: 3.442838
+  type: 'test'
+  ...
+# Subtest: request timeout callback aborts an in-flight fetch and always clears its timer
+ok 39 - request timeout callback aborts an in-flight fetch and always clears its timer
+  ---
+  duration_ms: 0.687406
+  type: 'test'
+  ...
+# Subtest: mappers cover populated optional scalar fields and all report status shapes
+ok 40 - mappers cover populated optional scalar fields and all report status shapes
+  ---
+  duration_ms: 0.462767
+  type: 'test'
+  ...
+# Subtest: report mapper rejects empty and non-finite assessment values safely
+ok 41 - report mapper rejects empty and non-finite assessment values safely
+  ---
+  duration_ms: 0.251108
+  type: 'test'
+  ...
+# Subtest: remaining mapper and response fallbacks cover absent and alternate branches
+ok 42 - remaining mapper and response fallbacks cover absent and alternate branches
+  ---
+  duration_ms: 0.994018
+  type: 'test'
+  ...
+# Subtest: request covers missing error message, inactive account payloads, and populated bootstrap
+ok 43 - request covers missing error message, inactive account payloads, and populated bootstrap
+  ---
+  duration_ms: 1.384186
+  type: 'test'
+  ...
+# Subtest: request handles a null nested error payload safely
+ok 44 - request handles a null nested error payload safely
+  ---
+  duration_ms: 0.499713
+  type: 'test'
+  ...
+# Subtest: request handles a non-error structured failure payload
+ok 45 - request handles a non-error structured failure payload
+  ---
+  duration_ms: 0.434054
+  type: 'test'
+  ...
+# Subtest: request distinguishes a structured error payload without a message
+ok 46 - request distinguishes a structured error payload without a message
+  ---
+  duration_ms: 0.543829
+  type: 'test'
+  ...
+# Subtest: report creation and update safely fall back when response report is absent
+ok 47 - report creation and update safely fall back when response report is absent
+  ---
+  duration_ms: 0.61023
+  type: 'test'
+  ...
+# Subtest: nested report collections normalize missing child fields safely
+ok 48 - nested report collections normalize missing child fields safely
+  ---
+  duration_ms: 0.208204
+  type: 'test'
+  ...
+# Subtest: bootstrap reports primitive and null fallbacks remain safe
+ok 49 - bootstrap reports primitive and null fallbacks remain safe
+  ---
+  duration_ms: 0.531872
+  type: 'test'
+  ...
+# Subtest: loadAll cached result expires and refreshes cleanly
+ok 50 - loadAll cached result expires and refreshes cleanly
+  ---
+  duration_ms: 0.599824
+  type: 'test'
+  ...
+# Subtest: low-level GET request reuses the in-flight promise for the same key
+ok 51 - low-level GET request reuses the in-flight promise for the same key
+  ---
+  duration_ms: 13.302586
+  type: 'test'
+  ...
+# Subtest: low-level request accepts omitted init safely
+ok 52 - low-level request accepts omitted init safely
+  ---
+  duration_ms: 0.372051
+  type: 'test'
+  ...
+# Subtest: list reports accepts omitted parameter object
+ok 53 - list reports accepts omitted parameter object
+  ---
+  duration_ms: 0.376988
+  type: 'test'
+  ...
+# Subtest: OpenNext preview guards Next 16.4 preview-props manifest incompatibility
+ok 54 - OpenNext preview guards Next 16.4 preview-props manifest incompatibility
+  ---
+  duration_ms: 0.627055
+  type: 'test'
+  ...
+# Subtest: Cloudflare preview smoke is a release test and probes public, login, and D1 health routes
+ok 55 - Cloudflare preview smoke is a release test and probes public, login, and D1 health routes
+  ---
+  duration_ms: 0.229837
+  type: 'test'
+  ...
+# Subtest: runtime compatibility gate accepts secure adapter-compatible pins
+ok 56 - runtime compatibility gate accepts secure adapter-compatible pins
+  ---
+  duration_ms: 54.765651
+  type: 'test'
+  ...
+# Subtest: runtime compatibility gate rejects Next 16.4 with OpenNext 1.20.10 before preview/deploy
+ok 57 - runtime compatibility gate rejects Next 16.4 with OpenNext 1.20.10 before preview/deploy
+  ---
+  duration_ms: 34.978166
+  type: 'test'
+  ...
+# Subtest: deprecated dependency audit recognises nested node-domexception installations
+ok 58 - deprecated dependency audit recognises nested node-domexception installations
+  ---
+  duration_ms: 0.949151
+  type: 'test'
+  ...
+# Subtest: deprecated dependency audit detects only the targeted glob version
+ok 59 - deprecated dependency audit detects only the targeted glob version
+  ---
+  duration_ms: 0.12616
+  type: 'test'
+  ...
+# Subtest: deprecated dependency audit passes when tracked versions are absent
+ok 60 - deprecated dependency audit passes when tracked versions are absent
+  ---
+  duration_ms: 0.174193
+  type: 'test'
+  ...
+# Subtest: manual meeting number overrides computed date sequence
+ok 61 - manual meeting number overrides computed date sequence
+  ---
+  duration_ms: 0.798964
+  type: 'test'
+  ...
+# Subtest: meeting override does not leak across students
+ok 62 - meeting override does not leak across students
+  ---
+  duration_ms: 0.121754
+  type: 'test'
+  ...
+# Subtest: API endpoint latency scope treats sequential and concurrency 1/3/5 as normal
+ok 63 - API endpoint latency scope treats sequential and concurrency 1/3/5 as normal
+  ---
+  duration_ms: 5.430013
+  type: 'test'
+  ...
+# Subtest: API performance scope does not silently classify warmup or unknown modes
+ok 64 - API performance scope does not silently classify warmup or unknown modes
+  ---
+  duration_ms: 0.565533
+  type: 'test'
+  ...
+# Subtest: mixed-load normal latency scope is distinct from high-concurrency stress
+ok 65 - mixed-load normal latency scope is distinct from high-concurrency stress
+  ---
+  duration_ms: 0.307633
+  type: 'test'
+  ...
+# Subtest: mixed-load scope fails closed for missing or invalid concurrency levels
+ok 66 - mixed-load scope fails closed for missing or invalid concurrency levels
+  ---
+  duration_ms: 0.128934
+  type: 'test'
+  ...
+# Subtest: API benchmark applies endpoint latency budgets only to normal scope but keeps global error and stress gates
+ok 67 - API benchmark applies endpoint latency budgets only to normal scope but keeps global error and stress gates
+  ---
+  duration_ms: 0.366853
+  type: 'test'
+  ...
+# Subtest: performance quality audit uses normal latency aggregates without hiding all-request errors
+ok 68 - performance quality audit uses normal latency aggregates without hiding all-request errors
+  ---
+  duration_ms: 0.177107
+  type: 'test'
+  ...
+# [littlewins] Production D1 recovery point: PASS — Time Travel bookmark recorded at /tmp/littlewins-d1-recovery-point-CvN5dR/littlewins-test-2026-10-11T12-00-00-000Z.recovery-point.json.
+# [littlewins] This is a Cloudflare-hosted recovery point, not a portable SQL dump. Restoring is destructive and overwrites the current remote database; do not restore unless executing a reviewed recovery plan.
+# Subtest: untracked schema snapshot accepts only the entire tracked migration inventory with absent history
+ok 69 - untracked schema snapshot accepts only the entire tracked migration inventory with absent history
+  ---
+  duration_ms: 1.549155
+  type: 'test'
+  ...
+# Subtest: tracked history uses official Wrangler apply when migrations 0011 through 0013 are pending and all nine fields are absent
+ok 70 - tracked history uses official Wrangler apply when migrations 0011 through 0013 are pending and all nine fields are absent
+  ---
+  duration_ms: 0.210818
+  type: 'test'
+  ...
+# Subtest: clean migration ledger cannot hide missing schema, but can support index-only repair when all columns exist
+ok 71 - clean migration ledger cannot hide missing schema, but can support index-only repair when all columns exist
+  ---
+  duration_ms: 0.241604
+  type: 'test'
+  ...
+# Subtest: a tracked 0012-only pending migration is accepted only when precisely its five columns and index are missing
+ok 72 - a tracked 0012-only pending migration is accepted only when precisely its five columns and index are missing
+  ---
+  duration_ms: 0.211939
+  type: 'test'
+  ...
+# Subtest: rounding-only repair migration is accepted only on the final 0011/0012 schema
+ok 73 - rounding-only repair migration is accepted only on the final 0011/0012 schema
+  ---
+  duration_ms: 0.336497
+  type: 'test'
+  ...
+# Subtest: partial and unknown migration histories fail closed
+ok 74 - partial and unknown migration histories fail closed
+  ---
+  duration_ms: 0.313603
+  type: 'test'
+  ...
+# Subtest: only columns introduced by migrations 0011 and 0012 may be added by this recovery command
+ok 75 - only columns introduced by migrations 0011 and 0012 may be added by this recovery command
+  ---
+  duration_ms: 0.88234
+  type: 'test'
+  ...
+# Subtest: assessment preflight only permits orphaned legacy assessments when every row is explicitly recoverable
+ok 76 - assessment preflight only permits orphaned legacy assessments when every row is explicitly recoverable
+  ---
+  duration_ms: 0.434325
+  type: 'test'
+  ...
+# Subtest: legacy assessment snapshot detects lost score/rating values and passes exact preserved child values
+ok 77 - legacy assessment snapshot detects lost score/rating values and passes exact preserved child values
+  ---
+  duration_ms: 0.578702
+  type: 'test'
+  ...
+# Subtest: production activity-schema recovery records a private Time Travel checkpoint before any remote DDL or tracked migration apply
+ok 78 - production activity-schema recovery records a private Time Travel checkpoint before any remote DDL or tracked migration apply
+  ---
+  duration_ms: 1.572319
+  type: 'test'
+  ...
+# Subtest: production D1 FTS-compatible recovery captures and persists a private Time Travel bookmark
+ok 79 - production D1 FTS-compatible recovery captures and persists a private Time Travel bookmark
+  ---
+  duration_ms: 2.662643
+  type: 'test'
+  ...
+# Subtest: production D1 recovery fails closed when Wrangler does not return a verifiable bookmark
+ok 80 - production D1 recovery fails closed when Wrangler does not return a verifiable bookmark
+  ---
+  duration_ms: 0.35169
+  type: 'test'
+  ...
+# Subtest: index repair requires exactly the missing final-schema index and returns a repair-needed state
+ok 81 - index repair requires exactly the missing final-schema index and returns a repair-needed state
+  ---
+  duration_ms: 1.372709
+  type: 'test'
+  ...
+# Subtest: index repair is a no-op when the expected named index is already correct
+ok 82 - index repair is a no-op when the expected named index is already correct
+  ---
+  duration_ms: 0.303888
+  type: 'test'
+  ...
+# Subtest: index repair accepts an equivalent SQLite index definition using bracketed identifiers
+ok 83 - index repair accepts an equivalent SQLite index definition using bracketed identifiers
+  ---
+  duration_ms: 0.178289
+  type: 'test'
+  ...
+# Subtest: index repair rejects an existing index name whose definition differs
+ok 84 - index repair rejects an existing index name whose definition differs
+  ---
+  duration_ms: 0.38484
+  type: 'test'
+  ...
+# Subtest: index repair fails closed if its source column is absent
+ok 85 - index repair fails closed if its source column is absent
+  ---
+  duration_ms: 0.161794
+  type: 'test'
+  ...
+# Subtest: index repair fails closed if any expected migration data check is missing
+ok 86 - index repair fails closed if any expected migration data check is missing
+  ---
+  duration_ms: 0.21901
+  type: 'test'
+  ...
+# Subtest: index repair fails closed when data invariants are nonzero
+ok 87 - index repair fails closed when data invariants are nonzero
+  ---
+  duration_ms: 0.165519
+  type: 'test'
+  ...
+# Subtest: postcheck requires a single-column activity_id index
+ok 88 - postcheck requires a single-column activity_id index
+  ---
+  duration_ms: 0.118208
+  type: 'test'
+  ...
+# Subtest: production repair script requires explicit confirmation, records a D1 recovery point before DDL, and only creates one index
+ok 89 - production repair script requires explicit confirmation, records a D1 recovery point before DDL, and only creates one index
+  ---
+  duration_ms: 0.949661
+  type: 'test'
+  ...
+# Subtest: production migration gate accepts an empty pending-migration list
+ok 90 - production migration gate accepts an empty pending-migration list
+  ---
+  duration_ms: 0.828488
+  type: 'test'
+  ...
+# Subtest: production migration gate only recognizes the exact complete legacy baseline as untracked
+ok 91 - production migration gate only recognizes the exact complete legacy baseline as untracked
+  ---
+  duration_ms: 0.717792
+  type: 'test'
+  ...
+# Subtest: production migration gate rejects an untracked baseline when the history table is populated or unknown
+ok 92 - production migration gate rejects an untracked baseline when the history table is populated or unknown
+  ---
+  duration_ms: 0.36488
+  type: 'test'
+  ...
+# Subtest: production migration gate fails closed for a partially pending ledger
+ok 93 - production migration gate fails closed for a partially pending ledger
+  ---
+  duration_ms: 0.140853
+  type: 'test'
+  ...
+# Subtest: production migration gate fails closed for unknown Wrangler output
+ok 94 - production migration gate fails closed for unknown Wrangler output
+  ---
+  duration_ms: 0.196036
+  type: 'test'
+  ...
+# Subtest: production migration inventory rejects an added or removed migration until reviewed
+ok 95 - production migration inventory rejects an added or removed migration until reviewed
+  ---
+  duration_ms: 2.064992
+  type: 'test'
+  ...
+# Subtest: tracked correction migration forces floating-point division before rounding
+ok 96 - tracked correction migration forces floating-point division before rounding
+  ---
+  duration_ms: 1.003673
+  type: 'test'
+  ...
+# Subtest: integer division demonstrates why the correction migration is needed
+ok 97 - integer division demonstrates why the correction migration is needed
+  ---
+  duration_ms: 0.180311
+  type: 'test'
+  ...
+# Subtest: rate-limit block path maps batch result pairs to the correct login key
+ok 98 - rate-limit block path maps batch result pairs to the correct login key
+  ---
+  duration_ms: 0.606444
+  type: 'test'
+  ...
+# Subtest: counts materials nested under each activity
+ok 99 - counts materials nested under each activity
+  ---
+  duration_ms: 1.326839
+  type: 'test'
+  ...
+# Subtest: accepts an empty activity list with zero materials
+ok 100 - accepts an empty activity list with zero materials
+  ---
+  duration_ms: 0.15261
+  type: 'test'
+  ...
+# Subtest: rejects missing activity collections and missing per-activity materials
+ok 101 - rejects missing activity collections and missing per-activity materials
+  ---
+  duration_ms: 0.402907
+  type: 'test'
+  ...
+# Subtest: rejects incorrect nested counts with a diagnostic contract label
+ok 102 - rejects incorrect nested counts with a diagnostic contract label
+  ---
+  duration_ms: 0.12551
+  type: 'test'
+  ...
+# Subtest: rejects the retired top-level materials property
+ok 103 - rejects the retired top-level materials property
+  ---
+  duration_ms: 0.115084
+  type: 'test'
+  ...
+# Subtest: rejects invalid expected counts and missing labels
+ok 104 - rejects invalid expected counts and missing labels
+  ---
+  duration_ms: 0.14612
+  type: 'test'
+  ...
+# Subtest: full-suite security job uses prepared D1 and never resets the shared database
+ok 105 - full-suite security job uses prepared D1 and never resets the shared database
+  ---
+  duration_ms: 0.755729
+  type: 'test'
+  ...
+# Subtest: standalone security script retains its explicit fresh-fixture behavior
+ok 106 - standalone security script retains its explicit fresh-fixture behavior
+  ---
+  duration_ms: 0.114893
+  type: 'test'
+  ...
+# Subtest: prepared fixture assertion checks shared-ready flags and canonical local D1 marker
+ok 107 - prepared fixture assertion checks shared-ready flags and canonical local D1 marker
+  ---
+  duration_ms: 0.187112
+  type: 'test'
+  ...
+# Subtest: security refresh upgrades Wrangler before resolving the OpenNext runtime peer
+ok 108 - security refresh upgrades Wrangler before resolving the OpenNext runtime peer
+  ---
+  duration_ms: 0.695458
+  type: 'test'
+  ...
+# Subtest: security refresh never bypasses peer resolution with force or legacy-peer-deps
+ok 109 - security refresh never bypasses peer resolution with force or legacy-peer-deps
+  ---
+  duration_ms: 0.35129
+  type: 'test'
+  ...
+# Subtest: security refresh allowlists the exact esbuild lifecycle version observed in the refreshed tree
+ok 110 - security refresh allowlists the exact esbuild lifecycle version observed in the refreshed tree
+  ---
+  duration_ms: 0.13313
+  type: 'test'
+  ...
+# Subtest: braces smoke resolves the pinned implementation from lockfile locations, not the root
+ok 111 - braces smoke resolves the pinned implementation from lockfile locations, not the root
+  ---
+  duration_ms: 0.229476
+  type: 'test'
+  ...
+# Subtest: security refresh pins the latest patched Next 16.3 line compatible with OpenNext 1.20.10
+ok 112 - security refresh pins the latest patched Next 16.3 line compatible with OpenNext 1.20.10
+  ---
+  duration_ms: 0.11279
+  type: 'test'
+  ...
+# Subtest: explicit fixture reset cannot be skipped by an inherited ready marker
+ok 113 - explicit fixture reset cannot be skipped by an inherited ready marker
+  ---
+  duration_ms: 0.725333
+  type: 'test'
+  ...
+# Subtest: fixture preparation reuses only a marked database when reset was not requested
+ok 114 - fixture preparation reuses only a marked database when reset was not requested
+  ---
+  duration_ms: 0.333793
+  type: 'test'
+  ...
+# Subtest: fixture job owns the local D1 reset and does not inherit shared-server flags
+ok 115 - fixture job owns the local D1 reset and does not inherit shared-server flags
+  ---
+  duration_ms: 0.153492
+  type: 'test'
+  ...
+# Subtest: job-duration variance ignores static/security timing and compares only performance phase jobs
+ok 116 - job-duration variance ignores static/security timing and compares only performance phase jobs
+  ---
+  duration_ms: 1.10141
+  type: 'test'
+  ...
+# Subtest: visual regression ignores zero-sized samples and requires three identical usable snapshots
+ok 117 - visual regression ignores zero-sized samples and requires three identical usable snapshots
+  ---
+  duration_ms: 1.889007
+  type: 'test'
+  ...
+# Subtest: visual fingerprint is deterministic for the same scoped content and layout
+ok 118 - visual fingerprint is deterministic for the same scoped content and layout
+  ---
+  duration_ms: 1.051785
+  type: 'test'
+  ...
+# Subtest: visual fingerprint detects headings, actions, links, and element geometry changes
+ok 119 - visual fingerprint detects headings, actions, links, and element geometry changes
+  ---
+  duration_ms: 0.527355
+  type: 'test'
+  ...
+# Subtest: legacy v1 migration accepts only a coherent shared authenticated-shell offset
+ok 120 - legacy v1 migration accepts only a coherent shared authenticated-shell offset
+  ---
+  duration_ms: 3.283158
+  type: 'test'
+  ...
+# Subtest: visual signature ignores dynamic link labels and record IDs but preserves route patterns
+ok 121 - visual signature ignores dynamic link labels and record IDs but preserves route patterns
+  ---
+  duration_ms: 0.572813
+  type: 'test'
+  ...
+# Subtest: v2 migration refreshes only fingerprint semantics when route geometry and controls are unchanged
+ok 122 - v2 migration refreshes only fingerprint semantics when route geometry and controls are unchanged
+  ---
+  duration_ms: 0.450939
+  type: 'test'
+  ...
+# Subtest: v2 visual baseline fails on semantic or structural regressions
+ok 123 - v2 visual baseline fails on semantic or structural regressions
+  ---
+  duration_ms: 0.541075
+  type: 'test'
+  ...
+# Subtest: visual viewport is pinned to the baseline instead of a host Chromium default
+ok 124 - visual viewport is pinned to the baseline instead of a host Chromium default
+  ---
+  duration_ms: 0.316437
+  type: 'test'
+  ...
+# Subtest: visual viewport rejects partial, invalid, or internally inconsistent contracts
+ok 125 - visual viewport rejects partial, invalid, or internally inconsistent contracts
+  ---
+  duration_ms: 0.336898
+  type: 'test'
+  ...
+1..125
+# tests 125
+# suites 0
+# pass 125
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1965.873849

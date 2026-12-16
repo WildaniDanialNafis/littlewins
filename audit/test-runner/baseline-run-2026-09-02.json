@@ -1,0 +1,557 @@
+{
+  "timestamp": "2026-09-02T03:03:39.101Z",
+  "mode": "full",
+  "results": [
+    {
+      "id": "plan-audit",
+      "name": "Canonical test plan audit",
+      "code": 0,
+      "elapsedMs": 79,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "preflight",
+      "name": "Preflight",
+      "code": 0,
+      "elapsedMs": 109,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "report-search-audit",
+      "name": "Report search architecture audit",
+      "code": 0,
+      "elapsedMs": 145,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "testing-lifecycle",
+      "name": "Testing lifecycle audit",
+      "code": 0,
+      "elapsedMs": 260,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "dev-auth-config",
+      "name": "Development auth config contract",
+      "code": 0,
+      "elapsedMs": 329,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "surface",
+      "name": "Feature surface inventory",
+      "code": 0,
+      "elapsedMs": 341,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "performance-refactor",
+      "name": "Performance/refactor static audit",
+      "code": 0,
+      "elapsedMs": 348,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "a11y-contract",
+      "name": "Interactive accessibility contract",
+      "code": 0,
+      "elapsedMs": 340,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "property",
+      "name": "Property tests",
+      "code": 0,
+      "elapsedMs": 370,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "mutation",
+      "name": "Mutation smoke",
+      "code": 0,
+      "elapsedMs": 420,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "failure",
+      "name": "Failure injection",
+      "code": 0,
+      "elapsedMs": 480,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "race",
+      "name": "Race/concurrency tests",
+      "code": 0,
+      "elapsedMs": 531,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "typecheck",
+      "name": "TypeScript",
+      "code": 0,
+      "elapsedMs": 5494,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "artifact-audit",
+      "name": "Release artifact hygiene",
+      "code": 0,
+      "elapsedMs": 74,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "codebase-audit",
+      "name": "Testing codebase global audit",
+      "code": 0,
+      "elapsedMs": 86,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "dependency-hygiene",
+      "name": "Dependency hygiene",
+      "code": 0,
+      "elapsedMs": 226,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "lint",
+      "name": "ESLint",
+      "code": 0,
+      "elapsedMs": 4533,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "deterministic",
+      "name": "Deterministic tests + coverage",
+      "code": 0,
+      "elapsedMs": 615,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "perf-report",
+      "name": "Performance report preparation",
+      "code": 0,
+      "elapsedMs": 41,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "fixture",
+      "name": "D1 fixture preparation",
+      "code": 0,
+      "elapsedMs": 27738,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "build",
+      "name": "Production build",
+      "code": 0,
+      "elapsedMs": 16345,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "frontend-integration",
+      "name": "Frontend integration",
+      "code": 0,
+      "elapsedMs": 233,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "dev-auth-environment",
+      "name": "Dev auth environment",
+      "code": 0,
+      "elapsedMs": 243,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "backend-static",
+      "name": "Backend static audit",
+      "code": 0,
+      "elapsedMs": 245,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "e2e-session-audit",
+      "name": "E2E session lifecycle audit",
+      "code": 0,
+      "elapsedMs": 255,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "test-harness-audit",
+      "name": "Test harness audit",
+      "code": 0,
+      "elapsedMs": 263,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "backend-scale",
+      "name": "Backend scale audit",
+      "code": 0,
+      "elapsedMs": 269,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "dev-auth-contract",
+      "name": "Dev auth contract",
+      "code": 0,
+      "elapsedMs": 333,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "frontend-experience",
+      "name": "Frontend experience",
+      "code": 0,
+      "elapsedMs": 167,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "frontend-tables",
+      "name": "Frontend tables",
+      "code": 0,
+      "elapsedMs": 166,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "frontend-hydration",
+      "name": "Frontend hydration",
+      "code": 0,
+      "elapsedMs": 165,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "security",
+      "name": "Security + schema/index guard",
+      "code": 0,
+      "elapsedMs": 11694,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "schema",
+      "name": "Schema integrity",
+      "code": 0,
+      "elapsedMs": 5782,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "db-plans",
+      "name": "DB query plans",
+      "code": 0,
+      "elapsedMs": 11444,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "local-auth-bootstrap",
+      "name": "Local auth bootstrap",
+      "code": 0,
+      "elapsedMs": 2798,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "local-seed-idempotency",
+      "name": "Local seed idempotency",
+      "code": 0,
+      "elapsedMs": 5194,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "local-seed-runtime",
+      "name": "Local seed runtime",
+      "code": 0,
+      "elapsedMs": 245,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "local-dev-bootstrap",
+      "name": "Local dev bootstrap smoke",
+      "code": 0,
+      "elapsedMs": 893,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "backend-smoke",
+      "name": "Backend smoke",
+      "code": 0,
+      "elapsedMs": 3212,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "backend-full-e2e",
+      "name": "Backend full E2E",
+      "code": 0,
+      "elapsedMs": 5670,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "full-feature",
+      "name": "Full-feature HTTP E2E",
+      "code": 0,
+      "elapsedMs": 1706,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "feature-matrix",
+      "name": "Feature behavior matrix",
+      "code": 0,
+      "elapsedMs": 3974,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "negative",
+      "name": "Negative/error feature matrix",
+      "code": 0,
+      "elapsedMs": 497,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "failure-recovery",
+      "name": "Failure/recovery feature matrix",
+      "code": 0,
+      "elapsedMs": 775,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "accessibility",
+      "name": "Accessibility full journey",
+      "code": 0,
+      "elapsedMs": 9005,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 1
+    },
+    {
+      "id": "visual",
+      "name": "Visual integrity/regression",
+      "code": 0,
+      "elapsedMs": 5320,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 1
+    },
+    {
+      "id": "browser-smoke",
+      "name": "Browser smoke",
+      "code": 0,
+      "elapsedMs": 1420,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 1
+    },
+    {
+      "id": "browser-feature",
+      "name": "Browser full-feature E2E",
+      "code": 0,
+      "elapsedMs": 8431,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 1
+    },
+    {
+      "id": "api-performance",
+      "name": "Full API performance",
+      "code": 0,
+      "elapsedMs": 5108,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "load-realism",
+      "name": "Realistic mixed-load performance",
+      "code": 0,
+      "elapsedMs": 2971,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "performance-quality",
+      "name": "Performance quality audit",
+      "code": 0,
+      "elapsedMs": 107,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "performance-regression",
+      "name": "Performance regression audit",
+      "code": 0,
+      "elapsedMs": 104,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    },
+    {
+      "id": "client-performance",
+      "name": "Client performance",
+      "code": 0,
+      "elapsedMs": 5104,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 1
+    },
+    {
+      "id": "production-like",
+      "name": "Production-like runtime smoke",
+      "code": 0,
+      "elapsedMs": 186,
+      "attempts": 1,
+      "flaky": false,
+      "critical": true,
+      "flakyBudget": 0
+    }
+  ],
+  "blocked": [],
+  "runtimeRegressions": [],
+  "durationMs": 149848,
+  "planVersion": "V136",
+  "orchestration": {
+    "scheduler": "resource-aware-dag",
+    "preflight": "mandatory-first",
+    "d1Fixture": "single-shared-preparation",
+    "performanceReports": "single-shared-preparation",
+    "productionServer": "single-shared-instance"
+  }
+}

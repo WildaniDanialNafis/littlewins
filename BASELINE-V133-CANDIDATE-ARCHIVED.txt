@@ -1,0 +1,16 @@
+LittleWins V133 candidate — production login D1 bind regression fix.
+
+Change:
+- Fixed auth rate-limit result-to-key mapping in lib/server/rate-limit.ts.
+- Replaced fractional array indexing (keys[index / 2]) with deterministic keyIndex/resultIndex pairing.
+- Added tests/unit/rate-limit-regression.test.mjs to guard against recurrence.
+
+Production DB contract:
+- No production migration is required.
+- No production D1 writes are introduced by the deployment script.
+
+Validation in this environment:
+- Rate-limit regression test: PASS.
+- Full npm test was not executed successfully here because this environment has Node v22.16.0 while the project's test runner requires Node >=24.
+
+Do not mark this as the official golden baseline until the full Node v24.19.0 suite and production login smoke pass.

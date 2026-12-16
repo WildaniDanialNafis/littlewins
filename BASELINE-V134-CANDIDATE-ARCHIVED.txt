@@ -1,0 +1,34 @@
+LittleWins V134 Candidate
+=========================
+
+Base:
+- V133 rate-limit D1 bind regression fixed candidate.
+
+Production runtime fix:
+- Server-side password derivation now uses node:crypto pbkdf2.
+- Preserves the existing pbkdf2-sha256-v1$600000$<salt>$<digest> format.
+- Existing production password hashes do not require a database migration.
+- wrangler.production.toml already enables nodejs_compat.
+
+Why:
+- Cloudflare Worker WebCrypto rejected 600000 PBKDF2 iterations with:
+  NotSupportedError: Pbkdf2 failed: iteration counts above 100000 are not supported (requested 600000).
+
+Related prior fix retained:
+- auth rate-limit batch result/key indexing is deterministic and no longer uses keys[index / 2].
+
+Database contract:
+- No schema changes.
+- No production migration.
+- Deployment remains DB-immutable.
+
+Validation performed in this environment:
+- Node crypto PBKDF2 600000 known-answer regression: PASS.
+
+Required validation before production release:
+- Node v24.19.0
+- npm test: 53/53 PASS
+- npm run deploy:production: PASS
+- npm run production:login-smoke: PASS
+- npm run production:smoke: PASS
+- Production D1: unchanged by deployment contract

@@ -1,0 +1,3 @@
+LittleWins V132 production DB-immutable deployment hardening.
+
+Deployment contract: production D1 is read-only during deployment. No seed, INSERT, UPDATE, DELETE, REPLACE, or D1 migration apply is permitted by the deployment script. Pending migrations cause a fail-safe refusal.

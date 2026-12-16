@@ -1,0 +1,10 @@
+{
+  "source": "LittleWins V119 equivalent workload baseline",
+  "createdAt": "2026-08-29",
+  "methodologyVersion": "V119-equivalent-normal-concurrency-v1",
+  "workloadSignature": "12-endpoints|levels=1,3,5,10,20|samples>=7|waves>=5",
+  "normalP95Ms": 301,
+  "normalP99Ms": 317,
+  "mixedP95Ms": 288,
+  "mixedP99Ms": 290
+}

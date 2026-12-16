@@ -1,0 +1,1 @@
+[TEST-PREFLIGHT] Toolchain incomplete: next, tsc, eslint, wrangler. Run npm install before starting the test command.

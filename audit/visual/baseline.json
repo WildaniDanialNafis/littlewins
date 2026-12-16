@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "fingerprint": "19b25856-QTpMaXR0bGVXaW5zTGVhcm5pbmcgJiBUdXRvcmluZyBXb3Jrc3BhY2V8QTpGaXR1cnxBOkFsdXJ8QTpNYXN1a3xIMTpTZXRpYXAgc2VzaSBsZXMscHVueWEgY2VyaXRhIHlhbmcgamVsYXMufEE6TWFzdWsga2Ug",
+      "role": "public",
+      "route": "/",
+      "title": "LittleWins — Daily Learning",
+      "path": "/",
+      "viewport": [
+        780,
+        437
+      ],
+      "main": {
+        "x": 0,
+        "y": 0,
+        "w": 780,
+        "h": 4590
+      },
+      "scrollWidth": 780,
+      "scrollHeight": 4590,
+      "controls": 19
+    },
+    {
+      "fingerprint": "19b25856-QTpMZXdhdGkga2UgZm9ybSBsb2dpbnxBOkxpdHRsZVdpbnNMZWFybmluZyAmIFR1dG9yaW5nIFdvcmtzcGFjZXxIMTpNYXJpIGxhbmp1dGthbiBwZXJqYWxhbmFuIGJlbGFqYXJtdS58QTpMaXR0bGVXaW5zTGVh",
+      "role": "public",
+      "route": "/login",
+      "title": "LittleWins — Daily Learning",
+      "path": "/login",
+      "viewport": [
+        780,
+        437
+      ],
+      "main": {
+        "x": 0,
+        "y": 0,
+        "w": 780,
+        "h": 869
+      },
+      "scrollWidth": 780,
+      "scrollHeight": 869,
+      "controls": 9
+    },
+    {
+      "fingerprint": "19b25856-QTpMZXdhdGkga2Uga29udGVuIHV0YW1hfEE6TGl0dGxlV2luc0FkbWluaXN0cmF0b3J8QTpEYXNoYm9hcmR8QTpTZXNpIExlc3xBOlR1dG9yfEE6U2lzd2F8QTpLZWxhc3xBOk1hdGEgTGVzfEE6UHJvZmlsfEE6",
+      "role": "admin",
+      "route": "/admin/dashboard",
+      "title": "LittleWins — Daily Learning",
+      "path": "/admin/dashboard",
+      "viewport": [
+        780,
+        437
+      ],
+      "main": {
+        "x": 0,
+        "y": 65,
+        "w": 780,
+        "h": 1520
+      },
+      "scrollWidth": 780,
+      "scrollHeight": 1585,
+      "controls": 24
+    },
+    {
+      "fingerprint": "19b25856-QTpMZXdhdGkga2Uga29udGVuIHV0YW1hfEE6TGl0dGxlV2luc0FkbWluaXN0cmF0b3J8QTpEYXNoYm9hcmR8QTpTZXNpIExlc3xBOlR1dG9yfEE6U2lzd2F8QTpLZWxhc3xBOk1hdGEgTGVzfEE6UHJvZmlsfEE6",
+      "role": "admin",
+      "route": "/admin/classes",
+      "title": "LittleWins — Daily Learning",
+      "path": "/admin/classes",
+      "viewport": [
+        780,
+        437
+      ],
+      "main": {
+        "x": 0,
+        "y": 65,
+        "w": 780,
+        "h": 1694
+      },
+      "scrollWidth": 780,
+      "scrollHeight": 1759,
+      "controls": 33
+    },
+    {
+      "fingerprint": "19b25856-QTpMZXdhdGkga2Uga29udGVuIHV0YW1hfEE6TGl0dGxlV2luc0FkbWluaXN0cmF0b3J8QTpEYXNoYm9hcmR8QTpTZXNpIExlc3xBOlR1dG9yfEE6U2lzd2F8QTpLZWxhc3xBOk1hdGEgTGVzfEE6UHJvZmlsfEE6",
+      "role": "admin",
+      "route": "/admin/programs",
+      "title": "LittleWins — Daily Learning",
+      "path": "/admin/programs",
+      "viewport": [
+        780,
+        437
+      ],
+      "main": {
+        "x": 0,
+        "y": 65,
+        "w": 780,
+        "h": 1694
+      },
+      "scrollWidth": 780,
+      "scrollHeight": 1759,
+      "controls": 34
+    },
+    {
+      "fingerprint": "19b25856-QTpMZXdhdGkga2Uga29udGVuIHV0YW1hfEE6TGl0dGxlV2luc0FkbWluaXN0cmF0b3J8QTpEYXNoYm9hcmR8QTpTZXNpIExlc3xBOlR1dG9yfEE6U2lzd2F8QTpLZWxhc3xBOk1hdGEgTGVzfEE6UHJvZmlsfEE6",
+      "role": "admin",
+      "route": "/admin/students",
+      "title": "LittleWins — Daily Learning",
+      "path": "/admin/students",
+      "viewport": [
+        780,
+        437
+      ],
+      "main": {
+        "x": 0,
+        "y": 65,
+        "w": 780,
+        "h": 928
+      },
+      "scrollWidth": 780,
+      "scrollHeight": 993,
+      "controls": 20
+    },
+    {
+      "fingerprint": "19b25856-QTpMZXdhdGkga2Uga29udGVuIHV0YW1hfEE6TGl0dGxlV2luc0FkbWluaXN0cmF0b3J8QTpEYXNoYm9hcmR8QTpTZXNpIExlc3xBOlR1dG9yfEE6U2lzd2F8QTpLZWxhc3xBOk1hdGEgTGVzfEE6UHJvZmlsfEE6",
+      "role": "admin",
+      "route": "/admin/teachers",
+      "title": "LittleWins — Daily Learning",
+      "path": "/admin/teachers",
+      "viewport": [
+        780,
+        437
+      ],
+      "main": {
+        "x": 0,
+        "y": 65,
+        "w": 780,
+        "h": 928
+      },
+      "scrollWidth": 780,
+      "scrollHeight": 993,
+      "controls": 20
+    },
+    {
+      "fingerprint": "19b25856-QTpMZXdhdGkga2Uga29udGVuIHV0YW1hfEE6TGl0dGxlV2luc0FkbWluaXN0cmF0b3J8QTpEYXNoYm9hcmR8QTpTZXNpIExlc3xBOlR1dG9yfEE6U2lzd2F8QTpLZWxhc3xBOk1hdGEgTGVzfEE6UHJvZmlsfEE6",
+      "role": "admin",
+      "route": "/admin/reports",
+      "title": "LittleWins — Daily Learning",
+      "path": "/admin/reports",
+      "viewport": [
+        780,
+        437
+      ],
+      "main": {
+        "x": 0,
+        "y": 65,
+        "w": 780,
+        "h": 3051
+      },
+      "scrollWidth": 780,
+      "scrollHeight": 3116,
+      "controls": 30
+    },
+    {
+      "fingerprint": "19b25856-QTpMZXdhdGkga2Uga29udGVuIHV0YW1hfEE6TGl0dGxlV2luc1R1dG9yfEE6RGFzaGJvYXJkfEE6U2VzaSBMZXMgU2F5YXxBOlByb2ZpbHxBOlBlbmdhdHVyYW58QlVUVE9OOnxCVVRUT046TGFpbGEgSGFmaWR6",
+      "role": "teacher",
+      "route": "/teacher/dashboard",
+      "title": "LittleWins — Daily Learning",
+      "path": "/teacher/dashboard",
+      "viewport": [
+        780,
+        437
+      ],
+      "main": {
+        "x": 0,
+        "y": 65,
+        "w": 780,
+        "h": 1520
+      },
+      "scrollWidth": 780,
+      "scrollHeight": 1585,
+      "controls": 20
+    },
+    {
+      "fingerprint": "19b25856-QTpMZXdhdGkga2Uga29udGVuIHV0YW1hfEE6TGl0dGxlV2luc1R1dG9yfEE6RGFzaGJvYXJkfEE6U2VzaSBMZXMgU2F5YXxBOlByb2ZpbHxBOlBlbmdhdHVyYW58QlVUVE9OOnxCVVRUT046TGFpbGEgSGFmaWR6",
+      "role": "teacher",
+      "route": "/teacher/profile",
+      "title": "LittleWins — Daily Learning",
+      "path": "/teacher/profile",
+      "viewport": [
+        780,
+        437
+      ],
+      "main": {
+        "x": 0,
+        "y": 65,
+        "w": 780,
+        "h": 1318
+      },
+      "scrollWidth": 780,
+      "scrollHeight": 1383,
+      "controls": 13
+    },
+    {
+      "fingerprint": "19b25856-QTpMZXdhdGkga2Uga29udGVuIHV0YW1hfEE6TGl0dGxlV2luc1R1dG9yfEE6RGFzaGJvYXJkfEE6U2VzaSBMZXMgU2F5YXxBOlByb2ZpbHxBOlBlbmdhdHVyYW58QlVUVE9OOnxCVVRUT046TGFpbGEgSGFmaWR6",
+      "role": "teacher",
+      "route": "/teacher/reports",
+      "title": "LittleWins — Daily Learning",
+      "path": "/teacher/reports",
+      "viewport": [
+        780,
+        437
+      ],
+      "main": {
+        "x": 0,
+        "y": 65,
+        "w": 780,
+        "h": 3051
+      },
+      "scrollWidth": 780,
+      "scrollHeight": 3116,
+      "controls": 26
+    },
+    {
+      "fingerprint": "19b25856-QTpMZXdhdGkga2Uga29udGVuIHV0YW1hfEE6TGl0dGxlV2luc1Npc3dhfEE6RGFzaGJvYXJkfEE6Uml3YXlhdCBMZXN8QTpQcm9maWx8QTpQZW5nYXR1cmFufEJVVFRPTjp8QlVUVE9OOkF6a2EgR2hpZmFyaSBI",
+      "role": "student",
+      "route": "/student/dashboard",
+      "title": "LittleWins — Daily Learning",
+      "path": "/student/dashboard",
+      "viewport": [
+        780,
+        437
+      ],
+      "main": {
+        "x": 0,
+        "y": 65,
+        "w": 780,
+        "h": 1593
+      },
+      "scrollWidth": 780,
+      "scrollHeight": 1658,
+      "controls": 20
+    },
+    {
+      "fingerprint": "19b25856-QTpMZXdhdGkga2Uga29udGVuIHV0YW1hfEE6TGl0dGxlV2luc1Npc3dhfEE6RGFzaGJvYXJkfEE6Uml3YXlhdCBMZXN8QTpQcm9maWx8QTpQZW5nYXR1cmFufEJVVFRPTjp8QlVUVE9OOkF6a2EgR2hpZmFyaSBI",
+      "role": "student",
+      "route": "/student/profile",
+      "title": "LittleWins — Daily Learning",
+      "path": "/student/profile",
+      "viewport": [
+        780,
+        437
+      ],
+      "main": {
+        "x": 0,
+        "y": 65,
+        "w": 780,
+        "h": 1318
+      },
+      "scrollWidth": 780,
+      "scrollHeight": 1383,
+      "controls": 13
+    },
+    {
+      "fingerprint": "19b25856-QTpMZXdhdGkga2Uga29udGVuIHV0YW1hfEE6TGl0dGxlV2luc1Npc3dhfEE6RGFzaGJvYXJkfEE6Uml3YXlhdCBMZXN8QTpQcm9maWx8QTpQZW5nYXR1cmFufEJVVFRPTjp8QlVUVE9OOkF6a2EgR2hpZmFyaSBI",
+      "role": "student",
+      "route": "/student/reports",
+      "title": "LittleWins — Daily Learning",
+      "path": "/student/reports",
+      "viewport": [
+        780,
+        437
+      ],
+      "main": {
+        "x": 0,
+        "y": 65,
+        "w": 780,
+        "h": 2759
+      },
+      "scrollWidth": 780,
+      "scrollHeight": 2824,
+      "controls": 24
+    }
+  ]
+}

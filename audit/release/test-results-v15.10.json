@@ -1,0 +1,70 @@
+{
+  "releaseCandidate": "LittleWins V136 V15.10 Test Hardening",
+  "checkedAt": "2026-10-10",
+  "status": "PARTIAL_PASS_NOT_PRODUCTION_CERTIFIED",
+  "deterministic": {
+    "passed": 49,
+    "failed": 0,
+    "lineCoverage": 100,
+    "branchCoverage": 100,
+    "functionCoverage": 100,
+    "measuredModules": ["features/auth/utils.ts", "lib/auth.ts", "lib/client-api.ts"]
+  },
+  "standaloneSuites": {
+    "failure": { "passed": 2, "failed": 0 },
+    "property": { "passed": 1, "failed": 0 },
+    "race": { "passed": 1, "failed": 0 },
+    "security": { "passed": 5, "failed": 0 },
+    "component": { "passed": 2, "failed": 0 }
+  },
+  "passedAudits": [
+    "test-plan-audit",
+    "testing-codebase-audit",
+    "test-harness-audit",
+    "release-artifact-audit",
+    "feature-surface-audit",
+    "dev-auth-config-audit",
+    "dev-auth-environment-audit",
+    "dev-auth-contract-audit",
+    "testing-lifecycle-audit",
+    "performance-refactor-audit",
+    "report-search-audit",
+    "dependency-hygiene-audit",
+    "verify-production-config",
+    "production-environment-audit",
+    "auth-crypto-self-test",
+    "frontend-integration-audit",
+    "frontend-experience-audit",
+    "frontend-table-audit",
+    "frontend-hydration-audit",
+    "interactive-a11y-contract-audit",
+    "backend-static-audit",
+    "backend-scale-audit",
+    "e2e-session-lifecycle-audit",
+    "performance-quality-audit",
+    "performance-regression-audit",
+    "local-seed-runtime-audit",
+    "frontend-fast-suite"
+  ],
+  "blocked": [
+    "full-test-runner: Node.js >=24 required; environment has Node v22.16.0",
+    "npm-ci: DNS/registry unavailable; youch-core@0.3.3 missing from cache",
+    "lint",
+    "typecheck",
+    "Next.js build",
+    "OpenNext Cloudflare build",
+    "D1/schema/query-plan integration",
+    "full HTTP/browser/E2E/performance run",
+    "online npm audit",
+    "production preflight/deploy"
+  ],
+  "dependencyRiskFromUserLog": {
+    "total": 12,
+    "high": 10,
+    "critical": 2,
+    "next": "16.3.3",
+    "opennextCloudflare": "1.20.5"
+  },
+  "productionCertified": false,
+  "note": "Do not treat historical 2026-09-02 full-run report as verification for this candidate."
+}

@@ -1,0 +1,11 @@
+import { mkdirSync, readdirSync, statSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+const root=process.cwd();
+const walk=(dir)=>{const out=[];for(const name of readdirSync(dir)){if(['node_modules','.next','.wrangler','.open-next'].includes(name))continue;const p=join(dir,name);let s;try{s=statSync(p)}catch{continue}if(s.isDirectory())out.push(...walk(p));else out.push(p);}return out;};
+const files=walk(join(root,'app')); const api=files.filter(f=>/app\/api\/.*route\.ts$/.test(f)); const pages=files.filter(f=>/(^|\/)page\.(tsx?|jsx?)$/.test(f));
+const apiRoutes=api.map(f=>relative(join(root,'app'),f).replace(/\\/g,'/').replace(/\/route\.ts$/,'').replace(/\[id\]/g,':id')).sort(); const pageRoutes=pages.map(f=>relative(join(root,'app'),f).replace(/\\/g,'/').replace(/\/page\.(tsx?|jsx?)$/,'').replace(/^$/,'/').replace(/\[id\]/g,':id')).sort();
+const inventory={apiRoutes,pageRoutes,counts:{api:apiRoutes.length,pages:pageRoutes.length}}; const refs=walk(join(root,'scripts')).filter(f=>f.endsWith('.mjs')).map(f=>({file:relative(root,f),text:readFileSync(f,'utf8')}));
+if (!inventory.counts.api || !inventory.counts.pages || !refs.length) throw new Error('SURFACE_INVENTORY_INCOMPLETE');
+mkdirSync(join(root, 'audit'), { recursive: true });
+writeFileSync(join(root, 'audit', 'feature-surface.json'), JSON.stringify(inventory, null, 2));
+console.log(`[SURFACE] PASS — discovered ${inventory.counts.api} API route modules and ${inventory.counts.pages} page modules; test harness contains ${refs.length} test scripts.`);

@@ -1,0 +1,28 @@
+# V103 Test Pipeline Architecture
+
+## Lifecycle
+1. Dependency readiness
+2. Parallel stateless/static audit batch
+3. Local D1 fixture preparation exactly once
+4. Parallel foundation/backend static checks
+5. Production build exactly once
+6. Shared production server exactly once
+7. Read-only DB checks in parallel
+8. Stateful DB checks serialized
+9. Stateful backend/E2E checks serialized
+10. Browser correctness checks in parallel with isolated Chromium processes
+11. Performance benchmarks serialized for clean measurements
+12. Final report and teardown
+
+## Safety rules
+- Never run two mutating D1 tests concurrently against the same local database.
+- Never run browser performance benchmarks concurrently with another CPU/network-heavy benchmark.
+- Never rely on global cookie clearing in CDP.
+- Never rebuild or restart the shared production server between dependent tests.
+- A failed independent batch records all failures from that batch before terminating the pipeline.
+
+## Performance principles
+- Warm-up samples are excluded from measured latency.
+- Report p50/p95/p99, max, error rate, transfer size, concurrency throughput, and variability.
+- Normal-load budgets gate correctness; higher-load waves are diagnostic unless explicitly configured as release blockers.
+- Reports are written under `audit/performance/` and can be consumed by the quality audit.

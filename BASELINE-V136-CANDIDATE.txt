@@ -1,0 +1,21 @@
+LittleWins V136 Candidate
+
+Changes from V135:
+- Synchronizes dev auth contract fixture with the 100,000-iteration PBKDF2 format.
+- Synchronizes Cloudflare-compatible PBKDF2 runtime contract test to 100,000 iterations.
+- Preserves V133 rate-limit D1 bind regression fix.
+- Preserves V135 Cloudflare-compatible PBKDF2-SHA256 implementation at 100,000 iterations.
+- No production D1 schema/migration change.
+
+Validation completed in build environment:
+- Dev auth contract audit: PASS
+- Password hardening tests: PASS (4/4 targeted auth/security tests)
+- Full npm test was not rerun after the tiny contract-only changes in this build environment because dependency installation timed out; target host must run the full 53-job gate.
+
+Release gate on target host:
+- npm install
+- npm test -> 53/53 PASS
+- npm run deploy:production -> PASS
+- npm run production:login-smoke -> PASS
+- npm run production:smoke -> PASS
+- Production D1 unchanged by deployment contract.

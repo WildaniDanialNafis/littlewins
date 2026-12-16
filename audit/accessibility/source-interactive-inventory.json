@@ -1,0 +1,275 @@
+{
+  "files": 101,
+  "counts": {
+    "button": 35,
+    "input": 21,
+    "select": 9,
+    "textarea": 4,
+    "aria-label": 69,
+    "aria-labelledby": 4,
+    "role=radio": 1,
+    "role=switch": 3
+  },
+  "byFile": {
+    "app/settings/page.tsx": {
+      "button": 1,
+      "input": 1,
+      "select": 1,
+      "textarea": 0,
+      "aria-label": 2,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 1
+    },
+    "components/reports/report-detail.tsx": {
+      "button": 0,
+      "input": 0,
+      "select": 0,
+      "textarea": 0,
+      "aria-label": 2,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 0
+    },
+    "components/reports/reports-page.tsx": {
+      "button": 1,
+      "input": 1,
+      "select": 1,
+      "textarea": 0,
+      "aria-label": 4,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 0
+    },
+    "components/reports/photo-gallery.tsx": {
+      "button": 5,
+      "input": 0,
+      "select": 0,
+      "textarea": 0,
+      "aria-label": 5,
+      "aria-labelledby": 2,
+      "role=radio": 0,
+      "role=switch": 0
+    },
+    "components/reports/photo-upload.tsx": {
+      "button": 2,
+      "input": 1,
+      "select": 0,
+      "textarea": 0,
+      "aria-label": 3,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 0
+    },
+    "components/reports/report-form.tsx": {
+      "button": 3,
+      "input": 6,
+      "select": 5,
+      "textarea": 4,
+      "aria-label": 21,
+      "aria-labelledby": 0,
+      "role=radio": 1,
+      "role=switch": 0
+    },
+    "components/reports/report-sequence-badges.tsx": {
+      "button": 0,
+      "input": 0,
+      "select": 0,
+      "textarea": 0,
+      "aria-label": 1,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 0
+    },
+    "components/layout/app-sidebar.tsx": {
+      "button": 0,
+      "input": 0,
+      "select": 0,
+      "textarea": 0,
+      "aria-label": 2,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 0
+    },
+    "components/layout/mobile-menu.tsx": {
+      "button": 3,
+      "input": 0,
+      "select": 0,
+      "textarea": 0,
+      "aria-label": 4,
+      "aria-labelledby": 1,
+      "role=radio": 0,
+      "role=switch": 0
+    },
+    "components/layout/app-header.tsx": {
+      "button": 3,
+      "input": 0,
+      "select": 0,
+      "textarea": 0,
+      "aria-label": 3,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 0
+    },
+    "components/layout/mobile-nav.tsx": {
+      "button": 1,
+      "input": 0,
+      "select": 0,
+      "textarea": 0,
+      "aria-label": 2,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 0
+    },
+    "components/admin/student-form.tsx": {
+      "button": 2,
+      "input": 3,
+      "select": 1,
+      "textarea": 0,
+      "aria-label": 2,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 1
+    },
+    "components/admin/entity-list.tsx": {
+      "button": 4,
+      "input": 1,
+      "select": 0,
+      "textarea": 0,
+      "aria-label": 5,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 0
+    },
+    "components/admin/program-form.tsx": {
+      "button": 0,
+      "input": 1,
+      "select": 0,
+      "textarea": 0,
+      "aria-label": 0,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 0
+    },
+    "components/admin/class-form.tsx": {
+      "button": 0,
+      "input": 1,
+      "select": 0,
+      "textarea": 0,
+      "aria-label": 0,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 0
+    },
+    "components/admin/teacher-form.tsx": {
+      "button": 2,
+      "input": 3,
+      "select": 1,
+      "textarea": 0,
+      "aria-label": 2,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 1
+    },
+    "components/ui/little-mascot.tsx": {
+      "button": 0,
+      "input": 0,
+      "select": 0,
+      "textarea": 0,
+      "aria-label": 1,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 0
+    },
+    "components/ui/loading-state.tsx": {
+      "button": 0,
+      "input": 0,
+      "select": 0,
+      "textarea": 0,
+      "aria-label": 1,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 0
+    },
+    "components/ui/confirm-dialog.tsx": {
+      "button": 2,
+      "input": 0,
+      "select": 0,
+      "textarea": 0,
+      "aria-label": 2,
+      "aria-labelledby": 1,
+      "role=radio": 0,
+      "role=switch": 0
+    },
+    "components/ui/button.tsx": {
+      "button": 1,
+      "input": 0,
+      "select": 0,
+      "textarea": 0,
+      "aria-label": 0,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 0
+    },
+    "components/ui/toast.tsx": {
+      "button": 1,
+      "input": 0,
+      "select": 0,
+      "textarea": 0,
+      "aria-label": 1,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 0
+    },
+    "features/auth/components/login-brand.tsx": {
+      "button": 0,
+      "input": 0,
+      "select": 0,
+      "textarea": 0,
+      "aria-label": 1,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 0
+    },
+    "features/auth/components/demo-account-list.tsx": {
+      "button": 1,
+      "input": 0,
+      "select": 0,
+      "textarea": 0,
+      "aria-label": 0,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 0
+    },
+    "features/auth/components/login-form.tsx": {
+      "button": 2,
+      "input": 3,
+      "select": 0,
+      "textarea": 0,
+      "aria-label": 2,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 0
+    },
+    "features/home/components/workflow-preview.tsx": {
+      "button": 1,
+      "input": 0,
+      "select": 0,
+      "textarea": 0,
+      "aria-label": 1,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 0
+    },
+    "features/home/components/home-header.tsx": {
+      "button": 0,
+      "input": 0,
+      "select": 0,
+      "textarea": 0,
+      "aria-label": 2,
+      "aria-labelledby": 0,
+      "role=radio": 0,
+      "role=switch": 0
+    }
+  }
+}

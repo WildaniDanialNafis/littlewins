@@ -1,0 +1,25 @@
+import fs from "node:fs";
+import { execFileSync } from "node:child_process";
+import { resolve } from "node:path";
+
+const root = process.cwd();
+const config = "wrangler.production.toml";
+const database = "littlewins-db";
+const expectedDatabaseId = "02825d94-337c-41a0-8091-9a278f4ea3c2";
+const manifestPath = process.argv[2];
+if (!manifestPath) throw new Error("Usage: npm run production:rescue-recovery -- <recovery-manifest.json>");
+const path = resolve(root, manifestPath);
+if (!fs.existsSync(path)) throw new Error(`Recovery manifest not found: ${path}`);
+const manifest = JSON.parse(fs.readFileSync(path, "utf8"));
+const text = fs.readFileSync(resolve(root, config), "utf8");
+const name = text.match(/database_name\s*=\s*"([^"]+)"/)?.[1];
+const id = text.match(/database_id\s*=\s*"([^"]+)"/)?.[1];
+if (name !== database || id !== expectedDatabaseId) throw new Error("Production config target mismatch; refusing recovery.");
+if (manifest.database !== database || manifest.database_id !== expectedDatabaseId) throw new Error("Recovery manifest target mismatch; refusing to restore the wrong database.");
+if (!manifest.time_travel_bookmark) throw new Error("Recovery manifest has no Time Travel bookmark.");
+const wrangler = resolve(root, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
+if (!fs.existsSync(wrangler)) throw new Error("Local Wrangler binary not found. Run npm install first.");
+console.log(`[littlewins] Restoring ${database} to bookmark ${manifest.time_travel_bookmark}...`);
+execFileSync(wrangler, ["d1", "time-travel", "restore", database, "--remote", "--yes", "--config", config, "--bookmark", manifest.time_travel_bookmark], { cwd: root, stdio: "inherit", timeout: 5 * 60 * 1000 });
+console.log("[littlewins] Time Travel restore completed.");
+console.log("[littlewins] PRODUCTION RESCUE RECOVERY: PASS");

@@ -1,0 +1,10 @@
+[littlewins] CLOUDFLARE RUNTIME COMPATIBILITY: BLOCKED
+ - manifest next=16.3.3; expected 16.3.8
+ - lockfile next=16.3.3; expected 16.3.8
+ - manifest @opennextjs/cloudflare=1.20.5; expected 1.20.10
+ - lockfile @opennextjs/cloudflare=1.20.5; expected 1.20.10
+ - manifest @next/eslint-plugin-next=16.3.3; expected 16.3.8
+ - lockfile @next/eslint-plugin-next=16.3.3; expected 16.3.8
+ - manifest wrangler=4.127.1; expected 4.149.0
+ - lockfile wrangler=4.127.1; expected 4.149.0
+[littlewins] Re-run `npm run deps:security:refresh`, then `npm ci`. Next.js 16.4.x is currently incompatible with the selected OpenNext adapter's preview-props manifest patch; do not deploy this version pair.

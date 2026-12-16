@@ -1,0 +1,5 @@
+LittleWins V136 V15.19.5.1 — Production Verify Lint Hotfix
+
+This archive fixes the exact ESLint no-unused-vars finding in scripts/verify-production.mjs by removing the unused `required` binding from the query-generation callback. The separate required-column assertion loop remains unchanged. No database, business logic, migration, auth, or deployment-gate behavior is changed.
+
+Use Node.js 24.21.0 / npm 11.19.0 and follow V15.19.5.1-START-HERE.md. Rerun the entire lint/typecheck/build/54-job release verification before deploy. Do not bypass production preflight.

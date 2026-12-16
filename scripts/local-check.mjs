@@ -1,0 +1,12 @@
+import { execFileSync } from "node:child_process";
+const run=(cmd,args)=>execFileSync(cmd,args,{stdio:"inherit"});
+run("npm",["run","ensure:deps"]);
+run("npm",["run","db:local:reset"]);
+run("npm",["run","lint"]);
+run("npm",["run","typecheck"]);
+run("npm",["run","build"]);
+run("npm",["run","auth:crypto-self-test"]);
+run("npm",["run","auth:contract-test"]);
+run("npm",["run","test:backend:all"]);
+run("npm",["audit"]);
+console.log("[littlewins] LOCAL CHECK: PASS");

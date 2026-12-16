@@ -1,0 +1,68 @@
+{
+  "releaseCandidate": "LittleWins V136 V15.11 Hardening Refactor",
+  "checkedAt": "2026-10-10",
+  "status": "PARTIAL_PASS_NOT_PRODUCTION_CERTIFIED",
+  "deterministic": {
+    "passed": 55,
+    "failed": 0,
+    "lineCoverage": 100,
+    "branchCoverage": 100,
+    "functionCoverage": 100,
+    "measuredModules": [
+      "features/auth/utils.ts",
+      "lib/auth.ts",
+      "lib/client-api.ts"
+    ]
+  },
+  "standaloneSuites": {
+    "failure": { "passed": 2, "failed": 0 },
+    "property": { "passed": 1, "failed": 0 },
+    "race": { "passed": 1, "failed": 0 },
+    "security": { "passed": 5, "failed": 0 },
+    "reportAggregateContract": { "includedInDeterministic": true, "passed": 6, "failed": 0 }
+  },
+  "passedAudits": [
+    "backend-static-audit",
+    "testing-codebase-audit",
+    "test-harness-audit",
+    "e2e-session-lifecycle-audit",
+    "test-plan-audit-54-jobs-10-phases",
+    "performance-refactor-audit",
+    "production-environment-audit",
+    "verify-production-config",
+    "dependency-hygiene-audit",
+    "dev-auth-config-audit",
+    "interactive-a11y-contract-audit",
+    "release-artifact-audit"
+  ],
+  "productionVerifyWithoutToken": {
+    "result": "BLOCKED_AS_EXPECTED",
+    "exitCode": 2,
+    "remoteQueryIssued": false
+  },
+  "blockedOrNotRun": [
+    "security dependency refresh and lockfile regeneration: unavailable; current environment has Node v22.16.0 and npm registry DNS failures",
+    "npm audit after dependency refresh",
+    "clean npm ci after dependency refresh",
+    "lint on this exact candidate",
+    "typecheck on this exact candidate",
+    "Next.js production build on this exact candidate",
+    "full 54-job test DAG against D1-backed application",
+    "authenticated remote Cloudflare D1 verification",
+    "production deployment"
+  ],
+  "currentDependencyPinsNotYetRefreshed": {
+    "next": "16.3.3",
+    "opennextCloudflare": "1.20.5",
+    "wrangler": "4.127.1",
+    "warning": "Refresh script is included but was not executed here; package-lock.json is intentionally unmodified."
+  },
+  "dependencyRiskFromInputLog": {
+    "total": 12,
+    "high": 10,
+    "critical": 2,
+    "unpatchedUpstreamAdvisory": "GHSA-vfj7-8cjw-p6xm (braces); release remains blocked while strict high/critical dependency gate fails."
+  },
+  "productionCertified": false,
+  "note": "Do not interpret blocked or not-run checks as passes. The previous V15.10 full-test attempt failed because its E2E still asserted the retired report-level materials shape; V15.11 updates that contract and adds unit regressions, but the live backend E2E must be rerun on the project Node 24+ environment."
+}

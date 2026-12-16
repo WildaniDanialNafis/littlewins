@@ -1,0 +1,469 @@
+{
+  "timestamp": "2026-09-02T03:03:25.457Z",
+  "routeCounts": {
+    "public": 2,
+    "admin": 17,
+    "teacher": 6,
+    "student": 4
+  },
+  "anchors": {
+    "student": 3,
+    "class": 2,
+    "program": 9,
+    "report": 10,
+    "teacherReport": 10,
+    "studentReport": 9
+  },
+  "routes": [
+    {
+      "role": "public",
+      "route": "/",
+      "finalPath": "/",
+      "title": "LittleWins — Daily Learning",
+      "forms": 0,
+      "inputs": 0,
+      "buttons": [
+        "Pilih Siswa\nTentukan siswa yang mengikuti pertemuan.",
+        "Pilih Tutor & Kelas\nHubungkan sesi dengan tutor dan kelas yang sesuai.",
+        "Isi Laporan\nCatat mata les, nilai, kehadiran, aktivitas, dan materi.",
+        "Kirim ke Orang Tua\nSatu laporan merangkum apa yang dipelajari dan tindak lanjutnya."
+      ]
+    },
+    {
+      "role": "public",
+      "route": "/login",
+      "finalPath": "/login",
+      "title": "LittleWins — Daily Learning",
+      "forms": 1,
+      "inputs": 3,
+      "buttons": [
+        "Masuk ke ruang belajar"
+      ]
+    },
+    {
+      "role": "admin",
+      "route": "/settings",
+      "finalPath": "/settings",
+      "title": "LittleWins — Daily Learning",
+      "forms": 0,
+      "inputs": 2,
+      "buttons": [
+        "Wildani Danial Nafis\n\nAdministrator\n\nWD",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "admin",
+      "route": "/admin/dashboard",
+      "finalPath": "/admin/dashboard",
+      "title": "LittleWins — Daily Learning",
+      "forms": 0,
+      "inputs": 0,
+      "buttons": [
+        "Wildani Danial Nafis\n\nAdministrator\n\nWD",
+        "Buat Sesi Les",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "admin",
+      "route": "/admin/classes",
+      "finalPath": "/admin/classes",
+      "title": "LittleWins — Daily Learning",
+      "forms": 0,
+      "inputs": 1,
+      "buttons": [
+        "Wildani Danial Nafis\n\nAdministrator\n\nWD",
+        "Tambah Kelas",
+        "Sebelumnya",
+        "1",
+        "2",
+        "Berikutnya",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "admin",
+      "route": "/admin/classes/new",
+      "finalPath": "/admin/classes/new",
+      "title": "LittleWins — Daily Learning",
+      "forms": 1,
+      "inputs": 1,
+      "buttons": [
+        "Wildani Danial Nafis\n\nAdministrator\n\nWD",
+        "Batal",
+        "Simpan kelas",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "admin",
+      "route": "/admin/classes/2/edit",
+      "finalPath": "/admin/classes/2/edit",
+      "title": "LittleWins — Daily Learning",
+      "forms": 1,
+      "inputs": 1,
+      "buttons": [
+        "Wildani Danial Nafis\n\nAdministrator\n\nWD",
+        "Batal",
+        "Simpan perubahan",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "admin",
+      "route": "/admin/programs",
+      "finalPath": "/admin/programs",
+      "title": "LittleWins — Daily Learning",
+      "forms": 0,
+      "inputs": 1,
+      "buttons": [
+        "Wildani Danial Nafis\n\nAdministrator\n\nWD",
+        "Tambah Mata Les",
+        "Sebelumnya",
+        "1",
+        "2",
+        "3",
+        "Berikutnya",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "admin",
+      "route": "/admin/programs/new",
+      "finalPath": "/admin/programs/new",
+      "title": "LittleWins — Daily Learning",
+      "forms": 1,
+      "inputs": 1,
+      "buttons": [
+        "Wildani Danial Nafis\n\nAdministrator\n\nWD",
+        "Batal",
+        "Simpan mata les",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "admin",
+      "route": "/admin/programs/9/edit",
+      "finalPath": "/admin/programs/9/edit",
+      "title": "LittleWins — Daily Learning",
+      "forms": 1,
+      "inputs": 1,
+      "buttons": [
+        "Wildani Danial Nafis\n\nAdministrator\n\nWD",
+        "Batal",
+        "Simpan perubahan",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "admin",
+      "route": "/admin/students",
+      "finalPath": "/admin/students",
+      "title": "LittleWins — Daily Learning",
+      "forms": 0,
+      "inputs": 1,
+      "buttons": [
+        "Wildani Danial Nafis\n\nAdministrator\n\nWD",
+        "Tambah Siswa",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "admin",
+      "route": "/admin/students/new",
+      "finalPath": "/admin/students/new",
+      "title": "LittleWins — Daily Learning",
+      "forms": 1,
+      "inputs": 4,
+      "buttons": [
+        "Wildani Danial Nafis\n\nAdministrator\n\nWD",
+        "Batal",
+        "Buat akun siswa",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "admin",
+      "route": "/admin/students/3/edit",
+      "finalPath": "/admin/students/3/edit",
+      "title": "LittleWins — Daily Learning",
+      "forms": 1,
+      "inputs": 4,
+      "buttons": [
+        "Wildani Danial Nafis\n\nAdministrator\n\nWD",
+        "Batal",
+        "Simpan perubahan",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "admin",
+      "route": "/admin/teachers",
+      "finalPath": "/admin/teachers",
+      "title": "LittleWins — Daily Learning",
+      "forms": 0,
+      "inputs": 1,
+      "buttons": [
+        "Wildani Danial Nafis\n\nAdministrator\n\nWD",
+        "Tambah Tutor",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "admin",
+      "route": "/admin/teachers/new",
+      "finalPath": "/admin/teachers/new",
+      "title": "LittleWins — Daily Learning",
+      "forms": 1,
+      "inputs": 4,
+      "buttons": [
+        "Wildani Danial Nafis\n\nAdministrator\n\nWD",
+        "Batal",
+        "Buat akun tutor",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "admin",
+      "route": "/admin/reports",
+      "finalPath": "/admin/reports",
+      "title": "LittleWins — Daily Learning",
+      "forms": 0,
+      "inputs": 2,
+      "buttons": [
+        "Wildani Danial Nafis\n\nAdministrator\n\nWD",
+        "Buat Sesi Les",
+        "Sebelumnya",
+        "Berikutnya",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "admin",
+      "route": "/admin/reports/new",
+      "finalPath": "/admin/reports/new",
+      "title": "LittleWins — Daily Learning",
+      "forms": 1,
+      "inputs": 16,
+      "buttons": [
+        "Wildani Danial Nafis\n\nAdministrator\n\nWD",
+        "Tambah aktivitas",
+        "Tambah materi",
+        "Tambahkan foto sesi les\nJPG, PNG, atau WebP · Maks. 5 MB per foto · Maks. 10 foto. Kamu juga bisa drag & drop.",
+        "Batal",
+        "Simpan Draft",
+        "Terbitkan laporan",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "admin",
+      "route": "/admin/reports/10",
+      "finalPath": "/admin/reports/10",
+      "title": "LittleWins — Daily Learning",
+      "forms": 0,
+      "inputs": 0,
+      "buttons": [
+        "Wildani Danial Nafis\n\nAdministrator\n\nWD",
+        "Kembali",
+        "Edit",
+        "Hapus",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "admin",
+      "route": "/admin/reports/10/edit",
+      "finalPath": "/admin/reports/10/edit",
+      "title": "LittleWins — Daily Learning",
+      "forms": 1,
+      "inputs": 16,
+      "buttons": [
+        "Wildani Danial Nafis\n\nAdministrator\n\nWD",
+        "Tambah aktivitas",
+        "Tambah materi",
+        "Tambahkan foto sesi les\nJPG, PNG, atau WebP · Maks. 5 MB per foto · Maks. 10 foto. Kamu juga bisa drag & drop.",
+        "Batal",
+        "Simpan Draft",
+        "Simpan perubahan",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "teacher",
+      "route": "/teacher/dashboard",
+      "finalPath": "/teacher/dashboard",
+      "title": "LittleWins — Daily Learning",
+      "forms": 0,
+      "inputs": 0,
+      "buttons": [
+        "Laila Hafidzah\n\nTutor\n\nLH",
+        "Buat Sesi Les",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "teacher",
+      "route": "/teacher/profile",
+      "finalPath": "/teacher/profile",
+      "title": "LittleWins — Daily Learning",
+      "forms": 0,
+      "inputs": 0,
+      "buttons": [
+        "Laila Hafidzah\n\nTutor\n\nLH",
+        "Keluar dari akun",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "teacher",
+      "route": "/teacher/reports",
+      "finalPath": "/teacher/reports",
+      "title": "LittleWins — Daily Learning",
+      "forms": 0,
+      "inputs": 2,
+      "buttons": [
+        "Laila Hafidzah\n\nTutor\n\nLH",
+        "Buat Sesi Les",
+        "Sebelumnya",
+        "Berikutnya",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "teacher",
+      "route": "/teacher/reports/new",
+      "finalPath": "/teacher/reports/new",
+      "title": "LittleWins — Daily Learning",
+      "forms": 1,
+      "inputs": 16,
+      "buttons": [
+        "Laila Hafidzah\n\nTutor\n\nLH",
+        "Tambah aktivitas",
+        "Tambah materi",
+        "Tambahkan foto sesi les\nJPG, PNG, atau WebP · Maks. 5 MB per foto · Maks. 10 foto. Kamu juga bisa drag & drop.",
+        "Batal",
+        "Simpan Draft",
+        "Terbitkan laporan",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "teacher",
+      "route": "/teacher/reports/10",
+      "finalPath": "/teacher/reports/10",
+      "title": "LittleWins — Daily Learning",
+      "forms": 0,
+      "inputs": 0,
+      "buttons": [
+        "Laila Hafidzah\n\nTutor\n\nLH",
+        "Kembali",
+        "Edit",
+        "Hapus",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "teacher",
+      "route": "/teacher/reports/10/edit",
+      "finalPath": "/teacher/reports/10/edit",
+      "title": "LittleWins — Daily Learning",
+      "forms": 1,
+      "inputs": 16,
+      "buttons": [
+        "Laila Hafidzah\n\nTutor\n\nLH",
+        "Tambah aktivitas",
+        "Tambah materi",
+        "Tambahkan foto sesi les\nJPG, PNG, atau WebP · Maks. 5 MB per foto · Maks. 10 foto. Kamu juga bisa drag & drop.",
+        "Batal",
+        "Simpan Draft",
+        "Simpan perubahan",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "student",
+      "route": "/student/dashboard",
+      "finalPath": "/student/dashboard",
+      "title": "LittleWins — Daily Learning",
+      "forms": 0,
+      "inputs": 0,
+      "buttons": [
+        "Azka Ghifari Hidayat\n\nSiswa\n\nAG",
+        "Lihat Sesi Les",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "student",
+      "route": "/student/profile",
+      "finalPath": "/student/profile",
+      "title": "LittleWins — Daily Learning",
+      "forms": 0,
+      "inputs": 0,
+      "buttons": [
+        "Azka Ghifari Hidayat\n\nSiswa\n\nAG",
+        "Keluar dari akun",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "student",
+      "route": "/student/reports",
+      "finalPath": "/student/reports",
+      "title": "LittleWins — Daily Learning",
+      "forms": 0,
+      "inputs": 2,
+      "buttons": [
+        "Azka Ghifari Hidayat\n\nSiswa\n\nAG",
+        "Sebelumnya",
+        "Berikutnya",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "student",
+      "route": "/student/reports/9",
+      "finalPath": "/student/reports/9",
+      "title": "LittleWins — Daily Learning",
+      "forms": 0,
+      "inputs": 0,
+      "buttons": [
+        "Azka Ghifari Hidayat\n\nSiswa\n\nAG",
+        "Kembali",
+        "Lainnya"
+      ]
+    },
+    {
+      "role": "teacher",
+      "route": "/admin/dashboard",
+      "finalPath": "/teacher/dashboard",
+      "guarded": true
+    },
+    {
+      "role": "student",
+      "route": "/admin/dashboard",
+      "finalPath": "/student/dashboard",
+      "guarded": true
+    },
+    {
+      "role": "student",
+      "route": "/teacher/dashboard",
+      "finalPath": "/student/dashboard",
+      "guarded": true
+    },
+    {
+      "role": "teacher",
+      "route": "/admin/students",
+      "finalPath": "/teacher/dashboard",
+      "guarded": true
+    },
+    {
+      "role": "student",
+      "route": "/admin/reports",
+      "finalPath": "/student/dashboard",
+      "guarded": true
+    }
+  ]
+}
