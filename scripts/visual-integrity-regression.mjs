@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { startChromium, createCdp, navigate, waitForExpression, replaceSessionCookie } from './cdp-utils.mjs';
-import { advanceVisualSnapshotStability, compareVisualBaseline, fingerprintVisualSnapshot, migrateVisualBaseline, normalizeVisualSignature, resolveVisualViewport, resolveVisualBaselineMigration, VISUAL_BASELINE_VERSION } from '../lib/testing/visual-baseline.mjs';
+import { advanceVisualSnapshotStability, compareVisualBaseline, fingerprintVisualSnapshot, normalizeVisualSignature, resolveVisualViewport, resolveVisualBaselineMigration, VISUAL_BASELINE_VERSION } from '../lib/testing/visual-baseline.mjs';
 
 const base = process.env.LITTLEWINS_SHARED_SERVER_URL?.replace(/\/$/, '');
 if (!base) throw new Error('VISUAL_REGRESSION_REQUIRES_SHARED_SERVER');
