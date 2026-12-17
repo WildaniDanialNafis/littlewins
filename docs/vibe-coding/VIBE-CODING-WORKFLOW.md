@@ -4,9 +4,10 @@ A disciplined chat-first method for working with LittleWins. The assistant shoul
 
 ## Phase 0 — Load the project and tool rules
 
-- Read root `AGENTS.md`, `SESSION-START-CHECKLIST.md`, and `AI-TOOLCHAIN-INTEGRATIONS.md`.
+- Invoke the installed Superpowers `using-superpowers` skill at session start.
+- Read `MASTER-VIBE-CODING-PROMPT.md`, root `AGENTS.md`, `SESSION-START-CHECKLIST.md`, and `AI-TOOLCHAIN-INTEGRATIONS.md`.
 - Verify GitHub repository/branch/commit and current PR.
-- Verify which integrations are actually available in this session; do not trust old status notes blindly.
+- Verify which integrations are actually available in this session; do not trust old status notes blindly. Use Context7 for version-sensitive APIs, Superpowers for the engineering method, Figma for an identified design source, Linear for durable task tracking, and GitHub for source/PR/CI. Use OpenAI Developers only when its dedicated actions are callable.
 - Search Linear for an existing issue before creating a new one.
 
 Deliverable: confirmed source of truth, tool availability, and task tracking location.
