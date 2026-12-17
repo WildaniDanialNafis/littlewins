@@ -20,7 +20,7 @@ LittleWins is a role-based learning and reporting application. The current sourc
 | npm pin | 11.19.0 (`packageManager`) |
 | Current release | V136 / V15.19.5.10 |
 
-These are the reviewed remediation targets for the security branch; the generated lockfile and runtime compatibility tests must confirm the resolved graph. Consult the current package files and `DEPENDENCY-SECURITY-REMEDIATION-V14.md` before dependency work.
+These versions are the current reviewed remediation targets. The current package manifest, lockfile, dependency contract, and GitHub Actions validation are the final evidence for the resolved graph. Use Context7 for version-specific guidance before changing framework/adapter/CLI APIs.
 
 ## Repository map
 
@@ -56,6 +56,11 @@ Always inspect current route files before relying on this inventory; it is a hig
 
 V15.19.5.10 adds migration `0013_correct_activity_average_rating_rounding.sql`. It corrects SQLite integer division in the derived activity average by using floating-point division before `ROUND()` and synchronizes linked `report_materials.rating` compatibility values from the activity. The release notes state that rating dimensions/scores are preserved and that authentication, authorization, business workflows, and application API behavior are not changed.
 
-## Known validation boundary
+## Current source and validation boundary
 
-The archive-only report records 123 passing Node tests and 135 passing JavaScript syntax checks. It also records static audits. The full release pipeline, dependency refresh, lint, typecheck, build, Cloudflare preview, and complete 54-job suite were not run on the exact pinned Node/npm toolchain. Do not represent this archive as fully release-verified.
+- The GitHub repository is the source of truth for ongoing work. The active security remediation PR is `security/littlewins-remediation-final` → `main`; it is not merged until the PR page confirms it.
+- A prior GitHub Actions run on the remediation branch passed the pinned Node/npm gates, dependency audit (0 vulnerabilities), lint, typecheck, build, Cloudflare preview, and all 54 test jobs.
+- The release archive exposed an environment-specific visual-baseline migration issue: the visual runner wrote a V3 snapshot derived from the CI browser into the source tree, and the archive then carried that host-specific snapshot. The runner has been changed to keep legacy migration in memory and the release workflow excludes transient visual snapshots.
+- The post-fix GitHub Actions run on the latest branch commit is the authoritative verification for those changes. Do not treat an earlier run/artifact as evidence for the post-fix source.
+- Historical archive-only validation records remain useful history, but do not override newer commit-specific CI evidence.
+- No production migration, D1 write, secret access, or Worker deployment is implied by a passing CI run.
