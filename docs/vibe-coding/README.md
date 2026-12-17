@@ -4,8 +4,10 @@ A practical operating manual for using ChatGPT or another coding assistant to un
 
 ## Mandatory starting point
 
-1. [`SESSION-START-CHECKLIST.md`](SESSION-START-CHECKLIST.md) — checklist for every coding session.
-2. [`AI-TOOLCHAIN-INTEGRATIONS.md`](AI-TOOLCHAIN-INTEGRATIONS.md) — verified connector state and how to use GitHub, Context7, Superpowers, OpenAI Developers, Figma, and Linear.
+1. [`MASTER-VIBE-CODING-PROMPT.md`](MASTER-VIBE-CODING-PROMPT.md) — compact, copy-ready instruction contract for every AI coding session.
+2. [`SESSION-START-CHECKLIST.md`](SESSION-START-CHECKLIST.md) — checklist for every coding session.
+3. [`AI-TOOLCHAIN-INTEGRATIONS.md`](AI-TOOLCHAIN-INTEGRATIONS.md) — verified connector state and how to use GitHub, Context7, Superpowers, OpenAI Developers, Figma, and Linear.
+4. [`LOCAL-VALIDATION-HANDOFF-2026-12-17.md`](LOCAL-VALIDATION-HANDOFF-2026-12-17.md) — current local visual-regression evidence and safe diagnosis steps.
 
 ## Read order
 
