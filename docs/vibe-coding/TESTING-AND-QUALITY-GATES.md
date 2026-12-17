@@ -23,7 +23,7 @@ npm run build
 npm run test:all
 ```
 
-Important: dependency refresh is needed only when the current dependency/security contract requires it. Follow the release instructions; do not hand-edit the lockfile or force-install packages.
+Important: dependency refresh is needed only when the current dependency/security contract requires it. Follow the release instructions; do not hand-edit the lockfile or force-install packages. The current `audit:security` script fails on low-or-higher advisories; require the log to show `found 0 vulnerabilities` for a zero-advisory result.
 
 ## Useful targeted commands
 
@@ -70,3 +70,18 @@ See `audit/archive-only-validation/ARCHIVE-ONLY-REVALIDATION.md`. It records:
 - Exact pinned Node/npm dependency refresh was blocked; lint, typecheck, production build, Cloudflare preview, and full 54-job release suite were not run.
 
 This evidence must not be described as full release validation.
+
+
+## Visual regression baseline safety
+
+- `audit/visual/baseline.json` is a versioned contract. A V1/V2 migration is validated in memory and must not rewrite the checked-in baseline merely because tests ran on a particular developer or CI machine.
+- Persist a V3 baseline only after reviewing the generated snapshot and explicitly running `UPDATE_VISUAL_BASELINE=1` as part of an approved baseline update.
+- `audit/visual/latest-current.json`, `audit/visual/latest-diff.json`, and `audit/visual/run-*.json` are environment-specific diagnostics. They must not be included in release archives.
+- On a visual failure, inspect `latest-diff.json` and `latest-current.json` before changing the baseline. Never update the baseline simply to make CI green.
+
+## Local test-run notes
+
+- `npm run dev` runs local preparation and ensures **local-only** D1. The CLI output identifies the actual port. If port 3000 is occupied, Next.js may choose 3001; use the URL printed by Next.js.
+- The current admin dashboard route is `/admin/dashboard`; a request to `/admin` may correctly return 404.
+- `npm run test:all` starts/uses its own shared test server; do not assume it is testing the separate `npm run dev` process.
+- When one visual job fails, later DAG-dependent performance/final jobs may be reported as BLOCKED. Report the root failure separately from downstream blocked jobs.
