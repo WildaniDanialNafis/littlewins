@@ -31,7 +31,7 @@ test('security refresh never bypasses peer resolution with force or legacy-peer-
 test('security refresh allowlists the exact esbuild lifecycle version observed in the refreshed tree', () => {
   assert.match(source, /"esbuild@0\.25\.4": true/);
   assert.match(source, /"esbuild@0\.28\.2": true/);
-  assert.match(source, /"workerd@1\.20261214\.1": true/);
+  assert.match(source, /"workerd@1\.20261210\.1": true/);
 });
 
 test('braces smoke resolves the pinned implementation from lockfile locations, not the root', () => {

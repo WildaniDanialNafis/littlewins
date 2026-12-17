@@ -48,7 +48,7 @@ for (const [location, metadata] of Object.entries(lock.packages ?? {})) {
   installedLifecyclePackages.push(allowKey);
   if (manifest.allowScripts?.[allowKey] !== true) problems.push(`INSTALL_SCRIPT_NOT_ALLOWLISTED:${allowKey}`);
 }
-for (const packageVersion of ['esbuild@0.25.4', 'esbuild@0.28.2', 'workerd@1.20261214.1']) {
+for (const packageVersion of ['esbuild@0.25.4', 'esbuild@0.28.2', 'workerd@1.20261210.1']) {
   if (manifest.allowScripts?.[packageVersion] !== true) problems.push(`EXPECTED_INSTALL_SCRIPT_ALLOWLIST_MISSING:${packageVersion}`);
 }
 if (lock.lockfileVersion !== 3) problems.push(`LOCKFILE_VERSION_UNSUPPORTED:${lock.lockfileVersion ?? 'missing'}`);

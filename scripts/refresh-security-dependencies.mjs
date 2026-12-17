@@ -70,7 +70,7 @@ try {
   manifest.overrides = { ...(manifest.overrides ?? {}), braces: BRACES_GUARD_ALIAS };
   // npm 11 only permits lifecycle scripts for explicitly reviewed package versions.
   // Keep this allowlist exact and aligned with the resolved Wrangler toolchain.
-  manifest.allowScripts = { "esbuild@0.25.4": true, "esbuild@0.28.2": true, "workerd@1.20261214.1": true };
+  manifest.allowScripts = { "esbuild@0.25.4": true, "esbuild@0.28.2": true, "workerd@1.20261210.1": true };
   fs.writeFileSync(packagePath, `${JSON.stringify(manifest, null, 2)}\n`);
   // The selected OpenNext release requires Wrangler >=4.160.1. Upgrade
   // Wrangler first so npm resolves the adapter against a compatible CLI.

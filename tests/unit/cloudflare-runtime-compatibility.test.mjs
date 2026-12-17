@@ -70,7 +70,7 @@ test("runtime compatibility gate rejects an unpatched Next.js version before pre
     const result = spawnSync(process.execPath, [join(root, "scripts/cloudflare-runtime-compatibility-audit.mjs")], { cwd: fixture, encoding: "utf8" });
     assert.equal(result.status, 1);
     assert.match(result.stderr, /CLOUDFLARE RUNTIME COMPATIBILITY: BLOCKED/);
-    assert.match(result.stderr, /manifest next=16\\.5\\.1; expected 16\\.5\\.2/);
+    assert.match(result.stderr, /manifest next=16\.5\.1; expected 16\.5\.2/);
   } finally {
     fs.rmSync(fixture, { recursive: true, force: true });
   }
