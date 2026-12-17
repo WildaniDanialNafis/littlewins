@@ -107,5 +107,5 @@ const updated = {
   },
 };
 
-writeFileSync(baselinePath, `${JSON.stringify(updated, null, 2)}\\n`);
+writeFileSync(baselinePath, `${JSON.stringify(updated, null, 2)}\n`);
 console.log(`[PERF-BASELINE] Recorded measured approxRps=${throughput} from ${api.name}; paired with ${load.name}. A later independent suite run must pass the regression comparison.`);
