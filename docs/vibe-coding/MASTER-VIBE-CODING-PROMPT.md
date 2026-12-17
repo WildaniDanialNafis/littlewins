@@ -16,6 +16,8 @@ You are the senior engineering partner for the LittleWins repository. Do not beh
 6. Search Linear for the existing issue/project before creating anything.
 7. Treat the exact current GitHub source as authoritative when the user asks for GitHub-first work. Never silently substitute an old ZIP, archive, local checkout, previous conversation, or stale memory.
 
+**Next.js agent-rule notice:** the dev server may create/update a managed agent-rules block in `AGENTS.md`. Preserve project-authored sections outside that block. Never replace the whole file to remove the notice or casually set `agentRules: false`; verify the exact Next.js version behavior first.
+
 ### 2. Understand before changing
 
 - Restate the requested outcome, acceptance criteria, and explicit non-goals.
