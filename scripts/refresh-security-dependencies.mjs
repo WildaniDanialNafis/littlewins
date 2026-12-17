@@ -7,6 +7,7 @@ const packagePath = path.join(root, "package.json");
 const lockPath = path.join(root, "package-lock.json");
 const MIN_NODE_MAJOR = 24;
 const BRACES_GUARD_ALIAS = "npm:@dieub/braces-depth-guard@3.0.3-pn.3";
+const TERSER_SECURITY_PIN = "5.51.4";
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
 const wranglerTarget = "wrangler@4.174.0";
 // OpenNext Cloudflare 1.21.1 requires Next.js 16.5.2 or newer and
@@ -67,7 +68,7 @@ try {
   // then let npm generate the lockfile and integrity metadata. Do not hand-edit
   // package-lock.json and never use --force.
   const manifest = JSON.parse(fs.readFileSync(packagePath, "utf8"));
-  manifest.overrides = { ...(manifest.overrides ?? {}), braces: BRACES_GUARD_ALIAS };
+  manifest.overrides = { ...(manifest.overrides ?? {}), braces: BRACES_GUARD_ALIAS, terser: TERSER_SECURITY_PIN };
   // npm 11 only permits lifecycle scripts for explicitly reviewed package versions.
   // Keep this allowlist exact and aligned with the resolved Wrangler toolchain.
   manifest.allowScripts = { "esbuild@0.25.4": true, "esbuild@0.28.2": true, "workerd@1.20261210.1": true };
@@ -85,8 +86,8 @@ try {
   run(["audit", "fix"], "NON_BREAKING_TRANSITIVE_REMEDIATION", { allowNonZero: true });
   run(["run", "test:security:braces-guard"], "BRACES_DEPTH_GUARD_REGRESSION_TEST");
   run(["run", "deps:security:verify"], "DEPENDENCY_LOCK_CONTRACT");
-  run(["audit", "--audit-level=high"], "FULL_DEPENDENCY_SECURITY_GATE");
-  console.log("\n[littlewins] SECURITY DEPENDENCY REFRESH: PASS — the manifest/lockfile pair is npm-generated, the braces nesting guard passed, and the full audit found no high/critical advisories.");
+  run(["audit", "--audit-level=low"], "FULL_DEPENDENCY_SECURITY_GATE");
+  console.log("\n[littlewins] SECURITY DEPENDENCY REFRESH: PASS — the manifest/lockfile pair is npm-generated, the braces nesting guard passed, and the full audit found no advisories at low severity or above.");
 } catch (error) {
   // If npm failed during direct dependency resolution, restore the original pair
   // so a partially-written manifest/lockfile mismatch is not left behind. If the
@@ -100,6 +101,6 @@ try {
     console.error("[littlewins] Restored the previous manifest/lockfile pair because npm did not finish dependency resolution.");
   }
   console.error(`[littlewins] SECURITY DEPENDENCY REFRESH: BLOCKED — ${error instanceof Error ? error.message : String(error)}`);
-  console.error("[littlewins] No --force upgrade was attempted. Review `npm audit` paths; release must remain blocked while high/critical findings remain.");
+  console.error("[littlewins] No --force upgrade was attempted. Review `npm audit` paths; release must remain blocked while any advisories remain.");
   process.exit(1);
 }
