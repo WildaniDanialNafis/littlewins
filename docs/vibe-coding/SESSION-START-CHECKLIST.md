@@ -4,13 +4,14 @@ Use this at the beginning of every AI-assisted coding session. The root `AGENTS.
 
 ## Before editing code
 
+- [ ] Read [`MASTER-VIBE-CODING-PROMPT.md`](MASTER-VIBE-CODING-PROMPT.md) as the compact session contract.
 - [ ] Read root `AGENTS.md`.
 - [ ] Read [AI-TOOLCHAIN-INTEGRATIONS.md](AI-TOOLCHAIN-INTEGRATIONS.md).
 - [ ] Read [VIBE-CODING-WORKFLOW.md](VIBE-CODING-WORKFLOW.md).
 - [ ] Confirm the live GitHub repository, base branch, task branch, latest commit SHA, and related pull request.
 - [ ] Search Linear for an existing issue/project; create or update an issue for a substantive task.
 - [ ] State the requested outcome, acceptance criteria, explicit non-goals, and production/data boundaries.
-- [ ] For substantial work, use Superpowers planning, TDD, systematic debugging, and review practices.
+- [ ] For substantial work, invoke the installed Superpowers skills/workflow for planning, TDD, systematic debugging, and review; if its actions are not exposed in the current client, explicitly follow the documented equivalent and report that limitation.
 
 ## Before using an external API or toolchain
 
