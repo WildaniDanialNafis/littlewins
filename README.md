@@ -5,11 +5,12 @@ LittleWins is a role-based learning/reporting application built with Next.js App
 ## Start here
 
 1. Read [`AGENTS.md`](AGENTS.md) before asking an AI coding assistant to inspect or change this repository.
-2. Read [`docs/vibe-coding/SESSION-START-CHECKLIST.md`](docs/vibe-coding/SESSION-START-CHECKLIST.md) before every AI-assisted coding session.
-3. Read [`docs/vibe-coding/AI-TOOLCHAIN-INTEGRATIONS.md`](docs/vibe-coding/AI-TOOLCHAIN-INTEGRATIONS.md) for verified GitHub, Context7, Superpowers, OpenAI Developers, Figma, and Linear integration rules.
-4. Read [`docs/vibe-coding/README.md`](docs/vibe-coding/README.md) for the complete AI-assisted development guide.
-5. Read [`V15.19.5.10-FULL-ARCHIVE-START-HERE.md`](V15.19.5.10-FULL-ARCHIVE-START-HERE.md) for the release-specific setup and production boundary.
-6. Read [`docs/vibe-coding/PROJECT-CONTEXT.md`](docs/vibe-coding/PROJECT-CONTEXT.md) for architecture, domain areas, and repository map.
+2. Read [`docs/vibe-coding/MASTER-VIBE-CODING-PROMPT.md`](docs/vibe-coding/MASTER-VIBE-CODING-PROMPT.md) as the permanent AI operating contract.
+3. Read [`docs/vibe-coding/SESSION-START-CHECKLIST.md`](docs/vibe-coding/SESSION-START-CHECKLIST.md) before every AI-assisted coding session.
+4. Read [`docs/vibe-coding/AI-TOOLCHAIN-INTEGRATIONS.md`](docs/vibe-coding/AI-TOOLCHAIN-INTEGRATIONS.md) for verified GitHub, Context7, Superpowers, OpenAI Developers, Figma, and Linear integration rules.
+5. Read [`docs/vibe-coding/README.md`](docs/vibe-coding/README.md) for the complete AI-assisted development guide.
+6. Read [`V15.19.5.10-FULL-ARCHIVE-START-HERE.md`](V15.19.5.10-FULL-ARCHIVE-START-HERE.md) for the release-specific setup and production boundary.
+7. Read [`docs/vibe-coding/PROJECT-CONTEXT.md`](docs/vibe-coding/PROJECT-CONTEXT.md) for architecture, domain areas, and repository map.
 
 ## Current release facts
 
