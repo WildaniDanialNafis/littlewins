@@ -116,7 +116,7 @@
     "release:test": "node scripts/test-one-command.mjs",
     "release:preflight": "npm run release:test && npm run production:preflight",
     "deps:security:refresh": "node scripts/refresh-security-dependencies.mjs",
-    "audit:security": "npm audit --audit-level=high",
+    "audit:security": "npm audit --audit-level=low",
     "test:security:braces-guard": "node scripts/braces-depth-guard-smoke.mjs",
     "deps:security:verify": "node scripts/verify-security-dependencies.mjs",
     "test:cloudflare-preview": "node scripts/cloudflare-preview-smoke.mjs",
