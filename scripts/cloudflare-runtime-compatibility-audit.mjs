@@ -32,7 +32,7 @@ if (dbId !== "LOCAL_ONLY") problems.push(`LOCAL_PREVIEW_DB_MUST_BE_LOCAL_ONLY:${
 if (problems.length) {
   console.error("[littlewins] CLOUDFLARE RUNTIME COMPATIBILITY: BLOCKED");
   for (const problem of problems) console.error(` - ${problem}`);
-  console.error("[littlewins] Re-run `npm run deps:security:refresh`, then `npm ci`. keep Next.js 16.5.2, OpenNext Cloudflare 1.21.1, the matching ESLint plugin, and Wrangler 4.174.0 aligned; do not bypass this gate.");
+  console.error("[littlewins] Re-run `npm run deps:security:refresh`, then `npm ci`. Keep Next.js 16.5.2, OpenNext Cloudflare 1.21.1, the matching ESLint plugin, and Wrangler 4.174.0 aligned; do not bypass this gate.");
   process.exit(1);
 }
 console.log("[littlewins] Cloudflare runtime compatibility: PASS — patched Next.js 16.5.2, OpenNext 1.21.1, matching ESLint plugin, Wrangler 4.174.0, and local-only preview D1 configuration.");

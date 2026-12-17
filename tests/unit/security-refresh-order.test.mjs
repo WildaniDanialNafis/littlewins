@@ -31,7 +31,7 @@ test('security refresh never bypasses peer resolution with force or legacy-peer-
 test('security refresh allowlists the exact esbuild lifecycle version observed in the refreshed tree', () => {
   assert.match(source, /"esbuild@0\.25\.4": true/);
   assert.match(source, /"esbuild@0\.28\.2": true/);
-  assert.match(source, /"workerd@1\.20261006\.1": true/);
+  assert.match(source, /"workerd@1\.20261214\.1": true/);
 });
 
 test('braces smoke resolves the pinned implementation from lockfile locations, not the root', () => {
@@ -43,9 +43,9 @@ test('braces smoke resolves the pinned implementation from lockfile locations, n
 
 
 test('security refresh pins patched Next 16.5.2 with OpenNext 1.21.1', () => {
-  assert.match(source, /"next@16\.3\.8"/);
-  assert.match(source, /"@opennextjs\/cloudflare@1\.20\.10"/);
-  assert.match(source, /"@next\/eslint-plugin-next@16\.3\.8"/);
+  assert.match(source, /"next@16\.5\.2"/);
+  assert.match(source, /"@opennextjs\/cloudflare@1\.21\.1"/);
+  assert.match(source, /"@next\/eslint-plugin-next@16\.5\.2"/);
   assert.doesNotMatch(source, /next@16\.5\.1/);
   assert.match(source, /wrangler@4\.174\.0/);
   assert.match(source, /eslint@10\.17\.0/);

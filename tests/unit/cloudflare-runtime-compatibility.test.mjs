@@ -14,7 +14,7 @@ const plan = fs.readFileSync(join(root, "scripts/test-plan.mjs"), "utf8");
 const manifest = JSON.parse(fs.readFileSync(join(root, "package.json"), "utf8"));
 
 test("OpenNext runtime gate pins the patched Next.js and compatible Cloudflare adapter", () => {
-  assert.match(audit, /next", "dependencies", "16\.3\.8/);
+  assert.match(audit, /next", "dependencies", "16\.5\.2/);
   assert.match(audit, /@opennextjs\/cloudflare.*1\.21\.1/);
   assert.match(audit, /LOCAL_PREVIEW_DB_MUST_BE_LOCAL_ONLY/);
   assert.match(manifest.scripts.preview, /cloudflare-runtime-compatibility-audit/);
@@ -70,7 +70,7 @@ test("runtime compatibility gate rejects an unpatched Next.js version before pre
     const result = spawnSync(process.execPath, [join(root, "scripts/cloudflare-runtime-compatibility-audit.mjs")], { cwd: fixture, encoding: "utf8" });
     assert.equal(result.status, 1);
     assert.match(result.stderr, /CLOUDFLARE RUNTIME COMPATIBILITY: BLOCKED/);
-    assert.match(result.stderr, /CLOUDFLARE RUNTIME COMPATIBILITY: BLOCKED/);
+    assert.match(result.stderr, /manifest next=16\\.5\\.1; expected 16\\.5\\.2/);
   } finally {
     fs.rmSync(fixture, { recursive: true, force: true });
   }
