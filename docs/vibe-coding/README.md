@@ -1,6 +1,13 @@
 # LittleWins — Vibe Coding Handbook
 
-A practical operating manual for using ChatGPT or another coding assistant to understand, plan, implement, test, and review changes in this exact LittleWins archive.
+A practical operating manual for using ChatGPT or another coding assistant to understand, plan, implement, test, and review changes in the live LittleWins repository.
+
+## Mandatory starting point
+
+1. [`MASTER-VIBE-CODING-PROMPT.md`](MASTER-VIBE-CODING-PROMPT.md) — compact, copy-ready instruction contract for every AI coding session.
+2. [`SESSION-START-CHECKLIST.md`](SESSION-START-CHECKLIST.md) — checklist for every coding session.
+3. [`AI-TOOLCHAIN-INTEGRATIONS.md`](AI-TOOLCHAIN-INTEGRATIONS.md) — verified connector state and how to use GitHub, Context7, Superpowers, OpenAI Developers, Figma, and Linear.
+4. [`LOCAL-VALIDATION-HANDOFF-2026-12-17.md`](LOCAL-VALIDATION-HANDOFF-2026-12-17.md) — current local visual-regression evidence and safe diagnosis steps.
 
 ## Read order
 
@@ -23,12 +30,13 @@ Repository-wide mandatory rules are in [`../../AGENTS.md`](../../AGENTS.md).
 
 ## How to use this handbook
 
-- Give the assistant `AGENTS.md` and the relevant handbook pages as context.
-- Start each task with investigation only. Do not ask for implementation until evidence and scope are clear.
+- The root `AGENTS.md` is mandatory, even when the assistant already knows the project.
+- Start with `SESSION-START-CHECKLIST.md` and verify current GitHub/Linear context.
+- Use `AI-TOOLCHAIN-INTEGRATIONS.md` as the canonical tool map. Do not claim a connector is connected without re-verifying it.
 - Work in small, reviewable changes. One issue or coherent feature slice per task.
-- Require tests and a final diff review.
-- Keep a running list of decisions and unresolved questions in the task conversation or issue tracker.
+- Require focused regression tests, relevant quality gates, and a final diff review.
+- Keep decisions and unresolved questions in Linear or durable Markdown when they matter beyond the current chat.
 
 ## Project facts vs. assumptions
 
-The handbook describes the uploaded V15.19.5.10 archive. It does not claim that the full release pipeline passed. See the archive-only validation report for exact executed checks and blockers.
+This handbook describes the current GitHub source on the task branch identified in the active PR, not an immutable archive. Current release validation evidence is recorded in the repository's latest GitHub Actions run and the release validation document. Historical archive-only reports remain historical records and must not override newer evidence.

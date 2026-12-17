@@ -6,10 +6,13 @@ const manifest = readJson('package.json');
 const lock = readJson('package-lock.json');
 const root = lock.packages?.[''];
 const expected = [
-  ['next', 'dependencies', '16.3.8'],
-  ['@next/eslint-plugin-next', 'devDependencies', '16.3.8'],
-  ['@opennextjs/cloudflare', 'dependencies', '1.20.10'],
-  ['wrangler', 'devDependencies', '4.149.0'],
+  ['next', 'dependencies', '16.5.2'],
+  ['@next/eslint-plugin-next', 'devDependencies', '16.5.2'],
+  ['@opennextjs/cloudflare', 'dependencies', '1.21.1'],
+  ['wrangler', 'devDependencies', '4.174.0'],
+  ['eslint', 'devDependencies', '10.17.0'],
+  ['@eslint/js', 'devDependencies', '10.0.1'],
+  ['typescript-eslint', 'devDependencies', '8.76.0'],
 ];
 const problems = [];
 for (const [name, field, version] of expected) {
@@ -22,6 +25,15 @@ for (const [name, field, version] of expected) {
 }
 
 const expectedOverride = 'npm:@dieub/braces-depth-guard@3.0.3-pn.3';
+const expectedTerser = '5.51.4';
+if (manifest.overrides?.terser !== expectedTerser) {
+  problems.push(`TERSER_OVERRIDE:${manifest.overrides?.terser ?? 'missing'}!=${expectedTerser}`);
+}
+const terserEntries = Object.entries(lock.packages ?? {}).filter(([location]) => location.endsWith('node_modules/terser'));
+if (!terserEntries.length) problems.push('TERSER_LOCK_ENTRIES_MISSING');
+for (const [location, metadata] of terserEntries) {
+  if (metadata.version !== expectedTerser) problems.push(`TERSER_LOCK:${location}:${metadata.version ?? 'missing'}!=${expectedTerser}`);
+}
 if (manifest.overrides?.braces !== expectedOverride) {
   problems.push(`BRACES_OVERRIDE:${manifest.overrides?.braces ?? 'missing'}`);
 }
@@ -45,7 +57,7 @@ for (const [location, metadata] of Object.entries(lock.packages ?? {})) {
   installedLifecyclePackages.push(allowKey);
   if (manifest.allowScripts?.[allowKey] !== true) problems.push(`INSTALL_SCRIPT_NOT_ALLOWLISTED:${allowKey}`);
 }
-for (const packageVersion of ['esbuild@0.25.4', 'esbuild@0.28.2', 'workerd@1.20261006.1']) {
+for (const packageVersion of ['esbuild@0.25.4', 'esbuild@0.28.2', 'workerd@1.20261210.1']) {
   if (manifest.allowScripts?.[packageVersion] !== true) problems.push(`EXPECTED_INSTALL_SCRIPT_ALLOWLIST_MISSING:${packageVersion}`);
 }
 if (lock.lockfileVersion !== 3) problems.push(`LOCKFILE_VERSION_UNSUPPORTED:${lock.lockfileVersion ?? 'missing'}`);

@@ -4,10 +4,12 @@ This file is the mandatory entry point for AI coding assistants, conversational 
 
 ## 1. Source of truth
 
-- Treat the checked-out contents of this archive as the only source of truth for this task.
-- Do not assume a remote repository, another archive, an old release note, or general framework knowledge matches this code.
+- For GitHub-first tasks, treat the current repository branch/commit explicitly identified by the user as the source of truth. Verify the repository, base branch, working branch, current commit SHA, and PR before editing.
+- A release archive is a built artifact, not a substitute for the current GitHub source when the user asks to work directly in GitHub.
+- Do not assume another archive, an old release note, a previous chat, or general framework knowledge matches the current source.
 - Inspect the relevant implementation, callers, tests, schema, migrations, and current documentation before proposing or changing code.
-- If two project documents conflict, prefer the current source/configuration and V15.19.5.10 release-specific documents; report the conflict rather than silently guessing.
+- If two project documents conflict, prefer current source/configuration and the newest verified release record; report the conflict rather than silently guessing.
+- When local logs are supplied, treat them as evidence for that exact checkout/environment; do not conflate them with GitHub Actions results from a different commit or runner.
 
 ## 2. Non-negotiable preservation rules
 
@@ -21,16 +23,19 @@ This file is the mandatory entry point for AI coding assistants, conversational 
 
 ## 3. Required workflow for every change
 
-1. Restate the requested outcome and identify explicit non-goals.
-2. Inspect the current implementation and its dependencies before editing.
-3. Trace the relevant user flow from UI to API to server/domain logic to repository/SQL and back.
-4. Identify contracts: roles, ownership checks, validation, error behavior, data shape, and side effects.
-5. Write a small implementation plan and list regression risks.
-6. Add or update the narrowest appropriate tests first when practical.
-7. Implement the smallest complete change; avoid speculative abstractions.
-8. Run targeted tests, then relevant static audits and quality gates.
-9. Inspect the final diff for unrelated changes, secrets, generated files, and accidental contract changes.
-10. Report exactly what changed, what was tested, what failed, and what was not run.
+1. Read [MASTER-VIBE-CODING-PROMPT.md](docs/vibe-coding/MASTER-VIBE-CODING-PROMPT.md), then [SESSION-START-CHECKLIST.md](docs/vibe-coding/SESSION-START-CHECKLIST.md) and [AI-TOOLCHAIN-INTEGRATIONS.md](docs/vibe-coding/AI-TOOLCHAIN-INTEGRATIONS.md). The master prompt is the compact persistent operating contract; the linked documents remain the detailed source of truth.
+2. Restate the requested outcome and identify explicit non-goals.
+3. Verify GitHub source/branch/commit and search Linear for an existing issue when the task is substantive.
+4. Inspect the current implementation and its dependencies before editing.
+5. Trace the relevant user flow from UI to API to server/domain logic to repository/SQL and back.
+6. Identify contracts: roles, ownership checks, validation, error behavior, data shape, and side effects.
+7. Use Superpowers planning/TDD/debugging for substantial work and Context7 for current versioned external documentation.
+8. Write a small implementation plan and list regression risks.
+9. Add or update the narrowest appropriate tests first when practical.
+10. Implement the smallest complete change; avoid speculative abstractions.
+11. Run targeted tests, then relevant static audits and quality gates.
+12. Inspect the final diff for unrelated changes, secrets, generated files, and accidental contract changes.
+13. Update relevant Markdown/Linear records and report exactly what changed, what was tested, what failed, and what was not run.
 
 ## 4. Required response format
 
@@ -94,3 +99,35 @@ Never say “all tests pass” unless the complete relevant test command actuall
 ## 10. Stop and ask
 
 Stop before editing if the task requires guessing a business rule, changing a protected contract, selecting between conflicting source versions, touching production, changing credentials, deleting user data, or performing an irreversible action. Ask one focused clarification and explain the risk.
+
+
+## 11. AI toolchain and integrations
+
+- The canonical connector register and usage rules are in `docs/vibe-coding/AI-TOOLCHAIN-INTEGRATIONS.md`. Read it before relying on GitHub, Context7, Superpowers, OpenAI Developers, Figma, or Linear.
+- The compact persistent operating contract is `docs/vibe-coding/MASTER-VIBE-CODING-PROMPT.md`.
+- Next.js 16.5 may create/update a managed agent-rules block inside `AGENTS.md` during `next dev`. Keep project-specific instructions outside the Next-managed block; do not delete or overwrite the file wholesale. Do not disable `agentRules` merely to suppress the startup notice; if configuration changes are considered, first verify the exact version behavior and preserve this custom contract.
+- The mandatory start-of-session checklist is `docs/vibe-coding/SESSION-START-CHECKLIST.md`.
+- These connectors are agent-side tools, not LittleWins runtime dependencies. Do not add them to `package.json` or application secrets unless a specific user-approved product feature actually requires an API integration.
+- Re-verify connection state before claiming an integration is connected. Do not infer active access from this documentation alone.
+- Use GitHub task branches and pull requests; never push directly to `main`.
+- For Figma work, use the required Figma skill before the relevant Figma action and identify the target file/spec.
+- Use Linear for substantive task tracking and keep its status synchronized with GitHub evidence.
+- OpenAI Developers is reported installed/enabled by the plugin directory, but dedicated developer-documentation actions must be verified as callable before use. The separately available OpenAI Platform setup connector does not by itself prove documentation-search capability.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

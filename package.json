@@ -116,7 +116,7 @@
     "release:test": "node scripts/test-one-command.mjs",
     "release:preflight": "npm run release:test && npm run production:preflight",
     "deps:security:refresh": "node scripts/refresh-security-dependencies.mjs",
-    "audit:security": "npm audit --audit-level=high",
+    "audit:security": "npm audit --audit-level=low",
     "test:security:braces-guard": "node scripts/braces-depth-guard-smoke.mjs",
     "deps:security:verify": "node scripts/verify-security-dependencies.mjs",
     "test:cloudflare-preview": "node scripts/cloudflare-preview-smoke.mjs",
@@ -125,25 +125,25 @@
     "production:reconcile:activity-schema": "node scripts/reconcile-production-activity-schema.mjs"
   },
   "dependencies": {
-    "@opennextjs/cloudflare": "1.20.10",
+    "@opennextjs/cloudflare": "1.21.1",
     "lucide-react": "1.37.0",
-    "next": "16.3.8",
+    "next": "16.5.2",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@next/eslint-plugin-next": "16.3.8",
+    "@next/eslint-plugin-next": "16.5.2",
     "@tailwindcss/postcss": "4.3.3",
     "@types/node": "24.0.0",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.3",
-    "eslint": "10.9.1",
+    "eslint": "10.17.0",
     "globals": "17.11.0",
     "tailwindcss": "4.3.3",
     "typescript": "5.9.3",
-    "typescript-eslint": "8.69.0",
-    "wrangler": "4.149.0"
+    "typescript-eslint": "8.76.0",
+    "wrangler": "4.174.0"
   },
   "type": "module",
   "engines": {
@@ -152,7 +152,7 @@
   "allowScripts": {
     "esbuild@0.25.4": true,
     "esbuild@0.28.2": true,
-    "workerd@1.20261006.1": true
+    "workerd@1.20261210.1": true
   },
   "packageManager": "npm@11.19.0",
   "overrides": {
@@ -160,6 +160,7 @@
       "glob": "12.0.0"
     },
     "formdata-node": "6.0.3",
-    "braces": "npm:@dieub/braces-depth-guard@3.0.3-pn.3"
+    "braces": "npm:@dieub/braces-depth-guard@3.0.3-pn.3",
+    "terser": "5.51.4"
   }
 }

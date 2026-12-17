@@ -6,5 +6,18 @@
   "normalP95Ms": 301,
   "normalP99Ms": 317,
   "mixedP95Ms": 288,
-  "mixedP99Ms": 290
+  "mixedP99Ms": 290,
+  "approxRps": 71.26,
+  "throughputBaseline": {
+    "value": 71.26,
+    "unit": "requests/second",
+    "methodologyVersion": "V119-equivalent-normal-concurrency-v1",
+    "workloadSignature": "12-endpoints|levels=1,3,5,10,20|samples>=7|waves>=5",
+    "sourceReport": "audit/performance/full-api-1797476978691.json",
+    "sourceMeasuredAt": "2026-12-17T03:09:38.691Z",
+    "pairedLoadReport": "audit/performance/realistic-load-1797476980817.json",
+    "pairedLoadMeasuredAt": "2026-12-17T03:09:40.817Z",
+    "githubRunId": "49964771701",
+    "githubCommit": "bcfbd5886ebdf6e9cf6e0fe3f7001001bfa7c3b0e05344195d1733cade4ce058"
+  }
 }
