@@ -25,6 +25,15 @@ for (const [name, field, version] of expected) {
 }
 
 const expectedOverride = 'npm:@dieub/braces-depth-guard@3.0.3-pn.3';
+const expectedTerser = '5.51.4';
+if (manifest.overrides?.terser !== expectedTerser) {
+  problems.push(`TERSER_OVERRIDE:${manifest.overrides?.terser ?? 'missing'}!=${expectedTerser}`);
+}
+const terserEntries = Object.entries(lock.packages ?? {}).filter(([location]) => location.endsWith('node_modules/terser'));
+if (!terserEntries.length) problems.push('TERSER_LOCK_ENTRIES_MISSING');
+for (const [location, metadata] of terserEntries) {
+  if (metadata.version !== expectedTerser) problems.push(`TERSER_LOCK:${location}:${metadata.version ?? 'missing'}!=${expectedTerser}`);
+}
 if (manifest.overrides?.braces !== expectedOverride) {
   problems.push(`BRACES_OVERRIDE:${manifest.overrides?.braces ?? 'missing'}`);
 }
