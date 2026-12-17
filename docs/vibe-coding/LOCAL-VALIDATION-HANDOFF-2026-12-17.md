@@ -13,13 +13,13 @@ This is a handoff of a user-provided local terminal log. It is not a GitHub Acti
 - Current measured page/main height in that local run: **4590 px**.
 - Difference: **-184 px** (current render is shorter than that archive baseline).
 - The GitHub task branch `security/littlewins-remediation-final` was independently inspected on 2026-12-17; its `audit/visual/baseline.json` records `main.h: 4590` for public route `/`. This means the local archive baseline and current GitHub branch baseline differ. A stale or differently sourced local archive is now the leading hypothesis, but the archive's originating commit has not yet been verified.
-- Six later jobs were reported **BLOCKED** because they depend on the failed visual job. They are not six independent test failures.
+- The orchestrator summary was **47 PASS, 1 FAIL, 6 BLOCKED** (48/54 jobs executed). Six later jobs were reported **BLOCKED** because they depend on the failed visual job; they are not six independent test failures.
 
 ## Do not apply a blind baseline update
 
 The visual test compares structural geometry and semantic signatures, not a pixel screenshot alone. The baseline file `audit/visual/baseline.json` is a versioned contract. Do not set `UPDATE_VISUAL_BASELINE=1`, edit the baseline JSON manually, delete the failing assertion, skip the visual job, or loosen comparison thresholds just to make the suite green.
 
-A +184 px height change can be:
+A -184 px height difference (the current render is shorter than the local baseline) can be:
 - an intentional content/layout change that needs review and an explicitly approved baseline update;
 - an unintended UI regression;
 - a local font/browser/rendering difference;
