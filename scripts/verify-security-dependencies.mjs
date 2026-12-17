@@ -11,7 +11,7 @@ const expected = [
   ['@opennextjs/cloudflare', 'dependencies', '1.21.1'],
   ['wrangler', 'devDependencies', '4.174.0'],
   ['eslint', 'devDependencies', '10.17.0'],
-  ['@eslint/js', 'devDependencies', '10.17.0'],
+  ['@eslint/js', 'devDependencies', '10.0.1'],
   ['typescript-eslint', 'devDependencies', '8.76.0'],
 ];
 const problems = [];

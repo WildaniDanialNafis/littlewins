@@ -19,7 +19,7 @@ const runtimeTargets = Object.freeze([
 const nextLintPluginTarget = "@next/eslint-plugin-next@16.5.2";
 const lintToolTargets = Object.freeze([
   "eslint@10.17.0",
-  "@eslint/js@10.17.0",
+  "@eslint/js@10.0.1",
   "typescript-eslint@8.76.0",
 ]);
 

@@ -49,6 +49,6 @@ test('security refresh pins patched Next 16.5.2 with OpenNext 1.21.1', () => {
   assert.doesNotMatch(source, /next@16\.5\.1/);
   assert.match(source, /wrangler@4\.174\.0/);
   assert.match(source, /eslint@10\.17\.0/);
-  assert.match(source, /@eslint\/js@10\.17\.0/);
+  assert.match(source, /@eslint\/js@10\.0\.1/);
   assert.match(source, /typescript-eslint@8\.76\.0/);
 });
