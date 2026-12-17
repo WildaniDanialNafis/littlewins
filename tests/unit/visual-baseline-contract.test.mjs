@@ -11,6 +11,7 @@ import {
   migrateVisualBaseline,
   normalizeVisualSignature,
   resolveVisualViewport,
+  resolveVisualBaselineMigration,
   visualSnapshotStabilityKey,
 } from '../../lib/testing/visual-baseline.mjs';
 
@@ -146,6 +147,39 @@ test('legacy v1 migration accepts only a coherent shared authenticated-shell off
   const overflow = currentRows.map((row) => ({ ...row, scrollWidth: row.scrollWidth }));
   overflow.find((row) => row.route === '/admin/dashboard').scrollWidth = 790;
   assert.throws(() => migrateLegacyVisualBaseline(previous, overflow), /VISUAL_BASELINE_SCROLL_WIDTH_CHANGED/);
+});
+
+test('legacy visual baseline migration is validated in memory and never persisted automatically', () => {
+  const legacyRows = [
+    stableRow({ role: 'public', route: '/', path: '/', main: { x: 0, y: 0, w: 780, h: 4590 } }),
+    stableRow({ role: 'public', route: '/login', path: '/login', main: { x: 0, y: 0, w: 780, h: 900 } }),
+    stableRow({ role: 'admin', route: '/admin/dashboard', path: '/admin/dashboard', main: { x: 0, y: 65, w: 780, h: 1520 } }),
+    stableRow({ role: 'teacher', route: '/teacher/dashboard', path: '/teacher/dashboard', main: { x: 0, y: 65, w: 780, h: 1520 } }),
+    stableRow({ role: 'student', route: '/student/dashboard', path: '/student/dashboard', main: { x: 0, y: 65, w: 780, h: 1520 } }),
+  ];
+  const previous = {
+    version: 1,
+    routes: legacyRows.map((row) => ({ ...row, controls: 46, fingerprint: 'legacy-v1' })),
+  };
+  const original = structuredClone(previous);
+  const currentRows = legacyRows.map((row) => ({
+    ...row,
+    main: { ...row.main, h: row.main.h + 184 },
+    fingerprint: 'current-host-fingerprint',
+  }));
+
+  const result = resolveVisualBaselineMigration(previous, currentRows);
+  assert.equal(result.baseline.version, 3);
+  assert.equal(result.baseline.routes[0].main.h, 4774);
+  assert.equal(result.persist, false);
+  assert.match(result.status, /in memory/);
+  assert.match(result.status, /original baseline retained/);
+  assert.deepEqual(previous, original, 'migration must not mutate the checked-in legacy baseline');
+
+  assert.throws(
+    () => resolveVisualBaselineMigration({ version: 3, routes: [] }, currentRows),
+    /VISUAL_BASELINE_MIGRATION_REQUIRES_V1_OR_V2_BASELINE/,
+  );
 });
 
 test('visual signature ignores dynamic link labels and record IDs but preserves route patterns', () => {
