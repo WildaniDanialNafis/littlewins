@@ -146,6 +146,9 @@ jobs:
             --exclude=.wrangler \
             --exclude=.open-next \
             --exclude=audit/test-runner \
+            --exclude=audit/visual/latest-current.json \
+            --exclude=audit/visual/latest-diff.json \
+            --exclude='audit/visual/run-*.json' \
             --exclude=.dev.vars \
             --exclude='.dev.vars.*' \
             --exclude=.env \
