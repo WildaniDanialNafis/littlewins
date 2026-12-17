@@ -1,6 +1,6 @@
 # LittleWins — GitHub Copilot Instructions
 
-Before proposing or changing code, read the repository root [AGENTS.md](../AGENTS.md), [AI toolchain integrations](../docs/vibe-coding/AI-TOOLCHAIN-INTEGRATIONS.md), and the relevant [vibe-coding handbook](../docs/vibe-coding/README.md).
+Before proposing or changing code, read the repository root [AGENTS.md](../AGENTS.md), [master vibe-coding prompt](../docs/vibe-coding/MASTER-VIBE-CODING-PROMPT.md), [session checklist](../docs/vibe-coding/SESSION-START-CHECKLIST.md), [AI toolchain integrations](../docs/vibe-coding/AI-TOOLCHAIN-INTEGRATIONS.md), and the relevant [vibe-coding handbook](../docs/vibe-coding/README.md).
 
 Non-negotiable rules:
 
