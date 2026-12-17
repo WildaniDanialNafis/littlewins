@@ -10,7 +10,7 @@ npm ci
 npm run dev
 ```
 
-The `predev` lifecycle runs local preparation and ensures the local D1 database. Review `scripts/prepare-dev.mjs` and `scripts/ensure-local-d1.mjs` before changing local bootstrap behavior.
+The `predev` lifecycle runs local preparation and ensures the local D1 database. Review `scripts/prepare-dev.mjs` and `scripts/ensure-local-d1.mjs` before changing local bootstrap behavior. The terminal prints the port selected by Next.js. If port 3000 is occupied, it may select 3001; open the exact URL printed by the server. A 404 for `/admin` is not evidence that the app is broken when the supported dashboard route is `/admin/dashboard`.
 
 ## Local database
 
@@ -54,3 +54,13 @@ Time Travel is a Cloudflare-hosted recovery point, not a portable SQL dump. Rest
 ## Current archive readiness note
 
 The archive-only validation report records successful isolated tests and syntax checks, but dependency refresh, lint, typecheck, build, Cloudflare preview, and full 54-job suite remain unverified on the exact pinned toolchain. Production migration and deployment have not been executed.
+
+
+## AI-assisted development and connector workflow
+
+Before beginning work, read:
+- `AGENTS.md`
+- `docs/vibe-coding/SESSION-START-CHECKLIST.md`
+- `docs/vibe-coding/AI-TOOLCHAIN-INTEGRATIONS.md`
+
+The integrations listed there are agent-side tools, not runtime dependencies. GitHub is used for branches/PR/CI, Context7 for current versioned documentation, Superpowers for the engineering method, Figma for identified design sources, Linear for tracking, and OpenAI Developers for OpenAI API/SDK work once connected. Never store connector credentials in the application.
