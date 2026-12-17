@@ -5,9 +5,11 @@ LittleWins is a role-based learning/reporting application built with Next.js App
 ## Start here
 
 1. Read [`AGENTS.md`](AGENTS.md) before asking an AI coding assistant to inspect or change this repository.
-2. Read [`docs/vibe-coding/README.md`](docs/vibe-coding/README.md) for the complete AI-assisted development guide.
-3. Read [`V15.19.5.10-FULL-ARCHIVE-START-HERE.md`](V15.19.5.10-FULL-ARCHIVE-START-HERE.md) for the release-specific setup and production boundary.
-4. Read [`docs/vibe-coding/PROJECT-CONTEXT.md`](docs/vibe-coding/PROJECT-CONTEXT.md) for architecture, domain areas, and repository map.
+2. Read [`docs/vibe-coding/SESSION-START-CHECKLIST.md`](docs/vibe-coding/SESSION-START-CHECKLIST.md) before every AI-assisted coding session.
+3. Read [`docs/vibe-coding/AI-TOOLCHAIN-INTEGRATIONS.md`](docs/vibe-coding/AI-TOOLCHAIN-INTEGRATIONS.md) for verified GitHub, Context7, Superpowers, OpenAI Developers, Figma, and Linear integration rules.
+4. Read [`docs/vibe-coding/README.md`](docs/vibe-coding/README.md) for the complete AI-assisted development guide.
+5. Read [`V15.19.5.10-FULL-ARCHIVE-START-HERE.md`](V15.19.5.10-FULL-ARCHIVE-START-HERE.md) for the release-specific setup and production boundary.
+6. Read [`docs/vibe-coding/PROJECT-CONTEXT.md`](docs/vibe-coding/PROJECT-CONTEXT.md) for architecture, domain areas, and repository map.
 
 ## Current release facts
 
@@ -18,9 +20,13 @@ LittleWins is a role-based learning/reporting application built with Next.js App
 - Production migrations: `migrations-production/0001_initial.sql` through `0013_correct_activity_average_rating_rounding.sql`.
 - The latest archive-only validation report is [`audit/archive-only-validation/ARCHIVE-ONLY-REVALIDATION.md`](audit/archive-only-validation/ARCHIVE-ONLY-REVALIDATION.md).
 
-## Important release status
+## Current development and validation status
 
-The archive-only validation executed 123 focused tests successfully and 135 JavaScript syntax checks successfully; see the validation report for environment limitations. This is not the full release pipeline. Dependency refresh, lint, typecheck, build, Cloudflare preview, and the documented 54-job full suite remain unverified on the exact pinned Node/npm toolchain. Do not infer production readiness from focused test success.
+- Active remediation work is on `security/littlewins-remediation-final` and tracked in [Pull Request #2](https://github.com/WildaniDanialNafis/littlewins/pull/2). It is not merged into `main`.
+- The pinned release toolchain is Node.js 24.21.0 and npm 11.19.0.
+- A prior GitHub Actions run verified npm audit at zero vulnerabilities, lint, typecheck, Next.js build, Cloudflare preview, and 54/54 release jobs. That run exposed a release-packaging flaw: a legacy visual baseline was being rewritten from the CI browser environment and then included in the archive.
+- The remediation branch now keeps legacy baseline migration in memory and excludes generated visual snapshots from release archives. The post-fix CI run is the authoritative verification for these latest changes; do not use an earlier artifact as proof of the post-fix state.
+- No production D1 write, migration, secret access, Worker deployment, or production release is implied by CI success.
 # littlewins
 # littlewins
 # littlewins
