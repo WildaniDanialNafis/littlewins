@@ -1,6 +1,6 @@
 # LittleWins — Vibe Coding Handbook
 
-A practical operating manual for using ChatGPT or another coding assistant to understand, plan, implement, test, and review changes in this exact LittleWins archive.
+A practical operating manual for using ChatGPT or another coding assistant to understand, plan, implement, test, and review changes in the live LittleWins repository.
 
 ## Mandatory starting point
 
@@ -11,16 +11,16 @@ A practical operating manual for using ChatGPT or another coding assistant to un
 
 ## Read order
 
-3. [`PROJECT-CONTEXT.md`](PROJECT-CONTEXT.md) — what the application is and where code lives.
-4. [`ARCHITECTURE.md`](ARCHITECTURE.md) — application layers and request/data flow.
-5. [`DOMAIN-MODEL.md`](DOMAIN-MODEL.md) — roles, entities, and business boundaries.
-6. [`DATABASE-AND-MIGRATIONS.md`](DATABASE-AND-MIGRATIONS.md) — D1 rules and migration safety.
-7. [`AUTH-AND-SECURITY.md`](AUTH-AND-SECURITY.md) — auth and security constraints.
-8. [`UI-UX-GUIDELINES.md`](UI-UX-GUIDELINES.md) — safe frontend changes.
-9. [`TESTING-AND-QUALITY-GATES.md`](TESTING-AND-QUALITY-GATES.md) — commands and evidence standards.
-10. [`VIBE-CODING-WORKFLOW.md`](VIBE-CODING-WORKFLOW.md) — end-to-end collaboration method.
-11. [`PROMPT-PLAYBOOK.md`](PROMPT-PLAYBOOK.md) — ready-to-use prompts.
-12. [`RELEASE-AND-OPERATIONS.md`](RELEASE-AND-OPERATIONS.md) — environment, preview, production boundaries.
+1. [`PROJECT-CONTEXT.md`](PROJECT-CONTEXT.md) — what the application is and where code lives.
+2. [`ARCHITECTURE.md`](ARCHITECTURE.md) — application layers and request/data flow.
+3. [`DOMAIN-MODEL.md`](DOMAIN-MODEL.md) — roles, entities, and business boundaries.
+4. [`DATABASE-AND-MIGRATIONS.md`](DATABASE-AND-MIGRATIONS.md) — D1 rules and migration safety.
+5. [`AUTH-AND-SECURITY.md`](AUTH-AND-SECURITY.md) — auth and security constraints.
+6. [`UI-UX-GUIDELINES.md`](UI-UX-GUIDELINES.md) — safe frontend changes.
+7. [`TESTING-AND-QUALITY-GATES.md`](TESTING-AND-QUALITY-GATES.md) — commands and evidence standards.
+8. [`VIBE-CODING-WORKFLOW.md`](VIBE-CODING-WORKFLOW.md) — end-to-end collaboration method.
+9. [`PROMPT-PLAYBOOK.md`](PROMPT-PLAYBOOK.md) — ready-to-use prompts.
+10. [`RELEASE-AND-OPERATIONS.md`](RELEASE-AND-OPERATIONS.md) — environment, preview, production boundaries.
 
 Repository-wide mandatory rules are in [`../../AGENTS.md`](../../AGENTS.md).
 
