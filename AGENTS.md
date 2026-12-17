@@ -23,7 +23,7 @@ This file is the mandatory entry point for AI coding assistants, conversational 
 
 ## 3. Required workflow for every change
 
-1. Read [SESSION-START-CHECKLIST.md](docs/vibe-coding/SESSION-START-CHECKLIST.md) and [AI-TOOLCHAIN-INTEGRATIONS.md](docs/vibe-coding/AI-TOOLCHAIN-INTEGRATIONS.md).
+1. Read [MASTER-VIBE-CODING-PROMPT.md](docs/vibe-coding/MASTER-VIBE-CODING-PROMPT.md), then [SESSION-START-CHECKLIST.md](docs/vibe-coding/SESSION-START-CHECKLIST.md) and [AI-TOOLCHAIN-INTEGRATIONS.md](docs/vibe-coding/AI-TOOLCHAIN-INTEGRATIONS.md). The master prompt is the compact persistent operating contract; the linked documents remain the detailed source of truth.
 2. Restate the requested outcome and identify explicit non-goals.
 3. Verify GitHub source/branch/commit and search Linear for an existing issue when the task is substantive.
 4. Inspect the current implementation and its dependencies before editing.
@@ -104,6 +104,7 @@ Stop before editing if the task requires guessing a business rule, changing a pr
 ## 11. AI toolchain and integrations
 
 - The canonical connector register and usage rules are in `docs/vibe-coding/AI-TOOLCHAIN-INTEGRATIONS.md`. Read it before relying on GitHub, Context7, Superpowers, OpenAI Developers, Figma, or Linear.
+- The compact persistent operating contract is `docs/vibe-coding/MASTER-VIBE-CODING-PROMPT.md`.
 - The mandatory start-of-session checklist is `docs/vibe-coding/SESSION-START-CHECKLIST.md`.
 - These connectors are agent-side tools, not LittleWins runtime dependencies. Do not add them to `package.json` or application secrets unless a specific user-approved product feature actually requires an API integration.
 - Re-verify connection state before claiming an integration is connected. Do not infer active access from this documentation alone.
