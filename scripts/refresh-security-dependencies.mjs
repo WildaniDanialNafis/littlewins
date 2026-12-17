@@ -8,17 +8,20 @@ const lockPath = path.join(root, "package-lock.json");
 const MIN_NODE_MAJOR = 24;
 const BRACES_GUARD_ALIAS = "npm:@dieub/braces-depth-guard@3.0.3-pn.3";
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
-const wranglerTarget = "wrangler@4.149.0";
-// Next.js 16.4 introduces .next/server/preview-props.json, which OpenNext
-// Cloudflare 1.20.10 does not yet include in its loadManifest patch whitelist.
-// Pin to the security-patched 16.3.8 line until an adapter release explicitly
-// includes the upstream preview-props fix. Never workaround this with a runtime
-// catch-all or by suppressing 500 responses.
+const wranglerTarget = "wrangler@4.174.0";
+// OpenNext Cloudflare 1.21.1 requires Next.js 16.5.2 or newer and
+// Wrangler 4.160.1 or newer. Keep the adapter, framework, CLI, and lint plugin
+// pinned as one reviewed compatibility set; do not work around peer checks.
 const runtimeTargets = Object.freeze([
-  "next@16.3.8",
-  "@opennextjs/cloudflare@1.20.10",
+  "next@16.5.2",
+  "@opennextjs/cloudflare@1.21.1",
 ]);
-const nextLintPluginTarget = "@next/eslint-plugin-next@16.3.8";
+const nextLintPluginTarget = "@next/eslint-plugin-next@16.5.2";
+const lintToolTargets = Object.freeze([
+  "eslint@10.17.0",
+  "@eslint/js@10.17.0",
+  "typescript-eslint@8.76.0",
+]);
 
 const nodeMajor = Number(process.versions.node.split(".")[0]);
 if (!Number.isInteger(nodeMajor) || nodeMajor < MIN_NODE_MAJOR) {
@@ -67,14 +70,14 @@ try {
   manifest.overrides = { ...(manifest.overrides ?? {}), braces: BRACES_GUARD_ALIAS };
   // npm 11 only permits lifecycle scripts for explicitly reviewed package versions.
   // Keep this allowlist exact and aligned with the resolved Wrangler toolchain.
-  manifest.allowScripts = { "esbuild@0.25.4": true, "esbuild@0.28.2": true, "workerd@1.20261006.1": true };
+  manifest.allowScripts = { "esbuild@0.25.4": true, "esbuild@0.28.2": true, "workerd@1.20261214.1": true };
   fs.writeFileSync(packagePath, `${JSON.stringify(manifest, null, 2)}\n`);
-  // OpenNext 1.20.10 has a peer requirement of Wrangler ^4.148.0. Upgrade
-  // Wrangler first so npm never tries to resolve the newer adapter against the
-  // stale 4.127.x CLI in the existing manifest/lockfile pair.
+  // The selected OpenNext release requires Wrangler >=4.160.1. Upgrade
+  // Wrangler first so npm resolves the adapter against a compatible CLI.
   run(["install", "--save-dev", "--save-exact", wranglerTarget], "WRANGLER_PEER_PREREQUISITE_UPDATE");
   run(["install", "--save-exact", ...runtimeTargets], "SECURE_RUNTIME_DEPENDENCY_UPDATE");
   run(["install", "--save-dev", "--save-exact", nextLintPluginTarget], "SECURE_NEXT_LINT_PLUGIN_UPDATE");
+  run(["install", "--save-dev", "--save-exact", ...lintToolTargets], "SECURE_LINT_TOOLCHAIN_UPDATE");
   dependencyInstallCompleted = true;
   // npm audit fix can exit non-zero when an upstream advisory has no safe fix.
   // Continue to the final audit so the operator gets a complete report while

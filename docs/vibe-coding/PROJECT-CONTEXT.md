@@ -8,19 +8,19 @@ LittleWins is a role-based learning and reporting application. The current sourc
 
 | Area | Current archive value |
 |---|---|
-| Application | Next.js App Router |
+| Application | Next.js 16.5.2 App Router |
 | UI runtime | React 19.2.8 |
 | Language | TypeScript 5.9.3 |
 | Styling | Tailwind CSS 4.3.3 |
-| Hosting adapter | `@opennextjs/cloudflare` 1.20.5 |
-| Runtime platform | Cloudflare Workers with `nodejs_compat` |
+| Hosting adapter | `@opennextjs/cloudflare` 1.21.1 |
+| Runtime platform | Cloudflare Workers with Wrangler 4.174.0 and `nodejs_compat` |
 | Database | Cloudflare D1 (SQLite) |
 | ORM | No ORM is declared in the inspected package manifest; project uses SQL helpers and repositories |
 | Node pin | 24.21.0 (`.nvmrc`) |
 | npm pin | 11.19.0 (`packageManager`) |
 | Current release | V136 / V15.19.5.10 |
 
-These are the versions in the supplied archive, not necessarily the versions required by the dependency-refresh contract. Consult the current package files and `DEPENDENCY-SECURITY-REMEDIATION-V14.md` before dependency work.
+These are the reviewed remediation targets for the security branch; the generated lockfile and runtime compatibility tests must confirm the resolved graph. Consult the current package files and `DEPENDENCY-SECURITY-REMEDIATION-V14.md` before dependency work.
 
 ## Repository map
 

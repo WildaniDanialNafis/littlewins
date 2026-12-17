@@ -10,10 +10,10 @@ const installed = (name) => {
 };
 
 const expected = [
-  ["next", "dependencies", "16.3.8"],
-  ["@opennextjs/cloudflare", "dependencies", "1.20.10"],
-  ["@next/eslint-plugin-next", "devDependencies", "16.3.8"],
-  ["wrangler", "devDependencies", "4.149.0"],
+  ["next", "dependencies", "16.5.2"],
+  ["@opennextjs/cloudflare", "dependencies", "1.21.1"],
+  ["@next/eslint-plugin-next", "devDependencies", "16.5.2"],
+  ["wrangler", "devDependencies", "4.174.0"],
 ];
 const problems = [];
 for (const [name, field, version] of expected) {
@@ -32,7 +32,7 @@ if (dbId !== "LOCAL_ONLY") problems.push(`LOCAL_PREVIEW_DB_MUST_BE_LOCAL_ONLY:${
 if (problems.length) {
   console.error("[littlewins] CLOUDFLARE RUNTIME COMPATIBILITY: BLOCKED");
   for (const problem of problems) console.error(` - ${problem}`);
-  console.error("[littlewins] Re-run `npm run deps:security:refresh`, then `npm ci`. Next.js 16.4.x is currently incompatible with the selected OpenNext adapter's preview-props manifest patch; do not deploy this version pair.");
+  console.error("[littlewins] Re-run `npm run deps:security:refresh`, then `npm ci`. keep Next.js 16.5.2, OpenNext Cloudflare 1.21.1, the matching ESLint plugin, and Wrangler 4.174.0 aligned; do not bypass this gate.");
   process.exit(1);
 }
-console.log("[littlewins] Cloudflare runtime compatibility: PASS — security-patched Next.js 16.3.8, OpenNext 1.20.10, matching ESLint plugin, Wrangler 4.149.0, and local-only preview D1 configuration.");
+console.log("[littlewins] Cloudflare runtime compatibility: PASS — patched Next.js 16.5.2, OpenNext 1.21.1, matching ESLint plugin, Wrangler 4.174.0, and local-only preview D1 configuration.");

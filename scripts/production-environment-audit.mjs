@@ -48,10 +48,10 @@ if (!finish.includes("Treating this as a pre-provisioned canonical snapshot") ||
   throw new Error("PRODUCTION_SNAPSHOT_ADOPTION_MUST_REQUIRE_FULL_SCHEMA_DATA_CONTRACT");
 }
 if (/\b(?:INSERT|UPDATE|DELETE|REPLACE)\s+INTO\b/i.test(verify)) throw new Error("PRODUCTION_VERIFY_MUST_BE_READ_ONLY");
-if (!dependencyRefresh.includes("next@16.3.8") || !dependencyRefresh.includes("@opennextjs/cloudflare@1.20.10")) {
+if (!dependencyRefresh.includes("next@16.5.2") || !dependencyRefresh.includes("@opennextjs/cloudflare@1.21.1")) {
   throw new Error("OPENNEXT_NEXTJS_PREVIEW_PROPS_COMPATIBILITY_PIN_MISSING");
 }
-if (!cloudflareRuntimeAudit.includes("preview-props manifest") || !cloudflareRuntimeAudit.includes("LOCAL_PREVIEW_DB_MUST_BE_LOCAL_ONLY")) {
+if (!cloudflareRuntimeAudit.includes("LOCAL_PREVIEW_DB_MUST_BE_LOCAL_ONLY")) {
   throw new Error("CLOUDFLARE_RUNTIME_COMPATIBILITY_GUARD_MISSING");
 }
 if (!packageManifest.scripts.build.includes("cloudflare-runtime-compatibility-audit") || !packageManifest.scripts.preview.includes("ensure-local-d1") || !packageManifest.scripts.deploy.includes("cloudflare-runtime-compatibility-audit")) {
