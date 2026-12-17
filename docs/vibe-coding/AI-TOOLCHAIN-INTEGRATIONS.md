@@ -54,11 +54,24 @@ Use this before writing or changing code that depends on a library/framework/SDK
 4. Use the returned documentation to guide implementation; do not copy a generic example without adapting it to LittleWins' architecture and security boundaries.
 5. Record any significant version-specific decision in the PR or relevant documentation.
 
-Current pinned stack to use for Context7 lookups: Node.js **24.21.0**, npm **11.19.0**, Next.js **16.5.2**, React **19.2.8**, TypeScript **5.9.3**, OpenNext Cloudflare **1.21.1**, and Wrangler **4.174.0**. The manifest and lockfile are the final source for dependency versions.
+Current pinned stack to use for Context7 lookups: Node.js **24.21.0**, npm **11.19.0**, Next.js **16.5.2**, React **19.2.8**, TypeScript **5.9.3**, OpenNext Cloudflare **1.21.1**, and Wrangler **4.174.0**. The manifest and lockfile are the final source for dependency versions. Verification note: the Context7 resolver accepted `/vercel/next.js`, but its 16.5.2 query reported that this exact version was not indexed and served current documentation instead. Treat such results as useful current guidance, not proof of exact 16.5.2 behavior; cross-check version-sensitive details against the lockfile and official versioned release notes.
 
 ### Superpowers — engineering method
 
-For substantial work, follow this sequence:
+For substantial work, invoke the installed Superpowers skills in this order where applicable:
+
+1. `using-superpowers` at session start.
+2. `brainstorming` before designing new behavior or product scope.
+3. `writing-plans` for multi-step requirements; save the plan under `docs/superpowers/plans/YYYY-MM-DD-<feature>.md`.
+4. `executing-plans` for inline execution, or `subagent-driven-development` when independent subagent execution is available and appropriate.
+5. `systematic-debugging` before proposing a fix for any failure or unexpected behavior.
+6. `test-driven-development` before implementing a bug fix or feature.
+7. `requesting-code-review` before a substantial merge-ready change.
+8. `verification-before-completion` before making any completion/pass claim.
+
+If a skill is not exposed in a client, state that limitation and use the documented equivalent; do not claim that the skill was invoked.
+
+For substantial work, the engineering sequence is:
 
 1. **Plan:** inspect the problem, identify scope/non-goals, and write an evidence-based plan.
 2. **TDD:** add or adjust the narrowest failing regression test before the fix when practical.
