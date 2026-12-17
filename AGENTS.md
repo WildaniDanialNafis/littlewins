@@ -105,6 +105,7 @@ Stop before editing if the task requires guessing a business rule, changing a pr
 
 - The canonical connector register and usage rules are in `docs/vibe-coding/AI-TOOLCHAIN-INTEGRATIONS.md`. Read it before relying on GitHub, Context7, Superpowers, OpenAI Developers, Figma, or Linear.
 - The compact persistent operating contract is `docs/vibe-coding/MASTER-VIBE-CODING-PROMPT.md`.
+- Next.js 16.5 may create/update a managed agent-rules block inside `AGENTS.md` during `next dev`. Keep project-specific instructions outside the Next-managed block; do not delete or overwrite the file wholesale. Do not disable `agentRules` merely to suppress the startup notice; if configuration changes are considered, first verify the exact version behavior and preserve this custom contract.
 - The mandatory start-of-session checklist is `docs/vibe-coding/SESSION-START-CHECKLIST.md`.
 - These connectors are agent-side tools, not LittleWins runtime dependencies. Do not add them to `package.json` or application secrets unless a specific user-approved product feature actually requires an API integration.
 - Re-verify connection state before claiming an integration is connected. Do not infer active access from this documentation alone.
