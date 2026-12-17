@@ -2,9 +2,17 @@
 
 A disciplined chat-first method for working with LittleWins. The assistant should behave like a careful software engineer, not a code generator that immediately edits files.
 
+## Phase 0 — Load the project and tool rules
+
+- Read root `AGENTS.md`, `SESSION-START-CHECKLIST.md`, and `AI-TOOLCHAIN-INTEGRATIONS.md`.
+- Verify GitHub repository/branch/commit and current PR.
+- Verify which integrations are actually available in this session; do not trust old status notes blindly.
+- Search Linear for an existing issue before creating a new one.
+
+Deliverable: confirmed source of truth, tool availability, and task tracking location.
+
 ## Phase 1 — Understand
 
-- Read `AGENTS.md` and relevant handbook pages.
 - Identify the exact user-visible outcome.
 - Identify what must not change.
 - Inspect current source, tests, API contracts, schema, and relevant release notes.
@@ -20,9 +28,9 @@ Deliverable: file map, data-flow summary, risks, and acceptance criteria.
 
 ## Phase 3 — Plan
 
-Create a minimal plan with ordered steps. Identify tests to add/update before implementation. Keep unrelated refactors out of scope.
+Use the Superpowers planning/TDD/debugging workflow for substantial tasks. Create a minimal plan with ordered steps. Identify tests to add/update before implementation. Use Context7 to verify current version-specific docs where external APIs or toolchains are involved. Keep unrelated refactors out of scope.
 
-Deliverable: a small implementation plan and explicit non-goals.
+Deliverable: a small implementation plan, explicit non-goals, and test-first approach.
 
 ## Phase 4 — Implement
 
@@ -52,9 +60,13 @@ Inspect the diff for:
 
 Deliverable: final review summary and remaining risks.
 
-## Phase 7 — Document
+## Phase 7 — Document and synchronize tools
 
-Update documentation only when the behavior, architecture, setup, or operational procedure actually changed. Keep current instructions concise and move obsolete historical material to a history archive rather than leaving conflicting start guides.
+- Update relevant Markdown instructions when behavior, architecture, setup, validation, or operations changed.
+- Update the Linear issue/project with the implementation and validation state.
+- Link the GitHub PR/commit and the identified Figma file/spec where relevant.
+- Keep connector status and the AI toolchain guide accurate; never list an unverified connection as active.
+- Keep current instructions concise and move obsolete historical material to a history archive rather than leaving conflicting start guides.
 
 ## Definition of done
 
