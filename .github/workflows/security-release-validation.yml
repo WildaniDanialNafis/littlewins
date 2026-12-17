@@ -15,19 +15,21 @@ jobs:
     timeout-minutes: 120
     steps:
       - name: Check out remediation branch
-        uses: actions/checkout@v4
+        id: checkout
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
           persist-credentials: true
 
       - name: Set up the pinned Node.js runtime
-        uses: actions/setup-node@v4
+        id: setup_node
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
 
       - name: Install the pinned npm version
-        run: |
+        id: npm |
           npm install --global npm@11.19.0
           node --version
           npm --version
@@ -53,13 +55,11 @@ jobs:
 
       - name: Install from the regenerated lockfile
         id: install
-        if: ${{ always() }}
         continue-on-error: true
         run: npm ci
 
       - name: Verify dependency contracts
         id: dependency_contracts
-        if: ${{ always() }}
         continue-on-error: true
         run: |
           npm run deps:security:verify
@@ -67,37 +67,35 @@ jobs:
 
       - name: Run the complete dependency security audit
         id: security_audit
-        if: ${{ always() }}
         continue-on-error: true
         run: npm run audit:security
 
       - name: Run ESLint
         id: lint
-        if: ${{ always() }}
         continue-on-error: true
         run: npm run lint
 
       - name: Run TypeScript
         id: typecheck
-        if: ${{ always() }}
         continue-on-error: true
         run: npm run typecheck
 
       - name: Run the Next.js production build
         id: build
-        if: ${{ always() }}
         continue-on-error: true
         run: npm run build
 
       - name: Run the complete 54-job release suite
         id: full_suite
-        if: ${{ always() }}
         continue-on-error: true
         run: npm run test:all
 
       - name: Require every release gate to pass
         if: ${{ always() }}
         env:
+          CHECKOUT: ${{ steps.checkout.outcome }}
+          NODE: ${{ steps.setup_node.outcome }}
+          NPM: ${{ steps.npm.outcome }}
           REFRESH: ${{ steps.refresh.outcome }}
           INSTALL: ${{ steps.install.outcome }}
           DEPENDENCIES: ${{ steps.dependency_contracts.outcome }}
@@ -108,7 +106,7 @@ jobs:
           TESTS: ${{ steps.full_suite.outcome }}
         run: |
           failed=0
-          for result in "$REFRESH" "$INSTALL" "$DEPENDENCIES" "$SECURITY" "$LINT" "$TYPECHECK" "$BUILD" "$TESTS"; do
+          for result in "$CHECKOUT" "$NODE" "$NPM" "$REFRESH" "$INSTALL" "$DEPENDENCIES" "$SECURITY" "$LINT" "$TYPECHECK" "$BUILD" "$TESTS"; do
             printf '%s\n' "$result"
             if [ "$result" != "success" ]; then failed=1; fi
           done
@@ -147,7 +145,7 @@ jobs:
 
       - name: Upload the validated archive and checksum
         if: ${{ success() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: littlewins-v136-v15.19.5.10-security-remediated
           path: |
