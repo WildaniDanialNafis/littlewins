@@ -137,7 +137,9 @@ jobs:
         run: |
           set -euo pipefail
           archive="littlewins-v136-v15.19.5.10-security-remediated.tar.gz"
-          tar -czf "$archive" \
+          release_tmp="$(mktemp -d "${RUNNER_TEMP:-/tmp}/littlewins-release.XXXXXX")"
+          archive_tmp="$release_tmp/$archive"
+          tar -czf "$archive_tmp" \
             --exclude=.git \
             --exclude=node_modules \
             --exclude=.next \
@@ -149,19 +151,25 @@ jobs:
             --exclude=.env \
             --exclude='.env.*' \
             .
-          tar -tzf "$archive" > release-archive-files.txt
-          ! grep -E '(^|/)(node_modules|\.next|\.wrangler|\.open-next)(/|$)' release-archive-files.txt
+          tar -tzf "$archive_tmp" > "$release_tmp/release-archive-files.txt"
+          ! grep -E '(^|/)(node_modules|\.next|\.wrangler|\.open-next)(/|$)' "$release_tmp/release-archive-files.txt"
           test -f README.md
           test -f AGENTS.md
           test -f package.json
           test -f package-lock.json
           temp_dir="$(mktemp -d)"
-          tar -xzf "$archive" -C "$temp_dir"
+          tar -xzf "$archive_tmp" -C "$temp_dir"
           test -f "$temp_dir/package.json"
           test -f "$temp_dir/package-lock.json"
-          sha256sum "$archive" | tee "$archive.sha256"
-          tar -tzf "$archive" >/dev/null
-          rm -rf "$temp_dir"
+          (
+            cd "$release_tmp"
+            sha256sum "$archive" > "$archive.sha256"
+          )
+          tar -tzf "$archive_tmp" >/dev/null
+          cp "$archive_tmp" "$archive"
+          cp "$release_tmp/$archive.sha256" "$archive.sha256"
+          cp "$release_tmp/release-archive-files.txt" release-archive-files.txt
+          rm -rf "$temp_dir" "$release_tmp"
 
       - name: Upload the validated archive and checksum
         if: ${{ success() }}
