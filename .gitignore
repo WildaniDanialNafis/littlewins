@@ -18,3 +18,10 @@ node_modules/
 /audit/visual/latest-current.json
 /audit/visual/latest-diff.json
 /audit/visual/run-*.json
+.env.local
+
+# Generated test artifacts
+/audit/client-performance/client-*.json
+/audit/performance/full-api-*.json
+/audit/performance/realistic-load-*.json
+/audit/test-runner/latest-run.json

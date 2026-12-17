@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-09-02T03:03:25.457Z",
+  "timestamp": "2026-12-17T06:29:23.014Z",
   "routeCounts": {
     "public": 2,
     "admin": 17,
@@ -23,6 +23,10 @@
       "forms": 0,
       "inputs": 0,
       "buttons": [
+        "Pilih SiswaTentukan siswa yang mengikuti pertemuan.",
+        "Pilih Tutor & KelasHubungkan sesi dengan tutor dan kelas yang sesuai.",
+        "Isi LaporanCatat mata les, nilai, kehadiran, aktivitas, dan materi.",
+        "Kirim ke Orang TuaSatu laporan merangkum apa yang dipelajari dan tindak lanjutnya.",
         "Pilih Siswa\nTentukan siswa yang mengikuti pertemuan.",
         "Pilih Tutor & Kelas\nHubungkan sesi dengan tutor dan kelas yang sesuai.",
         "Isi Laporan\nCatat mata les, nilai, kehadiran, aktivitas, dan materi.",
@@ -230,12 +234,10 @@
       "finalPath": "/admin/reports",
       "title": "LittleWins — Daily Learning",
       "forms": 0,
-      "inputs": 2,
+      "inputs": 1,
       "buttons": [
         "Wildani Danial Nafis\n\nAdministrator\n\nWD",
         "Buat Sesi Les",
-        "Sebelumnya",
-        "Berikutnya",
         "Lainnya"
       ]
     },
@@ -245,15 +247,14 @@
       "finalPath": "/admin/reports/new",
       "title": "LittleWins — Daily Learning",
       "forms": 1,
-      "inputs": 16,
+      "inputs": 17,
       "buttons": [
         "Wildani Danial Nafis\n\nAdministrator\n\nWD",
-        "Tambah aktivitas",
         "Tambah materi",
+        "Tambah aktivitas",
         "Tambahkan foto sesi les\nJPG, PNG, atau WebP · Maks. 5 MB per foto · Maks. 10 foto. Kamu juga bisa drag & drop.",
         "Batal",
-        "Simpan Draft",
-        "Terbitkan laporan",
+        "Simpan Sesi",
         "Lainnya"
       ]
     },
@@ -278,14 +279,13 @@
       "finalPath": "/admin/reports/10/edit",
       "title": "LittleWins — Daily Learning",
       "forms": 1,
-      "inputs": 16,
+      "inputs": 17,
       "buttons": [
         "Wildani Danial Nafis\n\nAdministrator\n\nWD",
-        "Tambah aktivitas",
         "Tambah materi",
+        "Tambah aktivitas",
         "Tambahkan foto sesi les\nJPG, PNG, atau WebP · Maks. 5 MB per foto · Maks. 10 foto. Kamu juga bisa drag & drop.",
         "Batal",
-        "Simpan Draft",
         "Simpan perubahan",
         "Lainnya"
       ]
@@ -322,12 +322,10 @@
       "finalPath": "/teacher/reports",
       "title": "LittleWins — Daily Learning",
       "forms": 0,
-      "inputs": 2,
+      "inputs": 1,
       "buttons": [
         "Laila Hafidzah\n\nTutor\n\nLH",
         "Buat Sesi Les",
-        "Sebelumnya",
-        "Berikutnya",
         "Lainnya"
       ]
     },
@@ -337,15 +335,14 @@
       "finalPath": "/teacher/reports/new",
       "title": "LittleWins — Daily Learning",
       "forms": 1,
-      "inputs": 16,
+      "inputs": 17,
       "buttons": [
         "Laila Hafidzah\n\nTutor\n\nLH",
-        "Tambah aktivitas",
         "Tambah materi",
+        "Tambah aktivitas",
         "Tambahkan foto sesi les\nJPG, PNG, atau WebP · Maks. 5 MB per foto · Maks. 10 foto. Kamu juga bisa drag & drop.",
         "Batal",
-        "Simpan Draft",
-        "Terbitkan laporan",
+        "Simpan Sesi",
         "Lainnya"
       ]
     },
@@ -370,14 +367,13 @@
       "finalPath": "/teacher/reports/10/edit",
       "title": "LittleWins — Daily Learning",
       "forms": 1,
-      "inputs": 16,
+      "inputs": 17,
       "buttons": [
         "Laila Hafidzah\n\nTutor\n\nLH",
-        "Tambah aktivitas",
         "Tambah materi",
+        "Tambah aktivitas",
         "Tambahkan foto sesi les\nJPG, PNG, atau WebP · Maks. 5 MB per foto · Maks. 10 foto. Kamu juga bisa drag & drop.",
         "Batal",
-        "Simpan Draft",
         "Simpan perubahan",
         "Lainnya"
       ]
@@ -414,11 +410,9 @@
       "finalPath": "/student/reports",
       "title": "LittleWins — Daily Learning",
       "forms": 0,
-      "inputs": 2,
+      "inputs": 1,
       "buttons": [
         "Azka Ghifari Hidayat\n\nSiswa\n\nAG",
-        "Sebelumnya",
-        "Berikutnya",
         "Lainnya"
       ]
     },

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-09-02T03:03:10.281Z",
+  "timestamp": "2026-12-17T06:29:07.084Z",
   "routes": [
     {
       "role": "public",
@@ -68,8 +68,8 @@
       "title": "LittleWins — Daily Learning",
       "main": true,
       "lang": "id",
-      "controls": 7,
-      "labelled": 7,
+      "controls": 6,
+      "labelled": 6,
       "images": 0,
       "imagesAlt": 0,
       "headings": [
@@ -90,8 +90,8 @@
       "title": "LittleWins — Daily Learning",
       "main": true,
       "lang": "id",
-      "controls": 4,
-      "labelled": 4,
+      "controls": 3,
+      "labelled": 3,
       "images": 0,
       "imagesAlt": 0,
       "headings": [
@@ -110,14 +110,14 @@
       "title": "LittleWins — Daily Learning",
       "main": true,
       "lang": "id",
-      "controls": 4,
-      "labelled": 4,
+      "controls": 8,
+      "labelled": 8,
       "images": 0,
       "imagesAlt": 0,
       "headings": [
         "H1"
       ],
-      "buttons": 4,
+      "buttons": 8,
       "badTab": 0,
       "overflow": false
     },
@@ -128,8 +128,8 @@
       "title": "LittleWins — Daily Learning",
       "main": true,
       "lang": "id",
-      "controls": 6,
-      "labelled": 6,
+      "controls": 5,
+      "labelled": 5,
       "images": 0,
       "imagesAlt": 0,
       "headings": [
@@ -147,8 +147,8 @@
       "title": "LittleWins — Daily Learning",
       "main": true,
       "lang": "id",
-      "controls": 10,
-      "labelled": 10,
+      "controls": 9,
+      "labelled": 9,
       "images": 0,
       "imagesAlt": 0,
       "headings": [
@@ -165,8 +165,8 @@
       "title": "LittleWins — Daily Learning",
       "main": true,
       "lang": "id",
-      "controls": 5,
-      "labelled": 5,
+      "controls": 4,
+      "labelled": 4,
       "images": 0,
       "imagesAlt": 0,
       "headings": [
@@ -184,8 +184,8 @@
       "title": "LittleWins — Daily Learning",
       "main": true,
       "lang": "id",
-      "controls": 5,
-      "labelled": 5,
+      "controls": 4,
+      "labelled": 4,
       "images": 0,
       "imagesAlt": 0,
       "headings": [
@@ -202,8 +202,8 @@
       "title": "LittleWins — Daily Learning",
       "main": true,
       "lang": "id",
-      "controls": 11,
-      "labelled": 11,
+      "controls": 10,
+      "labelled": 10,
       "images": 0,
       "imagesAlt": 0,
       "headings": [
@@ -221,8 +221,8 @@
       "title": "LittleWins — Daily Learning",
       "main": true,
       "lang": "id",
-      "controls": 5,
-      "labelled": 5,
+      "controls": 4,
+      "labelled": 4,
       "images": 0,
       "imagesAlt": 0,
       "headings": [
@@ -239,8 +239,8 @@
       "title": "LittleWins — Daily Learning",
       "main": true,
       "lang": "id",
-      "controls": 11,
-      "labelled": 11,
+      "controls": 10,
+      "labelled": 10,
       "images": 0,
       "imagesAlt": 0,
       "headings": [
@@ -258,8 +258,8 @@
       "title": "LittleWins — Daily Learning",
       "main": true,
       "lang": "id",
-      "controls": 7,
-      "labelled": 7,
+      "controls": 4,
+      "labelled": 4,
       "images": 0,
       "imagesAlt": 0,
       "headings": [
@@ -273,7 +273,7 @@
         "H2",
         "H2"
       ],
-      "buttons": 6,
+      "buttons": 4,
       "badTab": 0,
       "overflow": false
     },
@@ -284,22 +284,20 @@
       "title": "LittleWins — Daily Learning",
       "main": true,
       "lang": "id",
-      "controls": 47,
-      "labelled": 47,
+      "controls": 46,
+      "labelled": 46,
       "images": 0,
       "imagesAlt": 0,
       "headings": [
         "H1",
-        "H1",
         "H2",
         "H2",
         "H2",
-        "H2",
-        "H2",
+        "H4",
         "H2",
         "H2"
       ],
-      "buttons": 31,
+      "buttons": 30,
       "badTab": 0,
       "overflow": false
     },
@@ -314,8 +312,12 @@
       "labelled": 3,
       "images": 0,
       "imagesAlt": 0,
-      "headings": [],
-      "buttons": 3,
+      "headings": [
+        "H1",
+        "H2",
+        "H2"
+      ],
+      "buttons": 4,
       "badTab": 0,
       "overflow": false
     },
@@ -326,8 +328,8 @@
       "title": "LittleWins — Daily Learning",
       "main": true,
       "lang": "id",
-      "controls": 4,
-      "labelled": 4,
+      "controls": 3,
+      "labelled": 3,
       "images": 0,
       "imagesAlt": 0,
       "headings": [
@@ -348,8 +350,8 @@
       "title": "LittleWins — Daily Learning",
       "main": true,
       "lang": "id",
-      "controls": 7,
-      "labelled": 7,
+      "controls": 4,
+      "labelled": 4,
       "images": 0,
       "imagesAlt": 0,
       "headings": [
@@ -363,7 +365,7 @@
         "H2",
         "H2"
       ],
-      "buttons": 6,
+      "buttons": 4,
       "badTab": 0,
       "overflow": false
     },
@@ -374,22 +376,20 @@
       "title": "LittleWins — Daily Learning",
       "main": true,
       "lang": "id",
-      "controls": 47,
-      "labelled": 47,
+      "controls": 46,
+      "labelled": 46,
       "images": 0,
       "imagesAlt": 0,
       "headings": [
         "H1",
-        "H1",
         "H2",
         "H2",
         "H2",
-        "H2",
-        "H2",
+        "H4",
         "H2",
         "H2"
       ],
-      "buttons": 31,
+      "buttons": 30,
       "badTab": 0,
       "overflow": false
     },
@@ -400,8 +400,8 @@
       "title": "LittleWins — Daily Learning",
       "main": true,
       "lang": "id",
-      "controls": 4,
-      "labelled": 4,
+      "controls": 3,
+      "labelled": 3,
       "images": 0,
       "imagesAlt": 0,
       "headings": [
@@ -420,8 +420,8 @@
       "title": "LittleWins — Daily Learning",
       "main": true,
       "lang": "id",
-      "controls": 4,
-      "labelled": 4,
+      "controls": 3,
+      "labelled": 3,
       "images": 0,
       "imagesAlt": 0,
       "headings": [
@@ -442,8 +442,8 @@
       "title": "LittleWins — Daily Learning",
       "main": true,
       "lang": "id",
-      "controls": 5,
-      "labelled": 5,
+      "controls": 3,
+      "labelled": 3,
       "images": 0,
       "imagesAlt": 0,
       "headings": [
@@ -457,7 +457,7 @@
         "H2",
         "H2"
       ],
-      "buttons": 5,
+      "buttons": 3,
       "badTab": 0,
       "overflow": false
     }

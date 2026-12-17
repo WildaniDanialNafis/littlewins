@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-10-10T06:07:23.179Z",
+  "timestamp": "2026-12-17T06:29:28.606Z",
   "status": "CHECKED",
   "methodology": "V119-equivalent-normal-concurrency-v1",
   "workloadSignature": "12-endpoints|levels=1,3,5,10,20|samples>=7|waves>=5",
@@ -7,16 +7,16 @@
   "baseline": {
     "normalP95Ms": 301,
     "normalP99Ms": 317,
-    "approxRps": null,
+    "approxRps": 71.26,
     "mixedP95Ms": 288,
     "mixedP99Ms": 290
   },
   "current": {
-    "normalP95Ms": 81,
-    "normalP99Ms": 81,
-    "approxRps": 46.4,
-    "mixedP95Ms": 75,
-    "mixedP99Ms": 75
+    "normalP95Ms": 49,
+    "normalP99Ms": 49,
+    "approxRps": 73.34,
+    "mixedP95Ms": 54,
+    "mixedP99Ms": 54
   },
   "regressions": []
 }
