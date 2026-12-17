@@ -111,4 +111,4 @@ Stop before editing if the task requires guessing a business rule, changing a pr
 - Use GitHub task branches and pull requests; never push directly to `main`.
 - For Figma work, use the required Figma skill before the relevant Figma action and identify the target file/spec.
 - Use Linear for substantive task tracking and keep its status synchronized with GitHub evidence.
-- OpenAI Developers is documented as pending connection until the user completes the ChatGPT connection action.
+- OpenAI Developers is reported installed/enabled by the plugin directory, but dedicated developer-documentation actions must be verified as callable before use. The separately available OpenAI Platform setup connector does not by itself prove documentation-search capability.
