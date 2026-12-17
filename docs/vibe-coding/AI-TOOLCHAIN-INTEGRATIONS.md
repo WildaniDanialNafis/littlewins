@@ -18,8 +18,8 @@ An integration is only "connected" when its connector can be called successfully
 |---|---|---|---|
 | GitHub | Connected; repository access verified, including push/admin permission | Source of truth for source, branches, PRs, commits, CI, artifacts | Use the repository and current branch/commit. Make changes on a task branch and submit a PR; do not write directly to `main`. |
 | Context7 | Available and callable | Current documentation for frameworks, libraries, SDKs, APIs, and CLIs | Resolve the exact library ID first, then query documentation for the version pinned by the project. |
-| Superpowers | Installed and enabled | Development methodology: planning, TDD, debugging, and collaborative review | Use its planning/TDD/debugging workflow for substantial tasks. Do not skip investigation or tests. |
-| OpenAI Developers | Available in the plugin directory, **not connected at last verification** | OpenAI API, SDK, model, and agent development guidance | Connect it in ChatGPT before relying on its dedicated connector. Until then, use official OpenAI documentation only when permitted and label the connector as unavailable. |
+| Superpowers | Installed and enabled; plugin directory reports `installed: true` | Development methodology: planning, TDD, debugging, and collaborative review | Invoke its skills/workflow for substantial tasks. If a client does not expose a Superpowers action, follow the equivalent documented method and disclose the limitation. |
+| OpenAI Developers | Plugin directory reports installed/enabled; OpenAI Platform account connector also responds. Dedicated OpenAI Developers documentation actions are not exposed in this session's tool surface. | OpenAI API, SDK, model, and agent development guidance | Use the dedicated developer tools when exposed. Otherwise use official OpenAI documentation and the available Platform setup tools; never claim a docs connector call occurred if it did not. |
 | Figma | Connected and verified; account can access Code Layers | Design source, design-system context, specs, prototypes, and design-to-code handoff | Use only the specific file/spec the task identifies. Read the required Figma skill before the corresponding Figma action. |
 | Linear | Connected and verified; workspace `wildaninafis`, team `WIL` | Backlog, implementation decisions, task status, and review tracking | Keep relevant issues/project status aligned with GitHub branches and PRs. |
 
@@ -27,10 +27,10 @@ An integration is only "connected" when its connector can be called successfully
 
 - GitHub: repository metadata and branch/PR/Actions resources were read successfully.
 - Context7: its library-resolution and documentation-query tools are available.
-- Superpowers: the plugin directory confirmed it is installed and enabled.
+- Superpowers: exact plugin reference `plugins~Plugin_60aea7460bd4819199fd97a9553a5e12` is reported installed and enabled by the plugin directory.
 - Figma: authenticated identity/plan lookup succeeded and Code Layers access is enabled.
 - Linear: workspace and team lookup succeeded; the LittleWins project was created and linked to the GitHub repository and remediation PR.
-- OpenAI Developers: the plugin directory reported it as available but not installed/connected. The user must complete the ChatGPT connection action.
+- OpenAI Developers: plugin search reports `installed: true` and `status: ENABLED`; however, the current callable OpenAI tool surface exposes Platform key-setup actions, not a general developer-docs search action. Treat documentation retrieval as unavailable until a dedicated action is callable. OpenAI Platform connection metadata is present separately.
 
 ## 3. Canonical workflow by tool
 
@@ -124,7 +124,13 @@ For any multi-file or architecture-sensitive task:
 9. Update Linear and relevant Markdown docs.
 10. Submit/revise a GitHub PR and report exact validation evidence. Do not merge or deploy without explicit authorization.
 
-## 5. Security and permission boundaries
+## 5. Current permission posture (2026-12-17)
+
+- GitHub and Linear app-specific permissions are currently **Allow all actions**. This is elevated risk: the connector may read and write without prompting. Prefer changing each to **Allow read actions / ask before writes** in ChatGPT app permissions if the user wants a safer default. Do not change permission settings without explicit instruction.
+- Figma follows the global low-risk permission setting.
+- Never treat a connected account as authorization for production data, secrets, destructive actions, merge, or deployment.
+
+## 6. Security and permission boundaries
 
 - Treat connectors as privileged tools. Use the smallest required access.
 - Never paste or commit API keys, OAuth tokens, passwords, private SSH keys, recovery codes, database IDs, or production secrets.
@@ -133,7 +139,7 @@ For any multi-file or architecture-sensitive task:
 - No direct push to `main`; use a PR.
 - A green CI run proves only the exact commit and checks executed by that workflow. It does not prove that production is deployed or that untested environments are safe.
 
-## 6. Updating this document
+## 7. Updating this document
 
 After a connection is added, removed, or its permissions materially change:
 
