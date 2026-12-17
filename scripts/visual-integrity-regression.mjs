@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { startChromium, createCdp, navigate, waitForExpression, replaceSessionCookie } from './cdp-utils.mjs';
-import { advanceVisualSnapshotStability, compareVisualBaseline, fingerprintVisualSnapshot, migrateVisualBaseline, normalizeVisualSignature, resolveVisualViewport, VISUAL_BASELINE_VERSION } from '../lib/testing/visual-baseline.mjs';
+import { advanceVisualSnapshotStability, compareVisualBaseline, fingerprintVisualSnapshot, migrateVisualBaseline, normalizeVisualSignature, resolveVisualViewport, resolveVisualBaselineMigration, VISUAL_BASELINE_VERSION } from '../lib/testing/visual-baseline.mjs';
 
 const base = process.env.LITTLEWINS_SHARED_SERVER_URL?.replace(/\/$/, '');
 if (!base) throw new Error('VISUAL_REGRESSION_REQUIRES_SHARED_SERVER');
@@ -169,11 +169,12 @@ try {
       writeFileSync(baselinePath, JSON.stringify({ version: VISUAL_BASELINE_VERSION, routes: rows }, null, 2));
       baselineStatus = `explicitly updated reviewed v${VISUAL_BASELINE_VERSION} baseline for ${rows.length} routes`;
     } else if (previous.version === 1 || previous.version === 2) {
-      // V1's fingerprint was global-navigation text; V2 included mutable record
-      // link labels/ids. Migrate only after route and geometry invariants pass.
-      const migrated = migrateVisualBaseline(previous, rows);
-      writeFileSync(baselinePath, JSON.stringify(migrated, null, 2));
-      baselineStatus = `migrated legacy v${previous.version} baseline to stable v${VISUAL_BASELINE_VERSION} signatures for ${rows.length} routes; subsequent comparisons are exact`;
+      // Legacy migration validates supported invariants but is derived from the
+      // current host's browser/font rendering. Keep it in memory: never rewrite
+      // the checked-in source baseline or bake a CI-host snapshot into a release.
+      const migration = resolveVisualBaselineMigration(previous, rows);
+      if (migration.persist) writeFileSync(baselinePath, JSON.stringify(migration.baseline, null, 2));
+      baselineStatus = migration.status;
     } else {
       try {
         compareVisualBaseline(previous, rows);
